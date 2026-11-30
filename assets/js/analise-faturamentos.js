@@ -147,6 +147,12 @@
   function tituloForm(r) { return ligado(r) && r.modelo ? r.modelo : 'Proposta nº ' + r.proposta; }
   function podePedirRetorno(r) { return pode('pode_solicitar_retorno') && r.faixa !== 'NORMAL' && !retornoAberto(r); }
   function fatTxt(r) { return (r.faturamento_desde_inicio ? 'até ' : '') + data(r.faturamento); }
+  // 30/11/2026 (Luis, correção A): proposta que chegou a PAGA sem o Portal tê-la visto FATURADA numa carga. Texto discreto,
+  // explicação no title. curto = lista/cartão; longo = "+ detalhes".
+  var ENTRE_CARGAS_TXT = 'Faturada e paga entre duas cargas da Base 03: o Portal não a viu como FATURADA, por isso a data de faturamento é a do pagamento. Não entra na média de dias por banco.';
+  function marcaEntre(r, longo) {
+    return r && r.entre_cargas ? ' <small class="fatEntreTxt" title="' + esc(ENTRE_CARGAS_TXT) + '">' + (longo ? 'faturada e paga entre cargas' : 'entre cargas') + '</small>' : '';
+  }
   function badge(f) { return '<span class="fatBadge fat' + f + '">' + esc(FAIXA_LABEL[f] || f) + '</span>'; }
   function soma(l) { return l.reduce(function (s, r) { return s + Number(r.financiado || 0); }, 0); }
   // 18/11/2026 (Luis, opção A): "financiado" = líquido da Base 02 ("Valor Serviço") pelo chassi. Sem essa ligação vem o valor
@@ -391,17 +397,19 @@
       '<td class="fatQuebra" title="' + esc(loja(r.loja)) + '">' + esc(loja(r.loja)) + '</td>' +
       '<td class="fatColBanco">' + bancoTxt(r) + '</td>' +
       '<td class="fatNum">' + finTxt(r) + '</td>' +
-      '<td class="fatNum fatOpc">' + esc(data(r.faturamento)) + '</td>' +
+      '<td class="fatNum fatOpc">' + esc(data(r.faturamento)) + marcaEntre(r) + '</td>' +
       '<td class="fatNum fatOpc">' + (p ? esc(data(p.data_credito)) : '<span class="modMuted">—</span>') + '</td>' +
       '<td class="fatColConta">' + (p ? '<span class="fatQuebra" title="' + esc(loja(p.conta_loja)) + '">' + esc(loja(p.conta_loja)) + '</span>' + marcaOutra(r) : '<span class="modMuted">—</span>') + '</td>' +
       '<td class="fatNum">' + creditoTxt(r) + '</td>' +
-      '<td class="fatColSit"><div class="fatSitLinha">' + botaoPag(r) + botaoReb(r) + faltaTxt(r) + '</div></td>' +
+      '<td class="fatColSit"><div class="fatSitLinha">' + botaoPag(r) + botaoReb(r) + faltaTxt(r) +
+        // abaixo de 1280 px a coluna "Faturada em" some; a marca passa para a situação (CSS .fatEntreSit)
+        (r.entre_cargas ? marcaEntre(r).replace('class="fatEntreTxt"', 'class="fatEntreTxt fatEntreSit"') : '') + '</div></td>' +
       '<td class="fatColSeta">' + SETA + '</td></tr>';
   }
   function cartaoPagoHtml(r) {
     var p = r.pagamento;
     return '<li class="fatCartao fatCartaoPago fatAbre' + (aCompletar(r) ? ' fatFalta' : '') + '"' + abre(r) + '><div class="fatCartaoTopo"><span class="fatBadge fatPAGA">Paga</span>' +
-      '<span class="fatCartaoDias">faturada ' + esc(data(r.faturamento)) + SETA + '</span></div>' +
+      '<span class="fatCartaoDias">faturada ' + esc(data(r.faturamento)) + marcaEntre(r) + SETA + '</span></div>' +
       '<p class="fatCartaoModelo">' + esc(seLigado(r, r.modelo)) + '</p>' +
       '<p class="fatMono fatCartaoChassi">' + esc(chassiDe(r)) + ' ' + seloOrigem(r) + '</p>' +
       '<dl><div><dt>Loja</dt><dd>' + esc(loja(r.loja)) + '</dd></div><div><dt>Banco</dt><dd>' + esc(r.banco || '—') + (r.subsidiado ? ' · ' + marcaSubs(r) : '') + '</dd></div>' +
@@ -630,7 +638,7 @@
         blocos +
         '<dl class="fatDetLista">' +
         item('Cliente', esc(r.cliente || '—')) + item('Vendedor', esc(vendedorDe(r))) +
-        item('Data de inclusão', esc(dataLonga(r.inclusao))) + item('Data de faturamento', esc(dataLonga(r.faturamento))) +
+        item('Data de inclusão', esc(dataLonga(r.inclusao))) + item('Data de faturamento', esc(dataLonga(r.faturamento)) + marcaEntre(r, true)) +
         item('Pagamento identificado em', esc(dataLonga(r.pagamento_relatorio))) +
         item('Chassi', '<span class="fatMono">' + esc(chassiDe(r)) + '</span>') + item('Ligação do chassi', seloOrigem(r)) +
         item('Modelo', esc(seLigado(r, r.modelo))) + item('Loja', esc(loja(r.loja))) + item('Banco/Financeira', esc(r.banco || '—')) +

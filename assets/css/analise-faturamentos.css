@@ -402,8 +402,11 @@ button.fatPagNum:focus-visible { outline: var(--focus-ring); outline-offset: 2px
 .fatTab td.fatColBanco > .fatCorta, .fatTab td.fatColConta > .fatCorta { display: block; overflow: hidden; text-overflow: ellipsis; }
 .fatMarca { font-size: 0.6875rem; color: var(--color-text-secondary); white-space: nowrap; }
 .fatTab td .fatMarca { display: block; margin-top: 2px; }
-.fatOutraTxt { font-size: 0.6875rem; color: var(--color-text-secondary); white-space: nowrap; }
-.fatTab td .fatOutraTxt { display: block; margin-top: 2px; }
+.fatOutraTxt, .fatEntreTxt { font-size: 0.6875rem; color: var(--color-text-secondary); white-space: nowrap; }
+.fatTab td .fatOutraTxt, .fatTab td .fatEntreTxt { display: block; margin-top: 2px; }
+.fatEntreTxt { font-weight: 400; cursor: help; }  /* 30/11/2026: marca "faturada e paga entre cargas" (texto discreto, explicação no title) */
+.fatGrupo .fatTab td .fatSitLinha .fatEntreSit { display: none; }   /* cópia na situação: só quando a coluna "Faturada em" some (< 1280 px) */
+@media (max-width: 1279px) { .fatGrupo .fatTab td .fatSitLinha .fatEntreSit { display: block; margin-top: 0; line-height: 1; } }
 /* situação/ações: tudo numa linha só, lado a lado */
 .fatTab td.fatColSit { overflow: hidden; white-space: nowrap; padding-right: 4px; }
 .fatSitLinha { display: flex; align-items: center; gap: 6px 12px; flex-wrap: nowrap; min-width: 0; }
@@ -444,7 +447,7 @@ button.fatPagNum:focus-visible { outline: var(--focus-ring); outline-offset: 2px
 .fatCartaoDias { display: inline-flex; align-items: center; gap: 4px; }
 .fatCartaoDias .fatSeta { margin-left: 4px; color: var(--mod-muted); }
 .fatCartaoSit { margin: 8px 0 0; display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 0.75rem; }
-.fatCartao dd .fatOutraTxt, .fatCartao dd .fatMarca { font-size: 0.6875rem; }
+.fatCartao dd .fatOutraTxt, .fatCartao dd .fatMarca, .fatCartao dd .fatEntreTxt { font-size: 0.6875rem; }
 
 .fatCartaoAcoes { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
 .fatCartaoAcoes > button { flex: 0 1 auto !important; }
@@ -501,6 +504,9 @@ button.fatPagNum:focus-visible { outline: var(--focus-ring); outline-offset: 2px
 .fatGrupo .fatTab thead th { text-overflow: clip; }
 .fatGrupo .fatTab thead th.fatNum { padding-left: 4px; padding-right: 8px; letter-spacing: .02em; }
 .fatTabPagas col.pData { width: 88px; } .fatTabPagas col.pValor { width: 114px; } .fatTabPagas col.pCred { width: 114px; }
+/* 30/11/2026 (Luis): financiado e valor creditado inteiros até 7 dígitos (R$ 1.234.567,89 e −R$ 123.456,78), em qualquer largura */
+.fatTabPagas col.pValor, .fatTabPagas col.pCred { width: 138px; }
+.fatGrupo .fatTabPagas td.fatNum { overflow: visible; }
 .fatGrupo .fatTab:not(.fatTabPagas) col.cData { width: 88px; } .fatGrupo .fatTab:not(.fatTabPagas) col.cValor { width: 96px; }
 /* cabeçalhos quebram entre palavras ("DIAS / ÚTEIS", "FATURADA / EM") em vez de cortar */
 .fatGrupo .fatTab thead th { white-space: normal; overflow-wrap: normal; line-height: 1.25; vertical-align: bottom; }

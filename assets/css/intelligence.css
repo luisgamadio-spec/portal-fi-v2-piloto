@@ -1141,3 +1141,12 @@
   .baiVoiceFocusPresence{width:160px;height:160px}
 }
 
+
+/* 30/11/2026 (Luis): o botão flutuante da Brabus IA não pode cobrir conteúdo. No computador (módulos abertos), o botão
+   FECHADO fica menor e dentro da margem direita vazia da página (o conteúdo termina ~40 px antes da borda), fora da área
+   dos números e tabelas. Ao passar o mouse ou focar, ele abre como antes (é o usuário pedindo). Celular sem mudança. */
+@media (min-width: 1024px) {
+  body.module-open .baiLauncherBtn{right:3px;bottom:3px;width:34px;height:34px;border-radius:17px}
+  body.module-open .baiLauncherBtn .baiLauncherCore{width:22px;height:22px}
+  body.module-open .baiLauncherBtn:hover,body.module-open .baiLauncherBtn:focus-visible{width:212px;height:44px;border-radius:22px}
+}

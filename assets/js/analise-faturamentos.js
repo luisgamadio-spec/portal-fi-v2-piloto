@@ -77,12 +77,17 @@
           if (resp.status === 401) return Promise.reject({ state: 'SESSION_EXPIRED' });
           if (code === '42501' || resp.status === 403) return Promise.reject({ state: 'PERMISSION_DENIED', message: (b && b.message) || 'Acesso negado.' });
           if (code === '22023') return Promise.reject({ state: 'VALIDATION', message: b.message });
-          return Promise.reject({ state: 'BACKEND_ERROR', message: 'Não foi possível concluir agora. Tente novamente.' });
+          // 30/11/2026: o erro leva o código e o HTTP reais (motivo real na tela e no registro)
+          return Promise.reject({ state: 'BACKEND_ERROR', codigo: code || null, http: resp.status, message: 'Não foi possível concluir agora. Tente novamente.' });
         });
-      }, function () { return Promise.reject({ state: 'BACKEND_ERROR', message: 'Sem conexão. Confira a internet e tente de novo.' }); });
+      }, function () { return Promise.reject({ state: 'BACKEND_ERROR', codigo: 'REDE', http: 0, message: 'Sem conexão. Confira a internet e tente de novo.' }); });
     });
   }
-  function buscar(ini, fim) { return rpc('faturamentos_painel2', { p_ini: ini || null, p_fim: fim || null }); }
+  // 30/11/2026 (Luis): a carga do painel tenta de novo 1 vez se o erro for passageiro (tempo limite, servidor, rede)
+  function buscar(ini, fim) {
+    var E = window.NX_ANALITICOS_ERROS, uma = function () { return rpc('faturamentos_painel2', { p_ini: ini || null, p_fim: fim || null }); };
+    return E ? E.comNovaTentativa(uma) : uma();
+  }
   // pedido de retorno urgente: Edge Function (o banco confere perfil, faixa e pedido em aberto com o JWT de quem pede)
   function pedirRetorno(proposta) {
     var cfg = window.NX_INTELLIGENCE_CONFIG || {};
@@ -896,7 +901,14 @@
     }).catch(function (e) {
       S.carregando = false;
       if (e && e.state === 'SESSION_EXPIRED' && window.NX_AUTH_CORE && window.NX_AUTH_CORE.reportSessionExpired) { window.NX_AUTH_CORE.reportSessionExpired(); return; }
-      if (S.dados && e && e.state === 'VALIDATION') S.msg = e.message; else S.erro = (e && e.message) || 'Não foi possível carregar agora.';
+      var E = window.NX_ANALITICOS_ERROS;
+      if (S.dados && e && e.state === 'VALIDATION') S.msg = e.message;
+      else if (E && e && e.state === 'BACKEND_ERROR') {
+        // 30/11/2026: mensagem com o motivo real + registro do erro (horário, usuário, tela, período)
+        S.erro = 'A Análise de Faturamentos não carregou para este período: ' + E.motivo(e) + '. Já tentei de novo automaticamente.';
+        var ivE = intervalo();
+        E.registrar({ tela: 'Análise de Faturamentos', funcao: 'faturamentos_painel2', inicio: ivE.ini || null, fim: ivE.fim || null, err: e });
+      } else S.erro = (e && e.message) || 'Não foi possível carregar agora.';
       render();
     });
   }

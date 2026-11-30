@@ -74,10 +74,20 @@
   function loadingHtml() {
     return '<div class="modLoadingState"><span class="modLoadingDot"></span>Carregando indicadores...</div>';
   }
-  function errorStateHtml(state, message) {
+  function errorStateHtml(state, message, err) {
     var copy = STATE_COPY[state] || STATE_COPY.BACKEND_ERROR;
+    // 30/11/2026: com o erro real em mãos, a mensagem diz o motivo (tempo limite, servidor, rede, erro ao montar a tela)
+    if (err && (!state || state === 'BACKEND_ERROR')) {
+      var motivo = err instanceof Error ? 'erro ao montar a tela' : (window.NX_ANALITICOS_ERROS ? window.NX_ANALITICOS_ERROS.motivo(err) : 'erro ao carregar');
+      return '<div class="modErrorState"><div class="modStateTitle">Não foi possível carregar</div>A Análise F&amp;I não carregou para este período: ' + esc(motivo) +
+        '.' + (err instanceof Error ? '' : ' Já tentei de novo automaticamente.') + ' <button type="button" class="modBtn modBtnSecondary geRetryBtn">Tentar novamente</button></div>';
+    }
     return '<div class="modErrorState"><div class="modStateTitle">' + esc(copy.title) + '</div>' + esc(copy.body) + '</div>';
   }
+  document.addEventListener('click', function (ev) {
+    var b = ev.target && ev.target.closest ? ev.target.closest('.geRetryBtn') : null;
+    if (b && document.getElementById('gePanel')) render();
+  });
   function emptyStateHtml() {
     return '<div class="modEmptyState"><div class="modStateTitle">Nenhum dado no período</div>Nenhuma operação encontrada para os filtros selecionados.</div>';
   }
@@ -440,7 +450,12 @@
         window.NX_AUTH_CORE.reportSessionExpired();
         return;
       }
-      if (panel) panel.innerHTML = errorStateHtml(err && err.state, err && err.message);
+      if (window.NX_ANALITICOS_ERROS) {
+        var ehTela = err instanceof Error;
+        window.NX_ANALITICOS_ERROS.registrar({ tela: 'Análise F&I', funcao: ehTela ? 'montagem da tela: ' + String(err.message || '').slice(0, 50) : 'operational_fandi_dashboard',
+          inicio: currentDateStart, fim: currentDateEnd, err: ehTela ? { state: 'BACKEND_ERROR', codigo: 'TELA', http: null } : err });
+      }
+      if (panel) panel.innerHTML = errorStateHtml(err && err.state, err && err.message, err || { state: 'BACKEND_ERROR' });
     });
   }
 

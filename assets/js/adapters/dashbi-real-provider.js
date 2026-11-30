@@ -73,17 +73,20 @@
         body: JSON.stringify({ p_start: start, p_end: end, p_group_view: true })
       }).then(function (resp) {
         return resp.json().catch(function () { return null; }).then(function (body) {
+          var E = window.NX_ANALITICOS_ERROS;
           if (!resp.ok) {
             var code = body && body.code;
+            // 30/11/2026: o erro leva o código e o HTTP reais (motivo real na tela e no registro)
+            if (E) { var e = E.de(resp, body); e.state = classifyError(code, resp.status); return Promise.reject(e); }
             return Promise.reject({ state: classifyError(code, resp.status), message: (body && body.message) || 'Erro ao carregar dados.' });
           }
           if (hasSensitiveShape(body) || !hasValidRowsShape(body)) {
-            return Promise.reject({ state: 'BACKEND_ERROR', message: 'Resposta inesperada do servidor.' });
+            return Promise.reject(E ? E.inesperado() : { state: 'BACKEND_ERROR', message: 'Resposta inesperada do servidor.' });
           }
           return body;
         });
       }, function () {
-        return Promise.reject({ state: 'BACKEND_ERROR', message: 'Falha de rede.' });
+        return Promise.reject(window.NX_ANALITICOS_ERROS ? window.NX_ANALITICOS_ERROS.deRede() : { state: 'BACKEND_ERROR', message: 'Falha de rede.' });
       });
     });
   }
@@ -168,8 +171,22 @@
     });
   }
 
+  // 30/11/2026 (Luis): a tela carrega cada parte por conta própria -- métricas do período primeiro (aparecem assim que
+  // chegam), depois a comparação e a tabela de modelos, cada uma com 1 nova tentativa. Nenhuma conta muda: são as
+  // MESMAS chamadas (operational_metrics / operational_model_metrics) com o mesmo período de comparação.
+  function loadMetrics(start, end) { return callRpc('operational_metrics', start, end); }
+  function loadModels(start, end) { return callRpc('operational_model_metrics', start, end); }
+  function previousPeriodOf(start, end) {
+    var A = window.NX_DASHBI_ADAPTER;
+    var pp = A && A.getPreviousMonthComparablePeriod ? A.getPreviousMonthComparablePeriod(parseLocalDate(start), parseLocalDate(end)) : { start: null, end: null };
+    return { start: formatLocalDate(pp.start), end: formatLocalDate(pp.end) };
+  }
+
   window.NX_DASHBI_REAL_PROVIDER = {
     loadDashbiReal: loadDashbiReal,
-    loadDashbiRealWithComparison: loadDashbiRealWithComparison
+    loadDashbiRealWithComparison: loadDashbiRealWithComparison,
+    loadMetrics: loadMetrics,
+    loadModels: loadModels,
+    previousPeriodOf: previousPeriodOf
   };
 })();

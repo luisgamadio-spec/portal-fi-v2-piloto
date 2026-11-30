@@ -132,6 +132,10 @@
   var renderSeq = 0;
   var realOut = null;
   var previousRealOut = null;
+  // 30/11/2026 (Luis): cada parte carrega por conta própria. 'carregando' | 'ok' | 'erro' (+ motivo real).
+  var partes = { modelos: { estado: 'ok', motivo: null }, comparacao: { estado: 'ok', motivo: null, inicio: null, fim: null } };
+  function motivoReal(err) { return window.NX_ANALITICOS_ERROS ? window.NX_ANALITICOS_ERROS.motivo(err) : 'erro ao carregar'; }
+  function dataBR(iso) { var p = String(iso || '').split('-'); return p.length === 3 ? p[2] + '/' + p[1] + '/' + p[0] : ''; }
 
   var STATE_COPY = {
     PERMISSION_DENIED: { title: 'Sem permissão', body: 'Sua conta não tem acesso a esta análise.' },
@@ -143,9 +147,29 @@
   function loadingHtml() {
     return '<div class="modLoadingState"><span class="modLoadingDot"></span>Carregando indicadores...</div>';
   }
-  function errorStateHtml(state, message) {
+  function errorStateHtml(state, message, err) {
     var copy = STATE_COPY[state] || STATE_COPY.BACKEND_ERROR;
+    // 30/11/2026: com o erro real em mãos, a mensagem diz o motivo (tempo limite, servidor, rede...), não um texto genérico
+    if (err && (!state || state === 'BACKEND_ERROR')) {
+      return '<div class="modErrorState"><div class="modStateTitle">Não foi possível carregar</div>Os indicadores não carregaram para este período: ' +
+        esc(motivoReal(err)) + '. Já tentei de novo automaticamente. <button type="button" class="modBtn modBtnSecondary dbRetryBtn" data-retry="tudo">Tentar novamente</button></div>';
+    }
     return '<div class="modErrorState"><div class="modStateTitle">' + esc(copy.title) + '</div>' + esc(copy.body) + '</div>';
+  }
+  function comparacaoNotaHtml() {
+    var c = partes.comparacao;
+    var per = c.inicio ? ' (' + dataBR(c.inicio) + ' a ' + dataBR(c.fim) + ')' : '';
+    if (c.estado === 'carregando') return '<p class="dbMuted dbComparacaoNota"><span class="modLoadingDot"></span>Comparação com o período anterior' + per + ' carregando...</p>';
+    if (c.estado === 'erro') return '<p class="dbComparacaoNota dbComparacaoErro">A comparação com o período anterior' + per + ' não carregou: ' + esc(c.motivo || 'erro') + '. Os números do período estão certos. <button type="button" class="modBtn modBtnSecondary dbRetryBtn" data-retry="tudo">Tentar novamente</button></p>';
+    return '';
+  }
+  function parteAvisoHtml(oque, parte) {
+    if (parte.estado === 'carregando') return '<div class="modLoadingState dbParteCarregando"><span class="modLoadingDot"></span>Carregando ' + esc(oque) + '...</div>';
+    if (parte.estado === 'erro') {
+      return '<div class="modErrorState dbParteAviso">A ' + esc(oque) + ' não carregou para este período: ' + esc(parte.motivo || 'erro') +
+        '. O resto da tela continua valendo. <button type="button" class="modBtn modBtnSecondary dbRetryBtn" data-retry="modelos">Tentar novamente</button></div>';
+    }
+    return '';
   }
 
   function loadFixtures() {
@@ -544,7 +568,12 @@
       esc(totalLoja + (totalLoja === 1 ? ' venda' : ' vendas')) + '</span><span class="dbListaBtns">' +
       botoes.map(function (b) { return listaBtnHtml(base + b[0], b[1]); }).join('') + '</span></div>';
     var listas = '';
-    if (isExpanded(LISTA_NS, base + 'veiculos') && dept === 'Novos') listas += listaHtml('Veículos vendidos', 'Modelo', listaVeiculos(listasOut, loja), totalLoja);
+    if (isExpanded(LISTA_NS, base + 'veiculos') && dept === 'Novos') {
+      // 30/11/2026: a lista de veículos vem da tabela de modelos (carrega por conta própria)
+      listas += (isRealTransport() && !listasOut.modelMetricsRows)
+        ? '<div class="dbLista">' + parteAvisoHtml('lista de veículos', partes.modelos.estado === 'ok' ? { estado: 'carregando' } : partes.modelos) + '</div>'
+        : listaHtml('Veículos vendidos', 'Modelo', listaVeiculos(listasOut, loja), totalLoja);
+    }
     if (isExpanded(LISTA_NS, base + 'vendedores')) listas += listaHtml('Vendedores', 'Vendedor', listaVendedores(listasOut, loja, dept), totalLoja);
     // lado a lado no computador, um embaixo do outro no celular (.dbListasGrade)
     return html + (listas ? '<div class="dbListasGrade">' + listas + '</div>' : '') + '</div>';
@@ -866,8 +895,13 @@
   }
 
   function modelAnalysisHtml(A, results, counts, isReal, previousOut) {
+    // 30/11/2026: a tabela de modelos carrega por conta própria; enquanto não chega (ou se falhar), só este bloco avisa.
+    if (isReal && !results.modelMetricsRows) {
+      return '<div class="dbModelSection">' + planClassificationHtml(A, counts) + '<h2>Análise por Modelos (Novos)</h2>' +
+        parteAvisoHtml('tabela de modelos', partes.modelos.estado === 'ok' ? { estado: 'carregando' } : partes.modelos) + '</div>';
+    }
     var modelRows = modelRowsForAnalysis(A, results, isReal);
-    var previousModelRows = previousOut ? modelRowsForAnalysis(A, previousOut, isReal) : null;
+    var previousModelRows = (previousOut && (!isReal || previousOut.modelMetricsRows)) ? modelRowsForAnalysis(A, previousOut, isReal) : null;
     var prevByModelo = null;
     if (previousModelRows) {
       prevByModelo = {};
@@ -1240,6 +1274,7 @@
       kpiPrimary('Produção Total', A.money(kpi.producao), null, prevKpi ? kpiCompareHtml(A, kpi.producao, prevKpi.producao, A.money(prevKpi.producao)) : '') +
       kpiReceitaTotalCardHtml(A, kpi.receitaTotal, prevKpi ? prevKpi.receitaTotal : null) +
       '</div>' +
+      (isReal ? comparacaoNotaHtml() : '') +
       '<div class="dbKpiDetailToggleWrap">' + detailToggleHtml('kpiDetail', 'main') + '</div>' +
       kpiDetailPanelHtml('kpiDetail', 'main', [
         { label: 'Complementares', items: [
@@ -1331,34 +1366,88 @@
     var mySeq = ++renderSeq;
     var panel = document.getElementById('dbPanel');
     if (panel) panel.innerHTML = loadingHtml();
-    // FC-1 (GAP-001): loadDashbiRealWithComparison fetches current+previous
-    // as one logical request pair -- renderSeq (mySeq check below) already
-    // treats them as a unit, so a superseded pair can never overwrite a
-    // newer one (Gate 22, this Wave's brief), same technique already used
-    // for the single-period fetch it replaces here.
-    window.NX_DASHBI_REAL_PROVIDER.loadDashbiRealWithComparison({ start: currentDateStart, end: currentDateEnd }).then(
-      function (payload) {
+    // 30/11/2026 (Luis): 1) métricas do período -> a tela aparece assim que chegam; 2) em paralelo, a tabela de modelos do
+    // período e as métricas da comparação; 3) por último, os modelos da comparação. Cada chamada com 1 nova tentativa e,
+    // se falhar, só o bloco dela mostra o aviso com o motivo real. Mesmas chamadas e mesmo período de comparação de antes.
+    var P = window.NX_DASHBI_REAL_PROVIDER, VM = window.NX_DASHBI_REAL_VIEW_MODEL;
+    var ini = currentDateStart, fim = currentDateEnd, prev = P.previousPeriodOf(ini, fim);
+    realOut = null; previousRealOut = null;
+    partes.modelos = { estado: 'carregando', motivo: null };
+    partes.comparacao = { estado: prev.start ? 'carregando' : 'ok', motivo: null, inicio: prev.start, fim: prev.end };
+    tenta(function () { return P.loadMetrics(ini, fim); }).then(
+      function (metrics) {
         if (mySeq !== renderSeq) return;
-        realOut = window.NX_DASHBI_REAL_VIEW_MODEL.buildRealOut(payload.current.metrics, payload.current.modelMetrics);
-        previousRealOut = payload.previous ? window.NX_DASHBI_REAL_VIEW_MODEL.buildRealOut(payload.previous.metrics, payload.previous.modelMetrics) : null;
+        realOut = VM.buildRealOut(metrics, { rows: [] });
+        realOut.modelMetricsRows = null;   // ainda não chegou (null = carregando ou falhou; [] = sem modelos no período)
         populateStoreFilterSelect(realOut);
-        renderPanel(applyStoreFilter(realOut), true, applyStoreFilter(previousRealOut));
+        redesenha(mySeq);
+        carregaModelos(mySeq, ini, fim);
+        if (prev.start) carregaComparacao(mySeq, prev);
       },
       function (err) {
         if (mySeq !== renderSeq) return;
-        // V2-SECURITY-02 (SEC-06): delegate to Auth Foundation's own
-        // established session-expiry handling, same pattern as
-        // gestao.js/score.js/coparticipado.js -- the mySeq guard above
-        // already discards late/superseded responses before this fires.
+        // V2-SECURITY-02 (SEC-06): sessão expirada segue o tratamento do Auth Foundation
         if (err && err.state === 'SESSION_EXPIRED' && window.NX_AUTH_CORE && typeof window.NX_AUTH_CORE.reportSessionExpired === 'function') {
           window.NX_AUTH_CORE.reportSessionExpired();
           return;
         }
+        registra('operational_metrics', ini, fim, err);
         var panel2 = document.getElementById('dbPanel');
-        if (panel2) panel2.innerHTML = errorStateHtml(err && err.state, err && err.message);
+        if (panel2) panel2.innerHTML = errorStateHtml(err && err.state, err && err.message, err);
       }
     );
   }
+  function tenta(fn) { return window.NX_ANALITICOS_ERROS ? window.NX_ANALITICOS_ERROS.comNovaTentativa(fn) : fn(); }
+  function registra(funcao, a, b, err) { if (window.NX_ANALITICOS_ERROS) window.NX_ANALITICOS_ERROS.registrar({ tela: 'Análise Geral', funcao: funcao, inicio: a, fim: b, err: err }); }
+  function redesenha(mySeq) { if (mySeq === renderSeq && realOut) renderPanel(applyStoreFilter(realOut), true, applyStoreFilter(previousRealOut)); }
+  function carregaModelos(mySeq, ini, fim) {
+    var P = window.NX_DASHBI_REAL_PROVIDER;
+    partes.modelos = { estado: 'carregando', motivo: null };
+    tenta(function () { return P.loadModels(ini, fim); }).then(function (mm) {
+      if (mySeq !== renderSeq || !realOut) return;
+      realOut.modelMetricsRows = mm.rows || []; partes.modelos = { estado: 'ok', motivo: null }; redesenha(mySeq);
+      if (previousRealOut) carregaModelosComparacao(mySeq);
+    }, function (err) {
+      if (mySeq !== renderSeq) return;
+      registra('operational_model_metrics', ini, fim, err);
+      partes.modelos = { estado: 'erro', motivo: motivoReal(err) }; redesenha(mySeq);
+    });
+  }
+  function carregaComparacao(mySeq, prev) {
+    var P = window.NX_DASHBI_REAL_PROVIDER, VM = window.NX_DASHBI_REAL_VIEW_MODEL;
+    partes.comparacao = { estado: 'carregando', motivo: null, inicio: prev.start, fim: prev.end };
+    tenta(function () { return P.loadMetrics(prev.start, prev.end); }).then(function (pm) {
+      if (mySeq !== renderSeq) return;
+      previousRealOut = VM.buildRealOut(pm, { rows: [] }); previousRealOut.modelMetricsRows = null;
+      partes.comparacao.estado = 'ok'; redesenha(mySeq);
+      if (partes.modelos.estado === 'ok') carregaModelosComparacao(mySeq);
+    }, function (err) {
+      if (mySeq !== renderSeq) return;
+      registra('operational_metrics (comparação)', prev.start, prev.end, err);
+      partes.comparacao = { estado: 'erro', motivo: motivoReal(err), inicio: prev.start, fim: prev.end }; redesenha(mySeq);
+    });
+  }
+  // Modelos da comparação: só depois dos modelos do período (menos carga ao mesmo tempo). Se falhar, a tabela de modelos
+  // aparece sem a comparação (nunca compara com zero); o erro fica registrado.
+  function carregaModelosComparacao(mySeq) {
+    var P = window.NX_DASHBI_REAL_PROVIDER, c = partes.comparacao;
+    if (!previousRealOut || previousRealOut.modelMetricsRows || previousRealOut._modelosPedidos || !c.inicio) return;
+    previousRealOut._modelosPedidos = true;
+    tenta(function () { return P.loadModels(c.inicio, c.fim); }).then(function (mm) {
+      if (mySeq !== renderSeq || !previousRealOut) return;
+      previousRealOut.modelMetricsRows = mm.rows || []; redesenha(mySeq);
+    }, function (err) {
+      if (mySeq !== renderSeq) return;
+      registra('operational_model_metrics (comparação)', c.inicio, c.fim, err);
+    });
+  }
+  // Botões "Tentar novamente": 'modelos' refaz só a tabela de modelos; 'tudo' recarrega o período.
+  document.addEventListener('click', function (ev) {
+    var b = ev.target && ev.target.closest ? ev.target.closest('.dbRetryBtn') : null;
+    if (!b) return;
+    if (b.getAttribute('data-retry') === 'modelos' && realOut) carregaModelos(renderSeq, currentDateStart, currentDateEnd);
+    else { realOut = null; previousRealOut = null; render(); }
+  });
 
   // FI-UX-1 (Gate 9/22): local-calendar-date formatting -- NEVER
   // .toISOString(), which shifts the calendar date for hosts whose local

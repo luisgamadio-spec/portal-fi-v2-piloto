@@ -52,7 +52,8 @@
       return Promise.reject({ state: 'SESSION_EXPIRED', message: 'Sessão indisponível.' });
     }
 
-    return window.NX_AUTH.getAccessToken().then(function (token) {
+    var E = window.NX_ANALITICOS_ERROS;
+    var uma = function () { return window.NX_AUTH.getAccessToken().then(function (token) {
       if (!token) return Promise.reject({ state: 'SESSION_EXPIRED', message: 'Sessão expirada.' });
 
       return fetch(cfg.supabaseUrl + '/rest/v1/rpc/operational_fandi_dashboard', {
@@ -72,17 +73,20 @@
         return resp.json().catch(function () { return null; }).then(function (body) {
           if (!resp.ok) {
             var code = body && body.code;
+            // 30/11/2026: o erro leva o código e o HTTP reais (motivo real na tela e no registro)
+            if (E) { var e = E.de(resp, body); e.state = classifyError(code, resp.status); return Promise.reject(e); }
             return Promise.reject({ state: classifyError(code, resp.status), message: (body && body.message) || 'Erro ao carregar dados.' });
           }
           if (hasSensitiveShape(body)) {
-            return Promise.reject({ state: 'BACKEND_ERROR', message: 'Resposta inesperada do servidor.' });
+            return Promise.reject(E ? E.inesperado() : { state: 'BACKEND_ERROR', message: 'Resposta inesperada do servidor.' });
           }
           return body;
         });
       }, function () {
-        return Promise.reject({ state: 'BACKEND_ERROR', message: 'Falha de rede.' });
+        return Promise.reject(E ? E.deRede() : { state: 'BACKEND_ERROR', message: 'Falha de rede.' });
       });
-    });
+    }); };
+    return E ? E.comNovaTentativa(uma) : uma();
   }
 
   window.NX_GESTAO_REAL_PROVIDER = {

@@ -1159,6 +1159,9 @@
   function renderPanel(out, isReal, previousOut) {
     var A = window.NX_DASHBI_ADAPTER;
     var panel = document.getElementById('dbPanel');
+    // 30/11/2026: as partes chegam depois (modelos, comparação); se o usuário já saiu da Análise Geral, o painel não existe
+    // mais e não há o que redesenhar.
+    if (!panel) return;
     // FC-1.1, CHANGE-03: subnav now lives in its own static shell slot
     // (#dbSubnav, positioned above the filters in pageShellHtml), not
     // inside #dbPanel's own rebuilt HTML -- rendered here, alongside the

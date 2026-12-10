@@ -4529,10 +4529,13 @@
       ? Promise.resolve(suState.linhasLifetime)
       : SU_PROVIDER.loadUsageData(suState.telemetryStartedAt || '2020-01-01T00:00:00-03:00', new Date().toISOString(), {}).then(function (data) {
         suState.linhasLifetime = data.linhas || [];
+        suState.usuariosTeste = data.usuarios_teste || [];   // 10/12/2026: ids dos usuários de teste (vêm do servidor)
         return suState.linhasLifetime;
       });
     return Promise.all([usersPromise, lifetimePromise]).then(function (results) {
-      return SU_VM.neverUsed(results[0], results[1]);
+      // 10/12/2026: usuário de teste nunca aparece em "Nunca utilizaram" (regra única: usuarios.usuario_teste).
+      var teste = suState.usuariosTeste || [];
+      return SU_VM.neverUsed((results[0] || []).filter(function (u) { return teste.indexOf(u.id) === -1; }), results[1]);
     });
   }
 

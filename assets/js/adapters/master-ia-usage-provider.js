@@ -48,8 +48,10 @@
   }
 
   // dtIni/dtFim: 'AAAA-MM-DD' (dias de Brasília; o servidor converte para o fuso).
-  function loadUsage(dtIni, dtFim) {
-    return callRpc('master_ia_usage_data', { p_start: dtIni, p_end: dtFim }).then(function (data) {
+  // ambiente: 'producao' (padrão) | 'homolog' (10/12/2026).
+  function loadUsage(dtIni, dtFim, ambiente) {
+    var amb = ambiente === 'homolog' ? 'homolog' : 'producao';
+    return callRpc('master_ia_usage_data', { p_start: dtIni, p_end: dtFim, p_ambiente: amb }).then(function (data) {
       if (!data || !Array.isArray(data.linhas) || !Array.isArray(data.elegiveis)) {
         return Promise.reject({ state: 'MALFORMED_RESPONSE', message: 'Resposta inesperada do servidor.' });
       }
@@ -57,5 +59,16 @@
     });
   }
 
-  window.NX_MASTER_IA_USAGE_PROVIDER = { loadUsage: loadUsage };
+  // 14/12/2026 (Passo 4): gostei / não gostei agrupados (master_ia_avaliacoes_data) — só contagens, sem pessoa.
+  function loadAvaliacoes(dtIni, dtFim, ambiente) {
+    var amb = ambiente === 'homolog' ? 'homolog' : 'producao';
+    return callRpc('master_ia_avaliacoes_data', { p_start: dtIni, p_end: dtFim, p_ambiente: amb }).then(function (data) {
+      if (!data || !Array.isArray(data.respostas) || !Array.isArray(data.por_ferramenta)) {
+        return Promise.reject({ state: 'MALFORMED_RESPONSE', message: 'Resposta inesperada do servidor.' });
+      }
+      return data;
+    });
+  }
+
+  window.NX_MASTER_IA_USAGE_PROVIDER = { loadUsage: loadUsage, loadAvaliacoes: loadAvaliacoes };
 })();

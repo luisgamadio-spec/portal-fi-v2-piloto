@@ -11,7 +11,8 @@
   var sh = null; // utilitários do shell: esc, errorStateHtml, renderPanel, renderNxModal, clearNxModal, fieldRow, SU_VM, filtroSelectHtml
   var st = {
     loading: false, loaded: false, error: null, dados: null,
-    filtros: { preset: '30d', dtIni: '', dtFim: '', loja: '', departamento: '', perfil: '', busca: '' },
+    aval: null, avalErro: null, avalCarregando: false, // 14/12/2026: gostei / não gostei (master_ia_avaliacoes_data)
+    filtros: { preset: '30d', dtIni: '', dtFim: '', loja: '', departamento: '', perfil: '', busca: '', ambiente: 'producao' },
     ordenacao: 'ultimo_uso_desc', nuncaAberto: false, drawerId: null
   };
 
@@ -22,13 +23,36 @@
     if (!st.filtros.dtIni) { var p = sh.SU_VM.applyPreset('30d', null); st.filtros.dtIni = p.dtIni; st.filtros.dtFim = p.dtFim; }
     load();
   }
+  // 18/12/2026: número da carga mais recente; resposta de uma carga antiga (troca rápida de período ou ambiente) é descartada
+  var cargaAtual = 0;
   function load() {
-    st.loading = true; st.error = null; sh.renderPanel();
-    window.NX_MASTER_IA_USAGE_PROVIDER.loadUsage(st.filtros.dtIni, st.filtros.dtFim).then(function (d) {
+    var carga = ++cargaAtual, f = st.filtros;
+    st.loading = true; st.error = null; st.aval = null; st.avalErro = null; st.avalCarregando = true; sh.renderPanel();
+    var P = window.NX_MASTER_IA_USAGE_PROVIDER;
+    // 18/12/2026: o uso é desenhado assim que chega; as avaliações, em paralelo, preenchem a própria seção quando
+    // chegarem (com o próprio "carregando"). Se elas falharem (ex.: banco ainda sem a função), só a seção delas avisa.
+    P.loadUsage(f.dtIni, f.dtFim, f.ambiente).then(function (d) {
+      if (carga !== cargaAtual) return;
       st.dados = d; st.loading = false; st.loaded = true; sh.renderPanel();
     }, function (err) {
+      if (carga !== cargaAtual) return;
       st.loading = false; st.loaded = false; st.error = err || { state: 'RPC_ERROR' }; sh.renderPanel();
     });
+    var av = typeof P.loadAvaliacoes === 'function'
+      ? P.loadAvaliacoes(f.dtIni, f.dtFim, f.ambiente)
+      : Promise.reject({ message: 'indisponível' });
+    av.then(function (a) {
+      if (carga !== cargaAtual) return;
+      st.aval = a; st.avalErro = null; st.avalCarregando = false; redesenhaAvaliacoes();
+    }, function (e) {
+      if (carga !== cargaAtual) return;
+      st.aval = null; st.avalErro = e || {}; st.avalCarregando = false; redesenhaAvaliacoes();
+    });
+  }
+  // só a seção das avaliações, se o uso já estiver na tela (senão ela entra junto com o uso)
+  function redesenhaAvaliacoes() {
+    var a = document.getElementById('iaAvalArea');
+    if (a) a.innerHTML = avaliacoesHtml();
   }
 
   function up(v) { return String(v || '').trim().toUpperCase(); }
@@ -66,7 +90,11 @@
     var txtEst = 'De 02/10/2026' + (ini ? ' até ' + esc(sh.SU_VM.fmtDateTimeBR(ini)) : ' até agora') +
       ', as perguntas são <b>estimadas</b> pela auditoria da Brabus IA (ferramentas da mesma conversa com menos de 60 s entre si contam como 1 pergunta); perguntas respondidas sem ferramenta não aparecem nesse período.';
     var txtReg = ini ? ' A partir de ' + esc(sh.SU_VM.fmtDateTimeBR(ini)) + ', cada pergunta é registrada (sem o texto).' : ' O registro por pergunta começa na primeira pergunta feita depois da atualização da Brabus IA de 26/10/2026.';
-    return '<div class="note suBanner suBannerOk"><b>Só utilização — o texto das perguntas nunca é guardado.</b><p class="maSubtle">' + txtEst + txtReg + '</p></div>';
+    var txtAmb = d.ambiente === 'homolog'
+      ? ' <b>Vendo a homologação</b>: perguntas da Brabus IA de teste e dos usuários de teste — não são uso real.' +
+        (d.sem_marcacao ? ' ' + d.sem_marcacao + ' pergunta(s) sem marcação (feitas em 10/12, antes da marcação; não dá para saber o ambiente).' : '')
+      : ' Mostrando só a produção (uso real).';
+    return '<div class="note suBanner suBannerOk"><b>Só utilização — o texto das perguntas nunca é guardado.</b><p class="maSubtle">' + txtEst + txtReg + txtAmb + '</p></div>';
   }
 
   function html() {
@@ -80,6 +108,9 @@
     out += '<div class="suPresetGroup">' + presets.map(function (p) {
       return '<button type="button" class="' + (f.preset === p[0] ? 'modBtn' : 'modBtnGhost') + ' iaPresetBtn" data-preset="' + p[0] + '">' + p[1] + '</button>';
     }).join('') + '<button type="button" class="modBtnGhost" id="iaExportBtn">Exportar XLSX</button></div>';
+    out += '<div class="suPresetGroup" role="group" aria-label="Ambiente">' + [['producao', 'Produção'], ['homolog', 'Homologação']].map(function (a) {
+      return '<button type="button" class="' + (f.ambiente === a[0] ? 'modBtn' : 'modBtnGhost') + ' iaAmbBtn" data-amb="' + a[0] + '" aria-pressed="' + (f.ambiente === a[0]) + '">' + a[1] + '</button>';
+    }).join('') + '</div>';
     out += '<div class="modFilters">' +
       '<div class="modField"><label for="iaDtIni">Data inicial</label><input type="date" id="iaDtIni" value="' + esc(f.dtIni) + '"></div>' +
       '<div class="modField"><label for="iaDtFim">Data final</label><input type="date" id="iaDtFim" value="' + esc(f.dtFim) + '"></div>' +
@@ -126,7 +157,59 @@
         '<div class="udsCol udsColAcao"><button type="button" class="modBtnGhost iaDetailBtn" data-id="' + esc(l.usuario_id) + '">Ver detalhes</button></div></div>';
     }).join('');
     out += '<div class="udsList">' + head + (rows || '<p class="note" style="padding:16px">Nenhuma pergunta registrada para os filtros selecionados.</p>') + '</div>';
+    out += '<div id="iaAvalArea">' + avaliacoesHtml() + '</div>';
     out += nuncaHtml(nunca);
+    return out;
+  }
+
+  /* 14/12/2026 (Passo 4): gostei / não gostei das respostas, por período (o mesmo da tela), por ferramenta e por
+     perfil, com os motivos do "não gostei". Só contagens: nada de pessoa nem de texto. Filtros de loja,
+     departamento e perfil valem aqui; a pesquisa por nome não (não há nome nas avaliações). */
+  var MOTIVOS = [['numero_errado', 'Número errado'], ['nao_entendeu', 'Não entendeu a pergunta'], ['demorou', 'Demorou'], ['nao_respondeu', 'Não respondeu'], ['', 'Sem motivo']];
+  function nomeFerramenta(f) { return f === 'sem_ferramenta' ? 'Conversa (sem ferramenta)' : String(f || '').replace(/_/g, ' '); }
+  function somaPor(lista, chave) {
+    var g = {};
+    lista.forEach(function (x) {
+      var k = chave(x); if (!g[k]) g[k] = { gostei: 0, nao_gostei: 0 };
+      g[k][x.avaliacao === 'gostei' ? 'gostei' : 'nao_gostei'] += x.qtd || 0;
+    });
+    return g;
+  }
+  function pct(a, b) { return a + b ? Math.round(100 * a / (a + b)) + '%' : '—'; }
+  function tabelaAval(titulo, rotuloCol, grupos, nome) {
+    var esc = sh.esc;
+    var ks = Object.keys(grupos).sort(function (a, b) { return (grupos[b].gostei + grupos[b].nao_gostei) - (grupos[a].gostei + grupos[a].nao_gostei) || a.localeCompare(b, 'pt-BR'); });
+    if (!ks.length) return '';
+    return '<h4>' + esc(titulo) + '</h4><div class="udsList iaAvalTabela"><div class="udsRow udsRowHead"><div class="udsMain">' + esc(rotuloCol) + '</div>' +
+      '<div class="udsCol udsColNum">Gostei</div><div class="udsCol udsColNum">Não gostei</div><div class="udsCol udsColNum">% gostei</div></div>' +
+      ks.map(function (k) {
+        var g = grupos[k];
+        return '<div class="udsRow"><div class="udsMain"><div class="udsName">' + esc(nome(k)) + '</div></div>' +
+          '<div class="udsCol udsColNum" data-label="Gostei">' + g.gostei + '</div><div class="udsCol udsColNum" data-label="Não gostei">' + g.nao_gostei + '</div>' +
+          '<div class="udsCol udsColNum" data-label="% gostei">' + pct(g.gostei, g.nao_gostei) + '</div></div>';
+      }).join('') + '</div>';
+  }
+  function avaliacoesHtml() {
+    var out = '<h3>Avaliações das respostas (gostei / não gostei)</h3>';
+    if (st.avalCarregando) return out + '<div class="modLoadingState"><span class="modLoadingDot"></span>Carregando avaliações...</div>';
+    if (st.avalErro || !st.aval) return out + '<p class="note">Avaliações indisponíveis neste ambiente agora.</p>';
+    // 18/12/2026: com a pesquisa preenchida, avisa que ela filtrou só o uso, não estes números
+    if (up(st.filtros.busca)) out += '<p class="note">A pesquisa não vale para as avaliações: aqui elas aparecem só em totais, sem a pessoa (os filtros de loja, departamento e perfil valem).</p>';
+    var f = { loja: st.filtros.loja, departamento: st.filtros.departamento, perfil: st.filtros.perfil, busca: '' };
+    var resp = (st.aval.respostas || []).filter(function (x) { return confere(x, f); });
+    var porFer = (st.aval.por_ferramenta || []).filter(function (x) { return confere(x, f); });
+    var tot = somaPor(resp, function () { return 'total'; }).total || { gostei: 0, nao_gostei: 0 };
+    out += '<div class="suKpiCards">' +
+      '<div class="pcCard"><div class="pcCardK">Gostei</div><div class="pcCardV" id="iaKpiGostei">' + tot.gostei + '</div></div>' +
+      '<div class="pcCard"><div class="pcCardK">Não gostei</div><div class="pcCardV" id="iaKpiNaoGostei">' + tot.nao_gostei + '</div></div>' +
+      '<div class="pcCard"><div class="pcCardK">% gostei</div><div class="pcCardV">' + pct(tot.gostei, tot.nao_gostei) + '</div></div></div>';
+    if (!tot.gostei && !tot.nao_gostei) return out + '<p class="note">Nenhuma resposta avaliada no período.</p>';
+    out += tabelaAval('Por ferramenta (uma resposta com duas ferramentas conta nas duas)', 'Ferramenta', somaPor(porFer, function (x) { return x.ferramenta; }), nomeFerramenta);
+    out += tabelaAval('Por perfil', 'Perfil', somaPor(resp, function (x) { return up(x.perfil) || '—'; }), function (k) { return k; });
+    var mot = {}; resp.filter(function (x) { return x.avaliacao === 'nao_gostei'; }).forEach(function (x) { var k = x.motivo || ''; mot[k] = (mot[k] || 0) + (x.qtd || 0); });
+    out += '<h4>Motivos do "não gostei"</h4><div class="udsCompareGrid iaTemas">' + MOTIVOS.filter(function (m) { return mot[m[0]]; }).map(function (m) {
+      return '<div class="udsCompareCard"><div class="udsCompareTitle">' + sh.esc(m[1]) + '</div><div class="udsCompareRow"><span>Respostas</span><b>' + mot[m[0]] + '</b></div></div>';
+    }).join('') + '</div>';
     return out;
   }
 
@@ -166,7 +249,7 @@
     var wb = XLSX.utils.book_new();
     XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(dados.length ? dados : [{ 'Aviso': 'Nenhuma pergunta no período.' }]), 'Utilizacao');
     XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(nunca.length ? nunca : [{ 'Aviso': 'Todos os usuários com acesso já utilizaram.' }]), 'Nunca utilizaram');
-    XLSX.writeFile(wb, 'utilizacao_brabus_ia_' + st.filtros.dtIni + '_a_' + st.filtros.dtFim + '.xlsx');
+    XLSX.writeFile(wb, 'utilizacao_brabus_ia_' + (st.filtros.ambiente === 'homolog' ? 'homologacao_' : '') + st.filtros.dtIni + '_a_' + st.filtros.dtFim + '.xlsx');
   }
 
   function setPreset(p) {
@@ -179,6 +262,9 @@
     on('iaRetryBtn', 'click', load);
     document.querySelectorAll('.iaPresetBtn').forEach(function (el) { el.addEventListener('click', function () { setPreset(el.getAttribute('data-preset')); }); });
     on('iaExportBtn', 'click', exportar);
+    document.querySelectorAll('.iaAmbBtn').forEach(function (el) { el.addEventListener('click', function () {
+      var a = el.getAttribute('data-amb'); if (a === st.filtros.ambiente) return; st.filtros.ambiente = a; load();
+    }); });
     on('iaDtIni', 'change', function (e) { st.filtros.preset = 'custom'; st.filtros.dtIni = e.target.value; load(); });
     on('iaDtFim', 'change', function (e) { st.filtros.preset = 'custom'; st.filtros.dtFim = e.target.value; load(); });
     on('iaLoja', 'change', function (e) { st.filtros.loja = e.target.value; sh.renderPanel(); });

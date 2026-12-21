@@ -83,17 +83,25 @@
     try { return crypto.randomUUID(); } catch (e) { return String(Date.now()) + Math.random().toString(16).slice(2); }
   }
 
-  var chat = { historico: [], sessao: novoId(), enviando: false };
+  // aberturaEspera (18/12/2026): abertura pedida e ainda dentro do prazo de espera (ver carregarAbertura)
+  var chat = { historico: [], sessao: novoId(), enviando: false, abertura: null, aberturaPedida: false, aberturaEspera: null };
 
   function resetChat() {
-    chat = { historico: [], sessao: novoId(), enviando: false };
+    chat = { historico: [], sessao: novoId(), enviando: false, abertura: null, aberturaPedida: false, aberturaEspera: null };
   }
 
   function config() { return window.NX_INTELLIGENCE_CONFIG || {}; }
 
+  // 10/12/2026 (Luis): a homologação tem a própria função (brabus-intelligence-homolog), escolhida pela
+  // configuração do site (biFunction). Sem esse campo — produção — continua brabus-intelligence.
+  function nomeDaFuncao() {
+    var f = config().biFunction;
+    return (typeof f === 'string' && /^brabus-intelligence(-homolog)?$/.test(f)) ? f : 'brabus-intelligence';
+  }
+
   function endpoint() {
     var url = config().supabaseUrl;
-    return url ? String(url).replace(/\/$/, '') + '/functions/v1/brabus-intelligence' : null;
+    return url ? String(url).replace(/\/$/, '') + '/functions/v1/' + nomeDaFuncao() : null;
   }
 
   function accessToken() {
@@ -130,8 +138,41 @@
     });
   }
 
+  // 14/12/2026 (Passo 4): RPC do Portal com a sessão do usuário (só bi_avaliar). Sem texto: id da resposta + avaliação.
+  // 18/12/2026: limite de 15 s (como o callRpc do provider da Utilização), para uma chamada presa não travar a barra.
+  // No erro, a mensagem do servidor vai em err.servidor; quem chama decide se mostra.
+  var RPC_PORTAL_TIMEOUT_MS = 15000;
+  function rpcPortal(fn, params) {
+    var url = config().supabaseUrl;
+    return accessToken().then(function (token) {
+      if (!url || !token) throw new Error('sem sessão');
+      var ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+      var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, RPC_PORTAL_TIMEOUT_MS) : null;
+      return fetch(String(url).replace(/\/$/, '') + '/rest/v1/rpc/' + fn, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token, apikey: config().supabasePublishableKey || '' },
+        body: JSON.stringify(params),
+        signal: ctrl ? ctrl.signal : undefined
+      }).then(function (res) {
+        return res.json().catch(function () { return null; }).then(function (body) {
+          clearTimeout(timer);
+          if (!res.ok) {
+            var err = new Error('HTTP ' + res.status);
+            err.servidor = body && typeof body.message === 'string' ? body.message : '';
+            throw err;
+          }
+          return body;
+        });
+      }, function (err) {
+        clearTimeout(timer);
+        throw (err && err.name === 'AbortError') ? new Error('tempo esgotado') : err;
+      });
+    });
+  }
+
   // extra: voice fields ({ audio_base64, audio_mime, falar }) merged into the same body
   function pedir(pergunta, extra) {
+    var conversa = chat; // 18/12/2026: a sessão devolvida só vale para a conversa que perguntou (logout troca a conversa)
     var corpo = {
       pergunta: pergunta,
       sessao_id: chat.sessao,
@@ -144,7 +185,7 @@
       if (r.status !== 200 || typeof r.j.resposta !== 'string') {
         throw new Error(r.j.erro || 'Não consegui responder agora. Tente de novo em instantes.');
       }
-      if (r.j.sessao_id) chat.sessao = String(r.j.sessao_id);
+      if (r.j.sessao_id && conversa === chat) chat.sessao = String(r.j.sessao_id);
       return r.j;
     });
   }
@@ -1642,7 +1683,7 @@
     return d;
   }
 
-  function bolhaResposta(texto, ferramentas, blocos, avisoVoz, tempos) {
+  function bolhaResposta(texto, ferramentas, blocos, avisoVoz, tempos, msg) {
     var d = el('div', 'biMsg biMsgBot');
     var cards = renderBlocos(blocos);
     if (cards) { d.className += ' biMsgComCartoes'; d.appendChild(cards); }
@@ -1652,7 +1693,80 @@
     if (avisoVoz) d.appendChild(el('p', 'biAvisoVoz', String(avisoVoz)));
     var linhaTempos = tempos && temposVisiveis() ? linhaDeTempos(tempos) : null;
     if (linhaTempos) d.appendChild(linhaTempos);
+    var barra = barraAvaliacao(msg);
+    if (barra) d.appendChild(barra);
     return d;
+  }
+
+  /* AVALIAÇÃO (Passo 4, 14/12/2026): gostei / não gostei em cada resposta; no "não gostei", motivo opcional de
+     lista fixa. Grava só o identificador da resposta + a avaliação (o banco completa pessoa, perfil, loja,
+     ferramentas e ambiente). Nada de texto livre. Sem resposta_id (banco antigo), a barra não aparece. */
+  var MOTIVOS_AVALIACAO = [['numero_errado', 'Número errado'], ['nao_entendeu', 'Não entendeu a pergunta'], ['demorou', 'Demorou'], ['nao_respondeu', 'Não respondeu']];
+  var SVG_POLEGAR = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" aria-hidden="true" focusable="false">' +
+    '<path d="M7 11v9H4v-9h3zm2 9h7.6a2 2 0 0 0 2-1.6l1.2-6A2 2 0 0 0 17.8 10H14V6.5A2.5 2.5 0 0 0 11.5 4L9 11v9z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>';
+
+  function botaoAvaliacao(rotulo, ativo, invertido) {
+    var b = el('button', 'biAvBtn' + (ativo ? ' biAvOn' : '') + (invertido ? ' biAvBaixo' : ''));
+    b.type = 'button';
+    b.innerHTML = SVG_POLEGAR; // constante, sem texto do modelo
+    b.title = rotulo;
+    b.setAttribute('aria-label', rotulo);
+    b.setAttribute('aria-pressed', ativo ? 'true' : 'false');
+    return b;
+  }
+
+  function barraAvaliacao(m) {
+    var id = m && Number(m.resposta_id);
+    if (!id || !isFinite(id)) return null;
+    var box = el('div', 'biAvaliar');
+    function desenha() {
+      box.textContent = '';
+      // 18/12/2026: enquanto a avaliação vai ao banco, os botões ficam desabilitados (apagados) e voltam no fim
+      var ocupado = !!m.avEnviando;
+      box.className = 'biAvaliar' + (ocupado ? ' biAvEnviando' : '');
+      box.setAttribute('aria-busy', ocupado ? 'true' : 'false');
+      var up = botaoAvaliacao('Gostei', m.avaliacao === 'gostei', false);
+      var dn = botaoAvaliacao('Não gostei', m.avaliacao === 'nao_gostei', true);
+      up.disabled = ocupado; dn.disabled = ocupado;
+      up.addEventListener('click', function () { avaliar(m, 'gostei', null, desenha); });
+      dn.addEventListener('click', function () { avaliar(m, 'nao_gostei', m.avaliacao === 'nao_gostei' ? m.motivo : null, desenha); });
+      box.appendChild(up); box.appendChild(dn);
+      if (m.avaliacao === 'gostei') box.appendChild(el('span', 'biAvObrigado', 'Obrigado pela avaliação.'));
+      if (m.avaliacao === 'nao_gostei') {
+        var mot = el('div', 'biAvMotivos');
+        mot.appendChild(el('span', 'biAvRotulo', 'O que houve? (opcional)'));
+        MOTIVOS_AVALIACAO.forEach(function (x) {
+          var on = m.motivo === x[0];
+          var b = el('button', 'biChipTag biAvMotivo' + (on ? ' biChipAccent' : ''), x[1]);
+          b.type = 'button';
+          b.disabled = ocupado;
+          b.setAttribute('aria-pressed', on ? 'true' : 'false');
+          b.addEventListener('click', function () { avaliar(m, 'nao_gostei', on ? null : x[0], desenha); });
+          mot.appendChild(b);
+        });
+        box.appendChild(mot);
+      }
+      if (m.avErro) box.appendChild(el('span', 'biAvErro', m.avErro));
+    }
+    desenha();
+    return box;
+  }
+
+  function avaliar(m, avaliacao, motivo, redesenha) {
+    if (m.avEnviando) return;
+    var antes = { a: m.avaliacao, mo: m.motivo };
+    m.avEnviando = true; m.avaliacao = avaliacao; m.motivo = motivo; m.avErro = null;
+    redesenha();
+    rpcPortal('bi_avaliar', { p_pergunta_id: Number(m.resposta_id), p_avaliacao: avaliacao, p_motivo: motivo }).then(function () {
+      m.avEnviando = false;
+      redesenha(); // reabilita os botões
+    }, function (e) {
+      m.avEnviando = false; m.avaliacao = antes.a; m.motivo = antes.mo;
+      // limite de avaliações: mostra a mensagem do servidor; qualquer outro erro, a mensagem de sempre
+      var srv = e && typeof e.servidor === 'string' ? e.servidor : '';
+      m.avErro = srv.indexOf('Limite de avaliações') === 0 ? srv.slice(0, 160) : 'Não consegui registrar a avaliação agora. Tente de novo.';
+      redesenha();
+    });
   }
 
   // Dev-only timing line (backend `tempos`): hidden by default everywhere; shown only with
@@ -1711,7 +1825,92 @@
     if (body) body.scrollTop = body.scrollHeight;
   }
 
-  function renderVazio(lista) {
+  /* ABERTURA (Passo 5, 14/12/2026): ao abrir uma conversa vazia, a função devolve o cumprimento pelo primeiro nome
+     e pela hora de Brasília + 2 ou 3 atalhos pelo uso. Sem modelo de linguagem e sem contar como pergunta.
+     Falhou → fica a tela de sugestões de sempre.
+     18/12/2026: enquanto a abertura não chega, a conversa vazia mostra só um texto curto, sem botões, por até
+     ESPERA_ABERTURA_MS (nada troca de lugar sob o cursor); não chegou nesse prazo ou falhou → sugestões fixas, que não
+     são mais trocadas (a abertura que chegar depois é descartada para esta conversa). A lista nunca é limpa com pergunta
+     em andamento ou já na tela: a abertura entra no topo. Ao reabrir a conversa vazia, cumprimento de outro período do
+     dia ou com mais de VALIDADE_ABERTURA_MS é pedido de novo; se a tentativa anterior acabou sem abertura (falhou ou
+     passou do prazo), também (o texto de espera aparece na hora em que o painel abre, antes de a pessoa mirar). */
+  var ESPERA_ABERTURA_MS = 3000;
+  var VALIDADE_ABERTURA_MS = 30 * 60 * 1000;
+
+  // Período do cumprimento pela hora de Brasília: mesmas faixas da função (agent/abertura.ts, saudacao).
+  function periodoBrasilia() {
+    try {
+      var h = Number(new Intl.DateTimeFormat('en-GB', { timeZone: 'America/Sao_Paulo', hour: '2-digit', hourCycle: 'h23' }).format(new Date())) % 24;
+      if (!isFinite(h)) return null;
+      return h >= 5 && h < 12 ? 'bom dia' : h >= 12 && h < 18 ? 'boa tarde' : 'boa noite';
+    } catch (e) { return null; }
+  }
+
+  function aberturaVelha(a) {
+    var idade = Date.now() - a.recebidaEm;
+    return !(idade >= 0 && idade < VALIDADE_ABERTURA_MS) || periodoBrasilia() !== a.periodo;
+  }
+
+  // Conversa vazia de verdade: nada no histórico, nenhuma pergunta em andamento e nenhuma bolha de pergunta,
+  // resposta ou erro na tela (o cumprimento e as sugestões não contam).
+  function conversaVaziaNaTela(lista) {
+    return !chat.historico.length && !chat.enviando && !(lista && lista.querySelector('.biMsg:not(.biAbertura)'));
+  }
+
+  function bolhaAbertura(a) {
+    var d = el('div', 'biMsg biMsgBot biAbertura');
+    d.appendChild(el('p', null, a.cumprimento));
+    if (a.atalhos.length) {
+      var sug = el('div', 'biSugestoes');
+      a.atalhos.forEach(function (x) {
+        var b = el('button', 'biChip', x.rotulo);
+        b.type = 'button';
+        b.title = x.pergunta;
+        b.addEventListener('click', function () { enviar(x.pergunta); });
+        sug.appendChild(b);
+      });
+      d.appendChild(sug);
+    }
+    return d;
+  }
+
+  function carregarAbertura() {
+    if (chat.aberturaPedida || chat.abertura || chat.historico.length) return;
+    chat.aberturaPedida = true;
+    var conversa = chat;
+    var espera = { ativa: true };
+    var timer = null;
+    conversa.aberturaEspera = espera;
+    // fim da espera (resposta, falha ou prazo, o que vier primeiro); true se ainda é a mesma conversa
+    var encerra = function () {
+      if (!espera.ativa) return false;
+      espera.ativa = false;
+      clearTimeout(timer);
+      if (conversa.aberturaEspera === espera) conversa.aberturaEspera = null;
+      return conversa === chat;
+    };
+    timer = setTimeout(function () { if (encerra()) mostraSugestoesFixas(); }, ESPERA_ABERTURA_MS);
+    chamarBi({ abertura: true }).then(function (r) {
+      if (!encerra()) return; // conversa trocada ou chegou depois do prazo: descartada
+      if (r.status !== 200 || !r.j || typeof r.j.cumprimento !== 'string' || !r.j.cumprimento) { mostraSugestoesFixas(); return; }
+      var atalhos = (Array.isArray(r.j.atalhos) ? r.j.atalhos : []).filter(function (x) {
+        return x && typeof x.rotulo === 'string' && typeof x.pergunta === 'string';
+      }).slice(0, 3);
+      chat.abertura = { cumprimento: String(r.j.cumprimento).slice(0, 120), atalhos: atalhos, periodo: periodoBrasilia(), recebidaEm: Date.now() };
+      var lista = document.getElementById('biLista');
+      if (!lista) return;
+      if (conversaVaziaNaTela(lista)) { renderConversa(); return; }
+      // já há pergunta na tela (em andamento ou respondida): a abertura entra no topo, sem apagar nada
+      var nova = bolhaAbertura(chat.abertura);
+      var antiga = lista.querySelector('.biAbertura');
+      if (antiga) lista.replaceChild(nova, antiga); else lista.insertBefore(nova, lista.firstChild);
+      rolar();
+    }, function () {
+      if (encerra()) mostraSugestoesFixas();
+    });
+  }
+
+  function blocoSugestoesFixas() {
     var vazio = el('div', 'biVazio');
     vazio.appendChild(el('p', null, 'Pergunte sobre planos, parcelas, entrada mínima, antecipação ou resultados. Por exemplo:'));
     var sug = el('div', 'biSugestoes');
@@ -1722,16 +1921,37 @@
       sug.appendChild(b);
     });
     vazio.appendChild(sug);
-    lista.appendChild(vazio);
+    return vazio;
+  }
+
+  // Prazo esgotado ou abertura falhou: o texto de espera vira as sugestões fixas, se ainda estiver na tela
+  // (a pessoa pode já ter perguntado).
+  function mostraSugestoesFixas() {
+    var lista = document.getElementById('biLista');
+    var espera = lista && lista.querySelector('.biVazioEspera');
+    if (espera) lista.replaceChild(blocoSugestoesFixas(), espera);
+  }
+
+  function renderVazio(lista) {
+    var drawer = document.getElementById('baiPanelDrawer');
+    if (drawer && !drawer.hidden) carregarAbertura();
+    if (chat.aberturaEspera) { // abertura a caminho: só um texto curto, sem botões
+      var espera = el('div', 'biVazio biVazioEspera');
+      espera.appendChild(el('p', null, 'Carregando sugestões…'));
+      lista.appendChild(espera);
+      return;
+    }
+    lista.appendChild(blocoSugestoesFixas());
   }
 
   function renderConversa() {
     var lista = document.getElementById('biLista');
     if (!lista) return;
     lista.textContent = '';
-    if (!chat.historico.length) { renderVazio(lista); return; }
+    if (chat.abertura) lista.appendChild(bolhaAbertura(chat.abertura));
+    if (!chat.historico.length) { if (!chat.abertura) renderVazio(lista); rolar(); return; }
     chat.historico.forEach(function (m) {
-      lista.appendChild(m.papel === 'user' ? bolhaUsuario(m.texto) : bolhaResposta(m.texto, m.ferramentas, m.blocos));
+      lista.appendChild(m.papel === 'user' ? bolhaUsuario(m.texto) : bolhaResposta(m.texto, m.ferramentas, m.blocos, null, null, m));
     });
     rolar();
   }
@@ -1762,19 +1982,23 @@
     setEnviando(true);
     rolar();
 
+    // 18/12/2026: logout no meio da pergunta troca a conversa (resetChat). A resposta que chegar depois é descartada:
+    // não entra na conversa de quem entrar em seguida na mesma aba nem mexe no "enviando" dela.
+    var conversa = chat;
     pedir(pergunta).then(function (j) {
+      if (conversa !== chat) return;
       pensando.remove();
-      chat.historico.push(
-        { papel: 'user', texto: pergunta },
-        { papel: 'assistant', texto: j.resposta, ferramentas: j.ferramentas || [], blocos: Array.isArray(j.blocos) ? j.blocos : [] }
-      );
-      lista.appendChild(bolhaResposta(j.resposta, j.ferramentas, j.blocos, null, j.tempos));
+      var msgBot = { papel: 'assistant', texto: j.resposta, ferramentas: j.ferramentas || [], blocos: Array.isArray(j.blocos) ? j.blocos : [], resposta_id: j.resposta_id || null };
+      chat.historico.push({ papel: 'user', texto: pergunta }, msgBot);
+      lista.appendChild(bolhaResposta(j.resposta, j.ferramentas, j.blocos, null, j.tempos, msgBot));
     }).catch(function (e) {
+      if (conversa !== chat) return;
       pensando.remove();
       lista.appendChild(bolhaErro((e && e.message) || String(e)));
     }).then(function () {
+      if (conversa !== chat) return;
       setEnviando(false);
-      if (input && !document.getElementById('baiPanelDrawer').hidden) input.focus();
+      if (input && drawerAberto()) input.focus(); // painel removido: sem gaveta
       rolar();
     });
   }
@@ -2101,25 +2325,32 @@
     rolar();
 
     var falando = false, partes = null, linhaTempos = null;
+    var conversa = chat; // 18/12/2026: como em enviar, resposta de uma conversa já trocada (logout) é descartada
     pedir('', { audio_base64: dataUrl, audio_mime: mime, falar: 'partes' }).then(function (j) {
+      if (conversa !== chat) return;
       pensando.remove();
       var pergunta = typeof j.transcricao === 'string' && j.transcricao.trim() ? j.transcricao.trim() : 'Pergunta por voz';
       bolha.className = 'biMsg biMsgUser';
       bolha.firstChild.textContent = pergunta;
-      chat.historico.push(
-        { papel: 'user', texto: pergunta },
-        { papel: 'assistant', texto: j.resposta, ferramentas: j.ferramentas || [], blocos: Array.isArray(j.blocos) ? j.blocos : [] }
-      );
+      var msgVoz = { papel: 'assistant', texto: j.resposta, ferramentas: j.ferramentas || [], blocos: Array.isArray(j.blocos) ? j.blocos : [], resposta_id: j.resposta_id || null };
+      chat.historico.push({ papel: 'user', texto: pergunta }, msgVoz);
       // text and cards right away; the voice follows piece by piece
-      var resposta = bolhaResposta(j.resposta, j.ferramentas, j.blocos, j.aviso_voz, j.tempos);
+      var resposta = bolhaResposta(j.resposta, j.ferramentas, j.blocos, j.aviso_voz, j.tempos, msgVoz);
       lista.appendChild(resposta);
       if (Array.isArray(j.fala_partes) && j.fala_partes.length) { partes = j.fala_partes; linhaTempos = resposta.querySelector('.biTempos'); }
       else if (j.audio && typeof j.audio.base64 === 'string' && j.audio.base64) falando = tocarResposta(j.audio); // older backend
     }).catch(function (e) {
+      if (conversa !== chat) return;
       pensando.remove();
       bolha.remove();
       lista.appendChild(bolhaErro((e && e.message) || String(e)));
     }).then(function () {
+      if (conversa !== chat) {
+        // painel removido e ainda não montado de novo: a voz volta ao repouso (o montaVoz de quem entrar já começa
+        // em repouso, e aí o estado da voz é da pessoa nova)
+        if (!panelBuilt && voz.estado === 'pensando') setEstadoVoz('repouso');
+        return;
+      }
       setEnviando(false);
       if (!falando) setEstadoVoz('repouso');
       rolar();
@@ -2330,6 +2561,14 @@
     document.body.classList.add('bai-panel-open');
     var input = document.getElementById('biInput');
     if (input) input.focus();
+    // 18/12/2026: só redesenha a conversa vazia (sem pergunta em andamento nem na tela). Pede a abertura se ainda não
+    // pediu, ou de novo se o cumprimento ficou velho (outro período do dia ou mais de 30 min).
+    var lista = document.getElementById('biLista');
+    if (lista && conversaVaziaNaTela(lista)) {
+      if (chat.abertura && aberturaVelha(chat.abertura)) { chat.abertura = null; chat.aberturaPedida = false; }
+      else if (!chat.abertura && chat.aberturaPedida && !chat.aberturaEspera) chat.aberturaPedida = false; // acabou sem abertura
+      if (!chat.abertura && !chat.aberturaPedida) renderConversa(); // pede a abertura (cumprimento + atalhos)
+    }
     rolar();
     mostraDicaPrimeiraVez();
   }

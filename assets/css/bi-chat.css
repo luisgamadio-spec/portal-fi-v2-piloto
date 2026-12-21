@@ -411,3 +411,20 @@
 }
 /* mês a mês: datas em 2 linhas para os 6 meses caberem no painel */
 .baiPanelDrawer .biPerMeses th.biPerCol{white-space:normal;min-width:84px;max-width:104px}
+/* 14/12/2026 Brabus IA Passo 4: gostei / não gostei + motivo (lista fixa) */
+.baiPanelDrawer .biAvaliar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px}
+.baiPanelDrawer .biAvBtn{display:inline-flex;align-items:center;justify-content:center;width:28px;height:26px;padding:0;border:1px solid var(--mod-border);border-radius:var(--radius-sm);background:transparent;color:var(--color-text-muted);cursor:pointer}
+.baiPanelDrawer .biAvBtn:hover:not(:disabled){border-color:var(--mod-border-strong);color:var(--color-text-primary)}
+.baiPanelDrawer .biAvBtn:focus-visible{outline:var(--focus-ring);outline-offset:2px}
+.baiPanelDrawer .biAvBaixo svg{transform:rotate(180deg)}
+.baiPanelDrawer .biAvOn{color:var(--color-text-primary);border-color:var(--mod-accent);background:var(--mod-surface-active)}
+.baiPanelDrawer .biAvMotivos{display:flex;flex-wrap:wrap;align-items:center;gap:6px;width:100%}
+.baiPanelDrawer .biAvMotivo{cursor:pointer}
+.baiPanelDrawer .biAvRotulo,.baiPanelDrawer .biAvObrigado{font-size:0.75rem;color:var(--color-text-muted)}
+.baiPanelDrawer .biAvErro{font-size:0.75rem;color:var(--color-danger, #c0392b)}
+/* 18/12/2026: avaliação indo ao banco — botões desabilitados e apagados até a volta */
+.baiPanelDrawer .biAvEnviando .biAvBtn,.baiPanelDrawer .biAvEnviando .biAvMotivo{opacity:.55;cursor:progress}
+/* Passo 5: abertura com cumprimento e atalhos */
+.baiPanelDrawer .biAbertura .biSugestoes{margin-top:var(--space-2)}
+/* 18/12/2026: abertura a caminho — só o texto curto, sem botões */
+.baiPanelDrawer .biVazioEspera{color:var(--color-text-muted)}

@@ -16,7 +16,16 @@
     ordenacao: 'ultimo_uso_desc', nuncaAberto: false, drawerId: null
   };
 
-  function init(utils) { sh = utils; }
+  function init(utils) { sh = utils; var R = window.NX_MASTER_IA_REVISAO; if (R) R.init(utils); }
+  // 21/12/2026: duas visões na aba Brabus IA -- Utilização (esta) e Revisão das conversas (master-ia-revisao-section.js)
+  var visao = 'uso';
+  function visoesHtml() {
+    if (!window.NX_MASTER_IA_REVISAO) return '';
+    return '<div class="suPresetGroup" role="tablist" aria-label="Visão da Brabus IA">' + [['uso', 'Utilização'], ['revisao', 'Revisão das conversas']].map(function (v) {
+      return '<button type="button" role="tab" aria-selected="' + (visao === v[0]) + '" class="' + (visao === v[0] ? 'modBtn' : 'modBtnGhost') + ' iaVisaoBtn" data-visao="' + v[0] + '">' + v[1] + '</button>';
+    }).join('') + '</div>';
+  }
+  function revisaoAtiva() { return visao === 'revisao' && !!window.NX_MASTER_IA_REVISAO; }
 
   function enter() {
     if (st.loaded || st.loading) { sh.renderPanel(); return; }
@@ -94,12 +103,14 @@
       ? ' <b>Vendo a homologação</b>: perguntas da Brabus IA de teste e dos usuários de teste — não são uso real.' +
         (d.sem_marcacao ? ' ' + d.sem_marcacao + ' pergunta(s) sem marcação (feitas em 10/12, antes da marcação; não dá para saber o ambiente).' : '')
       : ' Mostrando só a produção (uso real).';
-    return '<div class="note suBanner suBannerOk"><b>Só utilização — o texto das perguntas nunca é guardado.</b><p class="maSubtle">' + txtEst + txtReg + txtAmb + '</p></div>';
+    return '<div class="note suBanner suBannerOk"><b>Só utilização — esta visão não mostra o texto das perguntas.</b> O texto das conversas guardadas (90 dias) fica em "Revisão das conversas".<p class="maSubtle">' + txtEst + txtReg + txtAmb + '</p></div>';
   }
 
   function html() {
+    if (revisaoAtiva()) return visoesHtml() + window.NX_MASTER_IA_REVISAO.html();
     var esc = sh.esc;
     var out = '<p class="note">Quem usou a Brabus IA, quantas perguntas, em quantos dias, última vez e os temas (pela ferramenta usada). Perfis com acesso: todos, exceto RH/DP. Não entra no Score. Tela somente leitura.</p>';
+    out = visoesHtml() + out;
     if (st.error) return out + sh.errorStateHtml(st.error.state, st.error.message) + '<button type="button" id="iaRetryBtn" class="modBtnGhost">Tentar novamente</button>';
     if (st.loading || !st.loaded) return out + '<div class="modLoadingState"><span class="modLoadingDot"></span>Carregando utilização da Brabus IA...</div>';
     var f = st.filtros;
@@ -225,11 +236,12 @@
   }
 
   function drawer() {
+    if (revisaoAtiva()) { window.NX_MASTER_IA_REVISAO.drawer(); return; }
     if (!st.drawerId) { sh.clearNxModal(); return; }
     var l = ((st.dados && st.dados.linhas) || []).filter(function (x) { return String(x.usuario_id) === String(st.drawerId); })[0];
     if (!l) { st.drawerId = null; sh.clearNxModal(); return; }
     var temas = Object.keys(l.temas || {}).sort(function (a, b) { return l.temas[b] - l.temas[a]; });
-    var body = '<p class="note">Só utilização — o texto das perguntas não é guardado.</p>' +
+    var body = '<p class="note">Só utilização — sem o texto das perguntas (as conversas guardadas ficam em "Revisão das conversas").</p>' +
       sh.fieldRow('Loja', l.loja || '—') + sh.fieldRow('Departamento', l.departamento || '—') + sh.fieldRow('Perfil', l.perfil || '—') +
       sh.fieldRow('Perguntas', l.perguntas + (l.perguntas_estimadas ? ' (' + l.perguntas_estimadas + ' estimadas pela auditoria)' : '')) +
       sh.fieldRow('Dias com uso', l.dias) + sh.fieldRow('Primeira vez', sh.SU_VM.fmtDateTimeBR(l.primeira)) + sh.fieldRow('Última vez', sh.SU_VM.fmtDateTimeBR(l.ultima)) +
@@ -258,6 +270,11 @@
   }
   var buscaTimer = null;
   function bind() {
+    document.querySelectorAll('.iaVisaoBtn').forEach(function (el) { el.addEventListener('click', function () {
+      var v = el.getAttribute('data-visao'); if (v === visao) return; visao = v; st.drawerId = null; sh.clearNxModal();
+      if (revisaoAtiva()) window.NX_MASTER_IA_REVISAO.enter(); else sh.renderPanel();
+    }); });
+    if (revisaoAtiva()) { window.NX_MASTER_IA_REVISAO.bind(); return; }
     var on = function (id, ev, fn) { var el = document.getElementById(id); if (el) el.addEventListener(ev, fn); };
     on('iaRetryBtn', 'click', load);
     document.querySelectorAll('.iaPresetBtn').forEach(function (el) { el.addEventListener('click', function () { setPreset(el.getAttribute('data-preset')); }); });

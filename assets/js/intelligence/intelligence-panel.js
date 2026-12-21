@@ -1559,7 +1559,13 @@
     card.appendChild(abas);
     paineis.forEach(function (p) { card.appendChild(p.painel); });
     seleciona(paineis.filter(function (p) { return p.taxa === inicial; })[0] || paineis[0], false);
-    card.appendChild(el('p', 'smFootnote', 'Rebate é o custo comercial da taxa subsidiada — nunca um desconto concedido ao cliente. Valor final de venda já considera o valor líquido para a loja. Taxa banco = taxa a cadastrar no banco (botão “Copiar Taxa Banco” do Simulador).'));
+    // 21/12/2026 (= tela): modelo e subsídio da montadora; o valor final desconta só o custo da loja.
+    var comSub = typeof b.modelo_subsidio === 'string' && num(b.subsidio_montadora_ate) != null;
+    var temCopia = linhas.some(function (l) { return 'taxa_banco_cadastrar_pct_am' in l; });
+    card.appendChild(el('p', 'smFootnote', 'Rebate é o custo comercial da taxa subsidiada — nunca um desconto concedido ao cliente. ' +
+      (comSub ? 'Modelo: ' + b.modelo_subsidio + ' (subsídio da montadora de até ' + fmt(b.subsidio_montadora_ate, 'brl') + '). Valor final de venda desconta só a parte da loja (rebate total − subsídio da montadora).'
+              : 'Valor final de venda já considera o valor líquido para a loja.') +
+      (temCopia ? ' Taxa banco = taxa a cadastrar no banco (botão “Copiar Taxa Banco” do Simulador).' : '')));
   }
 
   function linhaSub(rotulo, valor, enfase, sub) {
@@ -1588,9 +1594,36 @@
     c.appendChild(linhaSub('Parcela', fmt(l.parcela, 'brl')));
     c.appendChild(linhaSub('Rebate — custo comercial', fmt(l.rebate, 'brl'), true,
       num(l.rebate_pct_do_financiado) != null ? pct2(l.rebate_pct_do_financiado) + ' do valor financiado' : null));
+    divisaoSubsidio(c, l);
     c.appendChild(linhaSub('Valor final de venda', fmt(l.valor_final_venda, 'brl'), true));
     if (num(l.taxa_banco_cadastrar_pct_am) != null) c.appendChild(linhaSub('Taxa banco', NF_TAXA_BANCO.format(l.taxa_banco_cadastrar_pct_am) + '% a.m.'));
+    else if (typeof l.taxa_banco_aviso === 'string') c.appendChild(linhaSub('Taxa banco', l.taxa_banco_aviso));
     return c;
+  }
+
+  // 21/12/2026: mesma divisão da tela (subsidioDivisaoHtml do Simulador de Novos) — limite do modelo, quanto a montadora
+  // usa e o que falta (custo da loja, em vermelho) ou sobra (verde, custo da loja R$ 0). Só com os campos novos da IA.
+  function linhaSubsMsg(rotulo, valor, cls) {
+    var r = el('div', 'smSubsidiadaCardRow biSubsLinha' + (cls ? ' ' + cls : ''));
+    r.appendChild(el('span', 'kpiLabel', rotulo));
+    r.appendChild(el('strong', null, valor));
+    return r;
+  }
+  function divisaoSubsidio(c, l) {
+    var limite = num(l.subsidio_montadora_limite), usado = num(l.subsidio_montadora_usado), loja = num(l.custo_loja), rebate = num(l.rebate);
+    if (limite == null || usado == null || loja == null || rebate == null) return;
+    if (!(limite > 0)) {
+      c.appendChild(linhaSubsMsg('Montadora pode pagar', fmt(0, 'brl')));
+      c.appendChild(linhaSubsMsg('Falta (custo da loja)', fmt(loja, 'brl'), 'biSubsFalta'));
+      return;
+    }
+    c.appendChild(linhaSubsMsg('Montadora pode pagar', fmt(limite, 'brl')));
+    c.appendChild(linhaSubsMsg('Usando do limite', fmt(usado, 'brl')));
+    if (rebate > limite + 0.005) c.appendChild(linhaSubsMsg('Falta (custo da loja)', fmt(loja, 'brl'), 'biSubsFalta'));
+    else if (rebate < limite - 0.005) {
+      c.appendChild(linhaSubsMsg('Sobra do limite', fmt(limite - usado, 'brl'), 'biSubsSobra'));
+      c.appendChild(el('p', 'biSubsNota', 'Custo da loja: ' + fmt(0, 'brl')));
+    } else c.appendChild(el('p', 'biSubsIgual', 'Usa o limite inteiro — custo da loja: ' + fmt(0, 'brl')));
   }
 
   function planoSemestral(card, b) {
@@ -1897,6 +1930,7 @@
         return x && typeof x.rotulo === 'string' && typeof x.pergunta === 'string';
       }).slice(0, 3);
       chat.abertura = { cumprimento: String(r.j.cumprimento).slice(0, 120), atalhos: atalhos, periodo: periodoBrasilia(), recebidaEm: Date.now() };
+      if (r.j.aviso_conversas) guardaEstadoAviso(r.j.aviso_conversas); // 21/12/2026: conversas guardadas
       var lista = document.getElementById('biLista');
       if (!lista) return;
       if (conversaVaziaNaTela(lista)) { renderConversa(); return; }
@@ -1971,6 +2005,16 @@
     var input = document.getElementById('biInput');
     if (!pergunta || chat.enviando || !lista) return;
     if (voz.estado === 'ouvindo' || voz.estado === 'pensando') return;
+    // 21/12/2026: com a gravação ligada, ninguém pergunta antes de confirmar o aviso (uma vez por pessoa)
+    if (!gravacao.estado || precisaConfirmar(gravacao.estado)) {
+      var conversaAviso = chat;
+      liberaPergunta().then(function (pode) {
+        if (!pode || conversaAviso !== chat) return;
+        if (gravacao.estado && !precisaConfirmar(gravacao.estado)) enviar(pergunta);
+        else if (!gravacao.estado) { gravacao.estado = { ligada: false, confirmado: false, texto: AVISO_PADRAO }; enviar(pergunta); }
+      });
+      return;
+    }
     pararFala(); // also cancels voice pieces still being fetched
     var vazio = lista.querySelector('.biVazio');
     if (vazio) vazio.remove();
@@ -2007,9 +2051,256 @@
     if (chat.enviando) return;
     pararVoz();
     resetChat();
+    if (historicoAberto) mostraHistorico(false);
     renderConversa();
     var input = document.getElementById('biInput');
     if (input) { input.value = ''; input.focus(); }
+  }
+
+  /* ============================================================
+     CONVERSAS GUARDADAS (21/12/2026, decisão do Luis) — aviso antes da 1ª pergunta, aviso fixo embaixo do campo
+     e "Minhas conversas". Quem grava é o banco (só produção, só com o aviso confirmado, texto mascarado, 90 dias);
+     aqui a tela só pede a confirmação e mostra o histórico da própria pessoa.
+     ============================================================ */
+
+  var AVISO_PADRAO = 'Suas conversas com a Brabus IA ficam guardadas por 90 dias e podem ser lidas pela gestão de F&I para melhorar as respostas. Não escreva CPF, telefone, e-mail nem nome de cliente.';
+  // null = ainda não sei; { ligada, confirmado, texto }. Vale para a pessoa logada (o logout zera, ver refreshVisibility).
+  var gravacao = { estado: null, consulta: null, modal: null };
+
+  function resetGravacao() {
+    if (gravacao.modal && gravacao.modal.fechar) gravacao.modal.fechar(false);
+    gravacao = { estado: null, consulta: null, modal: null };
+  }
+
+  function guardaEstadoAviso(a) {
+    if (!a || typeof a !== 'object') return;
+    gravacao.estado = {
+      ligada: a.ligada === true,
+      confirmado: a.confirmado === true,
+      texto: typeof a.texto === 'string' && a.texto ? a.texto.slice(0, 400) : AVISO_PADRAO
+    };
+    atualizaAvisoFixo();
+  }
+
+  // Estado do aviso: o que veio na abertura ou, se ainda não veio, pergunta ao banco. Falha (pacote ausente, rede) =
+  // segue sem aviso — o banco só grava com a confirmação registrada, então nada é guardado sem ela.
+  function estadoAviso() {
+    if (gravacao.estado) return Promise.resolve(gravacao.estado);
+    if (gravacao.consulta) return gravacao.consulta;
+    var g = gravacao;
+    g.consulta = rpcPortal('bi_conversas_aviso_estado', {}).then(function (a) {
+      if (g === gravacao) guardaEstadoAviso(a);
+      return g.estado || { ligada: false, confirmado: false, texto: AVISO_PADRAO };
+    }, function () {
+      // sem resposta do banco: segue sem aviso nesta sessão (o banco não grava nada sem a confirmação registrada)
+      if (g === gravacao && !g.estado) g.estado = { ligada: false, confirmado: false, texto: AVISO_PADRAO };
+      return g.estado || { ligada: false, confirmado: false, texto: AVISO_PADRAO };
+    }).then(function (e) { g.consulta = null; return e; });
+    return g.consulta;
+  }
+
+  function precisaConfirmar(e) { return !!(e && e.ligada && !e.confirmado); }
+
+  function atualizaAvisoFixo() {
+    var p = document.getElementById('biAvisoGravacao');
+    var b = document.getElementById('biMinhas');
+    var ligada = !!(gravacao.estado && gravacao.estado.ligada);
+    if (p) { p.textContent = ligada ? gravacao.estado.texto : ''; p.hidden = !ligada; }
+    if (b) b.hidden = !ligada;
+  }
+
+  // Janela do aviso (dentro da gaveta). Promise<boolean>: true = confirmou (gravado no banco), false = "Agora não".
+  function pedirConfirmacao(estado) {
+    if (gravacao.modal) return gravacao.modal.promessa;
+    var drawer = document.getElementById('baiPanelDrawer');
+    if (!drawer) return Promise.resolve(false);
+    var g = gravacao;
+    var fundo = el('div', 'biAvisoModalFundo');
+    var caixa = el('div', 'biAvisoModal');
+    caixa.setAttribute('role', 'alertdialog');
+    caixa.setAttribute('aria-modal', 'true');
+    caixa.setAttribute('aria-labelledby', 'biAvisoModalTitulo');
+    caixa.setAttribute('aria-describedby', 'biAvisoModalTexto');
+    var t = el('h3', 'biAvisoModalTitulo', 'Antes de começar');
+    t.id = 'biAvisoModalTitulo';
+    var p = el('p', 'biAvisoModalTexto', estado.texto || AVISO_PADRAO);
+    p.id = 'biAvisoModalTexto';
+    var erro = el('p', 'biAvisoModalErro');
+    erro.hidden = true;
+    var acoes = el('div', 'biAvisoModalAcoes');
+    var depois = el('button', 'modBtn modBtnSecondary modBtnSm', 'Agora não');
+    depois.type = 'button';
+    var ok = el('button', 'modBtn modBtnPrimary modBtnSm', 'Entendi e concordo');
+    ok.type = 'button';
+    ok.id = 'biAvisoConfirmar';
+    acoes.appendChild(depois); acoes.appendChild(ok);
+    caixa.appendChild(t); caixa.appendChild(p); caixa.appendChild(erro); caixa.appendChild(acoes);
+    fundo.appendChild(caixa);
+    drawer.appendChild(fundo);
+    var resolver;
+    var modal = { promessa: new Promise(function (r) { resolver = r; }) };
+    modal.fechar = function (sim) {
+      if (fundo.parentNode) fundo.parentNode.removeChild(fundo);
+      if (g.modal === modal) g.modal = null;
+      resolver(sim);
+    };
+    depois.addEventListener('click', function () { modal.fechar(false); });
+    ok.addEventListener('click', function () {
+      ok.disabled = true; depois.disabled = true; erro.hidden = true;
+      rpcPortal('bi_conversas_aviso_confirmar', {}).then(function () {
+        if (g.estado) g.estado.confirmado = true;
+        modal.fechar(true);
+      }, function () {
+        ok.disabled = false; depois.disabled = false;
+        erro.textContent = 'Não consegui registrar a confirmação. Tente de novo.';
+        erro.hidden = false;
+      });
+    });
+    g.modal = modal;
+    setTimeout(function () { try { ok.focus(); } catch (e) { /* sem foco */ } }, 0);
+    return modal.promessa;
+  }
+
+  // Antes de qualquer pergunta (digitada, atalho ou voz): true = pode perguntar.
+  function liberaPergunta() {
+    return estadoAviso().then(function (e) {
+      if (!precisaConfirmar(e)) return true;
+      return pedirConfirmacao(e);
+    });
+  }
+
+  /* ---------- Minhas conversas ---------- */
+
+  var historicoAberto = false;
+
+  function mostraHistorico(sim) {
+    var lista = document.getElementById('biLista');
+    var hist = document.getElementById('biHistorico');
+    var form = document.getElementById('biForm');
+    var botao = document.getElementById('biMinhas');
+    historicoAberto = !!sim;
+    if (lista) lista.hidden = historicoAberto;
+    if (hist) { hist.hidden = !historicoAberto; if (!historicoAberto) hist.textContent = ''; }
+    if (form) form.hidden = historicoAberto;
+    if (botao) { botao.textContent = historicoAberto ? 'Voltar à conversa' : 'Minhas conversas'; botao.setAttribute('aria-expanded', historicoAberto ? 'true' : 'false'); }
+  }
+
+  function abrirMinhasConversas() {
+    if (chat.enviando) return;
+    if (historicoAberto) { mostraHistorico(false); rolar(); return; }
+    mostraHistorico(true);
+    carregaMinhasConversas();
+  }
+
+  function carregaMinhasConversas() {
+    var hist = document.getElementById('biHistorico');
+    if (!hist) return;
+    hist.textContent = '';
+    hist.appendChild(el('p', 'biHistNota', 'Carregando suas conversas…'));
+    rpcPortal('bi_minhas_conversas', { p_limite: 50 }).then(function (r) {
+      if (!historicoAberto) return;
+      desenhaMinhasConversas(r || {});
+    }, function () {
+      if (!historicoAberto) return;
+      hist.textContent = '';
+      hist.appendChild(el('p', 'biHistNota', 'Não consegui carregar suas conversas agora. Tente de novo em instantes.'));
+    });
+  }
+
+  function desenhaMinhasConversas(r) {
+    var hist = document.getElementById('biHistorico');
+    if (!hist) return;
+    hist.textContent = '';
+    var conversas = Array.isArray(r.conversas) ? r.conversas : [];
+    var topo = el('div', 'biHistTopo');
+    topo.appendChild(el('h3', 'biHistTitulo', 'Minhas conversas'));
+    topo.appendChild(el('p', 'biHistNota', 'Só você vê esta lista. Cada conversa fica guardada por ' + (Number(r.dias) || 90) +
+      ' dias e depois é apagada sozinha. Apagar aqui remove também da revisão da gestão de F&I.'));
+    hist.appendChild(topo);
+    if (!conversas.length) {
+      hist.appendChild(el('p', 'biHistVazio', 'Nenhuma conversa guardada.'));
+      return;
+    }
+    var ul = el('ul', 'biHistLista');
+    conversas.forEach(function (c) {
+      var li = el('li', 'biHistItem');
+      var info = el('div', 'biHistInfo');
+      info.appendChild(el('p', 'biHistPergunta', String(c.titulo || '(sem texto)')));
+      var n = Number(c.perguntas) || 0;
+      var quando = dataHoraBr(c.fim) || '';
+      info.appendChild(el('p', 'biHistMeta', quando + ' · ' + n + (n === 1 ? ' pergunta' : ' perguntas')));
+      li.appendChild(info);
+      var acoes = el('div', 'biHistAcoes');
+      var abrir = el('button', 'modBtn modBtnSecondary modBtnSm', 'Abrir');
+      abrir.type = 'button';
+      abrir.addEventListener('click', function () { abrirConversaGuardada(String(c.sessao_id)); });
+      var apagar = el('button', 'modBtn modBtnSm biHistApagar', 'Apagar');
+      apagar.type = 'button';
+      confirmaEmDoisCliques(apagar, 'Confirmar: apagar', function () {
+        return rpcPortal('bi_minhas_conversas_apagar', { p_sessao: String(c.sessao_id), p_tudo: false });
+      });
+      acoes.appendChild(abrir); acoes.appendChild(apagar);
+      li.appendChild(acoes);
+      ul.appendChild(li);
+    });
+    hist.appendChild(ul);
+    var todas = el('button', 'modBtn modBtnSm biHistApagar biHistApagarTodas', 'Apagar todas as minhas conversas');
+    todas.type = 'button';
+    confirmaEmDoisCliques(todas, 'Confirmar: apagar todas', function () {
+      return rpcPortal('bi_minhas_conversas_apagar', { p_sessao: null, p_tudo: true });
+    });
+    hist.appendChild(todas);
+  }
+
+  // Apagar pede um segundo clique (o botão muda de texto por 5 s); depois recarrega a lista.
+  function confirmaEmDoisCliques(botao, textoConfirma, acao) {
+    var original = botao.textContent;
+    var armado = false;
+    var timer = null;
+    botao.addEventListener('click', function () {
+      if (!armado) {
+        armado = true;
+        botao.textContent = textoConfirma;
+        botao.classList.add('biHistArmado');
+        timer = setTimeout(function () { armado = false; botao.textContent = original; botao.classList.remove('biHistArmado'); }, 5000);
+        return;
+      }
+      clearTimeout(timer);
+      botao.disabled = true;
+      acao().then(function () { carregaMinhasConversas(); }, function () {
+        botao.disabled = false; armado = false; botao.textContent = original; botao.classList.remove('biHistArmado');
+        var hist = document.getElementById('biHistorico');
+        if (hist) hist.insertBefore(el('p', 'biHistNota biHistErro', 'Não consegui apagar agora. Tente de novo.'), hist.firstChild);
+      });
+    });
+  }
+
+  // Abre uma conversa guardada no lugar da atual e permite continuar dela (mesma sessão).
+  function abrirConversaGuardada(sessao) {
+    var hist = document.getElementById('biHistorico');
+    rpcPortal('bi_minha_conversa', { p_sessao: sessao }).then(function (r) {
+      var msgs = r && Array.isArray(r.mensagens) ? r.mensagens : [];
+      if (!msgs.length) throw new Error('vazia');
+      pararVoz();
+      resetChat();
+      chat.sessao = sessao;
+      chat.aberturaPedida = true; // conversa antiga: sem cumprimento novo no topo
+      msgs.forEach(function (m) {
+        chat.historico.push({ papel: 'user', texto: String(m.pergunta || '') });
+        chat.historico.push({
+          papel: 'assistant',
+          texto: m.resposta ? String(m.resposta) : 'Essa pergunta não teve resposta (deu erro na hora).',
+          ferramentas: [], blocos: [],
+          resposta_id: m.resposta_id || null,
+          avaliacao: m.avaliacao === 'gostei' || m.avaliacao === 'nao_gostei' ? m.avaliacao : null,
+          guardada: true
+        });
+      });
+      mostraHistorico(false);
+      renderConversa();
+    }).catch(function () {
+      if (hist) hist.insertBefore(el('p', 'biHistNota biHistErro', 'Não consegui abrir essa conversa (pode ter sido apagada).'), hist.firstChild);
+    });
   }
 
   /* ============================================================
@@ -2222,6 +2513,8 @@
     if (voz.indisponivel) { avisoVoz(voz.indisponivel); return; }
     if (chat.enviando || voz.estado === 'pensando' || voz.iniciando) return;
     if (voz.estado === 'ouvindo') { pararGravacao(false); return; }
+    // 21/12/2026: antes da 1ª pergunta por voz, o mesmo aviso das conversas guardadas (a gravação começa no próximo toque)
+    if (!gravacao.estado || precisaConfirmar(gravacao.estado)) { liberaPergunta(); return; }
     pararFala();
     iniciarGravacao();
   }
@@ -2613,11 +2906,13 @@
       '<div class="baiPanelHeader">' +
       '<div><h2 class="baiPanelTitle">Brabus Intelligence</h2></div>' +
       '<div class="baiPanelHeaderActions">' +
+      '<button type="button" class="modBtn modBtnSecondary modBtnSm" id="biMinhas" aria-expanded="false" hidden>' + esc('Minhas conversas') + '</button>' +
       '<button type="button" class="modBtn modBtnSecondary modBtnSm" id="biNova">' + esc('Nova conversa') + '</button>' +
       '<button type="button" class="baiPanelCloseBtn" id="baiPanelCloseBtn" aria-label="Fechar Brabus Intelligence">&times;</button>' +
       '</div></div>' +
       '<div class="baiPanelBody" id="baiPanelBody">' +
       '<div class="biLista" id="biLista" role="log" aria-live="polite"></div>' +
+      '<div class="biHistorico" id="biHistorico" hidden></div>' +
       '</div>' +
       // Voice Orb stage: visible while listening / thinking / speaking
       '<div class="biVoz" id="biVoz" data-estado="repouso" hidden>' +
@@ -2646,6 +2941,7 @@
       '</button>' +
       '<button type="submit" class="modBtn modBtnPrimary biEnviar" id="biEnviar">Enviar</button>' +
       '</form>' +
+      '<p class="biAvisoGravacao" id="biAvisoGravacao" hidden></p>' +
       '<p class="biAviso">' + esc('Os valores vêm dos simuladores e das bases do Portal. Confirme as condições com o banco antes de fechar.') + '</p>' +
       '</aside>';
   }
@@ -2667,6 +2963,7 @@
     document.getElementById('baiPanelBackdrop').addEventListener('click', closePanel);
     document.getElementById('baiLauncherBtn').addEventListener('click', togglePanel);
     document.getElementById('biNova').addEventListener('click', novaConversa);
+    document.getElementById('biMinhas').addEventListener('click', abrirMinhasConversas);
     document.getElementById('biForm').addEventListener('submit', function (e) {
       e.preventDefault();
       enviar(document.getElementById('biInput').value);
@@ -2686,6 +2983,8 @@
 
     montaVoz();
     panelBuilt = true;
+    historicoAberto = false;
+    atualizaAvisoFixo();
     renderConversa();
   }
 
@@ -2701,6 +3000,7 @@
       document.body.classList.remove('bai-panel-open');
       // Logout / lost authorization: never carry one user's conversation into the next session.
       resetChat();
+      resetGravacao();
     }
   }
 

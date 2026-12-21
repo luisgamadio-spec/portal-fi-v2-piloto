@@ -320,6 +320,12 @@
 .baiPanelDrawer .biPlanoAbas{margin:var(--space-2) 0 var(--space-3);max-width:100%}
 .baiPanelDrawer .biPlanoSubGrid{grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
 .baiPanelDrawer .biPlanoSubGrid[hidden]{display:none}
+.baiPanelDrawer .biCardPlano .biSubsFalta .kpiLabel,.baiPanelDrawer .biCardPlano .biSubsFalta strong{color:var(--color-critical)}
+.baiPanelDrawer .biCardPlano .biSubsFalta{background:var(--color-critical-soft);border-radius:6px;padding:6px 8px;border-top-color:transparent}
+.baiPanelDrawer .biCardPlano .biSubsSobra .kpiLabel,.baiPanelDrawer .biCardPlano .biSubsSobra strong{color:var(--color-success)}
+.baiPanelDrawer .biCardPlano .biSubsSobra{background:var(--color-success-soft);border-radius:6px;padding:6px 8px;border-top-color:transparent}
+.baiPanelDrawer .biCardPlano .biSubsNota{margin:-2px 0 0;font-size:.6875rem;color:var(--color-success);text-align:right}
+.baiPanelDrawer .biCardPlano .biSubsIgual{margin:2px 0 0;padding:6px 8px;border-radius:6px;font-size:.75rem;font-weight:600;background:var(--color-surface-2);color:var(--color-text-primary)}
 .baiPanelDrawer .biCardPlano .smSubsidiadaCardRow strong,.baiPanelDrawer .biCardPlano .smSubsidiadaCardRebatePct,.baiPanelDrawer .biCardPlano .val{white-space:nowrap}
 .baiPanelDrawer .biCardPlano .smSubsidiadaCardRow .kpiLabel{margin:0;min-width:0}
 .baiPanelDrawer .biPlanoSemestrais{gap:var(--space-4)}
@@ -428,3 +434,27 @@
 .baiPanelDrawer .biAbertura .biSugestoes{margin-top:var(--space-2)}
 /* 18/12/2026: abertura a caminho — só o texto curto, sem botões */
 .baiPanelDrawer .biVazioEspera{color:var(--color-text-muted)}
+
+/* ---------- Conversas guardadas (21/12/2026): aviso, aviso fixo e Minhas conversas ---------- */
+.baiPanelDrawer .biAvisoGravacao{position:relative;z-index:1;flex-shrink:0;font-size:var(--mod-metadata-size);line-height:1.4;color:var(--color-text-secondary);margin:0;padding:var(--space-2) var(--space-4) 2px}
+.baiPanelDrawer .biAvisoModalFundo{position:absolute;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;padding:var(--space-4);background:rgba(0,0,0,.55)}
+.baiPanelDrawer .biAvisoModal{max-width:420px;width:100%;box-sizing:border-box;background:var(--mod-surface-elevated);border:1px solid var(--mod-border-strong);border-radius:var(--radius-md);padding:var(--space-4);box-shadow:0 12px 32px rgba(0,0,0,.35)}
+.baiPanelDrawer .biAvisoModalTitulo{margin:0 0 var(--space-2);font-size:1rem;font-weight:600;color:var(--color-text-primary)}
+.baiPanelDrawer .biAvisoModalTexto{margin:0 0 var(--space-3);font-size:0.875rem;line-height:1.5;color:var(--color-text-primary)}
+.baiPanelDrawer .biAvisoModalErro{margin:0 0 var(--space-3);font-size:var(--mod-metadata-size);color:var(--mod-critical)}
+.baiPanelDrawer .biAvisoModalAcoes{display:flex;gap:var(--space-2);justify-content:flex-end;flex-wrap:wrap}
+.baiPanelDrawer .biHistorico{display:flex;flex-direction:column;gap:var(--space-3)}
+.baiPanelDrawer .biHistTitulo{margin:0 0 4px;font-size:0.9375rem;font-weight:600;color:var(--color-text-primary)}
+.baiPanelDrawer .biHistNota{margin:0;font-size:var(--mod-metadata-size);line-height:1.45;color:var(--color-text-secondary)}
+.baiPanelDrawer .biHistErro{color:var(--mod-critical)}
+.baiPanelDrawer .biHistVazio{margin:0;color:var(--color-text-secondary);font-size:0.875rem}
+.baiPanelDrawer .biHistLista{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--space-2)}
+.baiPanelDrawer .biHistItem{display:flex;gap:var(--space-3);align-items:center;justify-content:space-between;background:var(--mod-surface-panel-2);border:1px solid var(--mod-border);border-radius:var(--radius-md);padding:10px 12px}
+.baiPanelDrawer .biHistInfo{min-width:0;flex:1}
+.baiPanelDrawer .biHistPergunta{margin:0;font-size:0.8125rem;line-height:1.4;color:var(--color-text-primary);overflow-wrap:anywhere}
+.baiPanelDrawer .biHistMeta{margin:2px 0 0;font-family:var(--font-mono);font-size:0.6875rem;color:var(--color-text-muted)}
+.baiPanelDrawer .biHistAcoes{display:flex;gap:var(--space-2);flex-shrink:0}
+.baiPanelDrawer .biHistApagar{background:transparent;border:1px solid var(--mod-border-strong);color:var(--color-text-secondary)}
+.baiPanelDrawer .biHistApagar.biHistArmado{border-color:var(--mod-critical);color:var(--mod-critical)}
+.baiPanelDrawer .biHistApagarTodas{align-self:flex-start}
+@media (max-width:480px){.baiPanelDrawer .biHistItem{flex-direction:column;align-items:stretch}.baiPanelDrawer .biAvisoGravacao{padding:var(--space-2) var(--space-3) 2px}}

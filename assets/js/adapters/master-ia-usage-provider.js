@@ -70,5 +70,32 @@
     });
   }
 
-  window.NX_MASTER_IA_USAGE_PROVIDER = { loadUsage: loadUsage, loadAvaliacoes: loadAvaliacoes };
+  // 21/12/2026 (gravação das conversas): revisão só do Master. O banco registra cada leitura na auditoria.
+  function objeto(data) {
+    if (!data || typeof data !== 'object') return Promise.reject({ state: 'MALFORMED_RESPONSE', message: 'Resposta inesperada do servidor.' });
+    return data;
+  }
+  function lista(data) {
+    if (!Array.isArray(data)) return Promise.reject({ state: 'MALFORMED_RESPONSE', message: 'Resposta inesperada do servidor.' });
+    return data;
+  }
+  var revisao = {
+    fila: function (dias, incluirRevisadas) {
+      return callRpc('master_ia_conversas_revisao', { p_dias: dias, p_limite: 200, p_incluir_revisadas: !!incluirRevisadas }).then(function (d) {
+        if (!d || !Array.isArray(d.itens)) return Promise.reject({ state: 'MALFORMED_RESPONSE', message: 'Resposta inesperada do servidor.' });
+        return d;
+      });
+    },
+    abrir: function (id) { return callRpc('master_ia_conversa_abrir', { p_conversa_id: Number(id) }).then(objeto); },
+    marcar: function (id, decisao) { return callRpc('master_ia_conversa_marcar', { p_conversa_id: Number(id), p_decisao: decisao }).then(objeto); },
+    aprovar: function (id, pergunta, resposta, frases, perfis) {
+      return callRpc('master_ia_resposta_aprovar', { p_conversa_id: Number(id), p_pergunta: pergunta, p_resposta: resposta,
+        p_frases_chave: frases || [], p_perfis: perfis && perfis.length ? perfis : null }).then(objeto);
+    },
+    aprovadas: function () { return callRpc('master_ia_respostas_aprovadas', {}).then(lista); },
+    ativar: function (id, ativo) { return callRpc('master_ia_resposta_ativar', { p_id: Number(id), p_ativo: !!ativo }).then(objeto); },
+    leituras: function (dias) { return callRpc('master_ia_conversas_leituras', { p_dias: dias }).then(lista); }
+  };
+
+  window.NX_MASTER_IA_USAGE_PROVIDER = { loadUsage: loadUsage, loadAvaliacoes: loadAvaliacoes, revisao: revisao };
 })();

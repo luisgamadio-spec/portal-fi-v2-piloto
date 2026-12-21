@@ -863,3 +863,34 @@ col.absColStatus { width: 86px; }    /* badge content ~62px + cell padding, view
 .scDatesForm input[type="date"]:focus-visible, .scCreateCard input[type="date"]:focus-visible { outline: var(--focus-ring); outline-offset: 1px; }
 .scDestinoInfo { margin: 6px 0 2px; font-size: 0.875rem; color: var(--color-text-primary); }
 .scDestinoInfo b { font-variant-numeric: tabular-nums; }
+
+/* Brabus IA -- Revisão das conversas (21/12/2026, só Master) */
+.irvKpi{text-align:left;cursor:pointer;font:inherit;color:inherit}
+.irvKpi.irvKpiSel{border-color:var(--mod-accent);box-shadow:inset 0 0 0 1px var(--mod-accent)}
+.irvCheck{display:inline-flex;gap:8px;align-items:center;margin:8px 0 12px;font-size:var(--mod-metadata-size);color:var(--color-text-secondary)}
+.irvTag{display:inline-block;padding:2px 8px;border-radius:999px;font-size:0.6875rem;font-weight:600;border:1px solid var(--mod-border-strong);white-space:nowrap}
+.irvTag_nao_gostei{border-color:var(--mod-critical);color:var(--mod-critical)}
+.irvTag_erro{border-color:var(--mod-warning,var(--mod-critical));color:var(--mod-warning,var(--mod-critical))}
+.irvTag_repetida{border-color:var(--mod-accent);color:var(--mod-accent)}
+.irvTrecho{white-space:normal;overflow-wrap:anywhere}
+.irvThread{display:flex;flex-direction:column;gap:12px;margin-top:12px}
+.irvPar{border:1px solid var(--mod-border);border-radius:var(--radius-md);padding:10px 12px;background:var(--mod-surface-panel-2)}
+.irvPar.irvDestaque{border-color:var(--mod-accent);box-shadow:inset 3px 0 0 var(--mod-accent)}
+.irvMeta{margin:0 0 6px;font-family:var(--font-mono);font-size:0.6875rem;color:var(--color-text-muted)}
+.irvPergunta,.irvRespostaIA{font-size:0.8125rem;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;margin-bottom:6px}
+.irvAcoes{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.irvForm{margin-top:10px;border-top:1px dashed var(--mod-border-strong);padding-top:10px;display:flex;flex-direction:column;gap:8px}
+.irvForm textarea,.irvForm input[type=text]{width:100%;box-sizing:border-box;font:inherit;font-size:0.8125rem}
+.irvPerfis{display:flex;flex-wrap:wrap;gap:6px 14px;border:1px solid var(--mod-border);border-radius:var(--radius-md);padding:8px 10px;font-size:0.8125rem}
+.irvPerfis label{display:inline-flex;gap:6px;align-items:center}
+.irvErro{color:var(--mod-critical)}
+.irvMsg{border-left:3px solid var(--mod-accent);padding-left:8px}
+.irvAprovadas{display:flex;flex-direction:column;gap:10px}
+.irvAprovada .irvResposta{white-space:pre-wrap;font-size:0.8125rem;line-height:1.5;margin:6px 0}
+.irvInativa{border-style:dashed}
+.irvInativa .udsCompareTitle,.irvInativa .irvResposta{color:var(--color-text-secondary)}
+.irvSelo{display:inline-block;margin-bottom:6px;padding:2px 8px;border-radius:999px;font-size:0.6875rem;font-weight:600;border:1px solid var(--mod-border-strong)}
+.irvSeloAtiva{border-color:var(--mod-success);color:var(--mod-success)}
+.irvSeloDesativada{color:var(--color-text-secondary)}
+.irvNum{padding-left:24px;font-variant-numeric:tabular-nums}
+.irvRow .irvTag{margin-bottom:4px}

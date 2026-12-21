@@ -28,7 +28,7 @@
   margin-bottom: var(--space-3);
 }
 .smHeader h1 {
-  font-family: var(--font-ui);
+  font-family: var(--fonte-titulo); font-stretch: var(--fonte-titulo-largura);
   font-weight: 300;
   font-size: clamp(1.375rem, calc(2.6vw * var(--fs-scale)), 1.875rem);
   letter-spacing: -.01em;
@@ -45,7 +45,7 @@
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
-  font-family: var(--font-mono);
+  font-family: var(--fonte-rotulo);
   font-size: 0.6875rem;
   letter-spacing: .06em;
   text-transform: uppercase;
@@ -126,7 +126,7 @@
   padding: var(--space-3) var(--space-4);
   cursor: pointer;
   text-align: left;
-  font-family: var(--font-ui);
+  font-family: var(--fonte-texto);
   color: var(--color-text-secondary);
   transition: background var(--duration-standard) var(--ease-precise), color var(--duration-standard) var(--ease-precise);
 }
@@ -146,7 +146,7 @@
 }
 .smModeGroupLabel::before {
   content: counter(smModeGroup, decimal-leading-zero);
-  font-family: var(--font-mono);
+  font-family: var(--fonte-rotulo);
   font-size: 0.625rem;
   letter-spacing: .04em;
   color: var(--color-text-muted);
@@ -180,7 +180,7 @@
   border-bottom: 1px solid var(--color-hairline);
   padding: 0 var(--space-4) 0 20px;
   color: var(--color-text-secondary);
-  font-family: var(--font-ui);
+  font-family: var(--fonte-texto);
   font-size: 0.7812rem;
   cursor: pointer;
   text-align: left;
@@ -230,7 +230,7 @@
    foreground values copied verbatim from that already-approved,
    already-Human-tested button family, not a new invented treatment.
    ~5.4:1 contrast (#1a0506 on #ee4b57, computed) clears WCAG AA. ---------- */
-.smAnalystCta { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; flex-shrink: 0; background: var(--color-accent-primary); border: 1px solid var(--color-accent-primary); border-radius: var(--radius-sm); padding: 0 18px; font-family: var(--font-ui); font-size: 0.7812rem; font-weight: 500; color: #1a0506; cursor: pointer; white-space: nowrap; }
+.smAnalystCta { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; flex-shrink: 0; background: var(--color-accent-primary); border: 1px solid var(--color-accent-primary); border-radius: var(--radius-sm); padding: 0 18px; font-family: var(--fonte-texto); font-size: 0.7812rem; font-weight: 500; color: #1a0506; cursor: pointer; white-space: nowrap; }
 .smAnalystCtaIcon { color: inherit; flex-shrink: 0; }
 @media (prefers-reduced-motion: no-preference) { .smAnalystCta { transition: background var(--duration-fast) var(--ease-precise), filter var(--duration-fast) var(--ease-precise); } }
 .smAnalystCta:hover { background: #f16571; border-color: #f16571; }
@@ -258,7 +258,7 @@
   font-size: 0.75rem;
   padding: 9px 4px;
   cursor: pointer;
-  font-family: var(--font-ui);
+  font-family: var(--fonte-texto);
   text-align: center;
   font-variant-numeric: tabular-nums;
 }
@@ -268,7 +268,7 @@
 /* ---------- PORTAL-NEXT-08.2 Change 4: balloon payment-structure
    story (Simulador Novos, Tradicional mode only). ---------- */
 .smPlanRegular { margin: 0; font-size: 0.9375rem; color: var(--color-text-secondary); }
-.smPlanRegularCount { font-family: var(--font-mono); font-weight: 500; color: var(--color-text-primary); }
+.smPlanRegularCount { font-family: var(--fonte-numero); font-variant-numeric: tabular-nums; font-weight: 500; color: var(--color-text-primary); }
 .smPlanRegularValue { display: inline; font-size: clamp(1.625rem, calc(4.2vw * var(--fs-scale)), 2.375rem) !important; }
 .smPlanSpecials { display: flex; flex-direction: column; gap: var(--space-2); margin-top: var(--space-4); padding-top: var(--space-4); border-top: 1px solid var(--color-hairline); }
 .smPlanSpecialRow {
@@ -281,7 +281,7 @@
   border: 1px solid rgba(238, 75, 87, .3);
   border-radius: var(--radius-sm);
 }
-.smPlanSpecialValue { font-family: var(--font-mono); font-size: 1.125rem; font-weight: 500; font-variant-numeric: tabular-nums; }
+.smPlanSpecialValue { font-family: var(--fonte-numero); font-size: 1.125rem; font-weight: 500; font-variant-numeric: tabular-nums; }
 .smPlanSpecialBreakdown { font-size: 0.6875rem; color: var(--color-text-muted); flex-basis: 100%; }
 
 .smGrid { display: grid; grid-template-columns: 360px 1fr; gap: 28px; align-items: start; }
@@ -301,7 +301,7 @@
 .smSchedule { margin-top: var(--space-4); padding-top: var(--space-4); border-top: 1px solid var(--color-hairline); }
 .smScheduleRow { display: flex; flex-wrap: wrap; gap: var(--space-5); margin: var(--space-2) 0 var(--space-3); }
 .smScheduleItem { display: flex; flex-direction: column; gap: 4px; }
-.smScheduleItem strong { font-family: var(--font-mono); font-size: 0.9375rem; font-variant-numeric: tabular-nums; }
+.smScheduleItem strong { font-family: var(--fonte-numero); font-size: 0.9375rem; font-variant-numeric: tabular-nums; }
 .smScheduleLabel { font-size: 0.6875rem; color: var(--color-text-secondary); }
 .smScheduleMarkersLabel { font-size: 0.6875rem; color: var(--color-text-muted); margin: 0 0 var(--space-2); }
 .smScheduleMarkers { display: flex; flex-wrap: wrap; gap: var(--space-2); }
@@ -310,7 +310,7 @@
   min-width: 34px; height: 34px; padding: 0 8px;
   border: 1px solid var(--color-hairline-strong); border-radius: var(--radius-sm);
   background: var(--color-surface-2); color: var(--color-text-secondary);
-  font-family: var(--font-mono); font-size: 0.7812rem; font-variant-numeric: tabular-nums;
+  font-family: var(--fonte-rotulo); font-size: 0.7812rem; font-variant-numeric: tabular-nums;
 }
 
 /* ---------- PORTAL-NEXT-08.3 Change 4: Coparticipado emphasis pair
@@ -322,7 +322,7 @@
   border-radius: var(--radius-md); padding: var(--space-4);
 }
 .smEmphasisCardPrimary { border-color: var(--color-accent-primary); background: rgba(238, 75, 87, .07); }
-.smEmphasisValue { font-family: var(--font-mono); font-size: 1.375rem; font-weight: 500; font-variant-numeric: tabular-nums; margin: 4px 0 0; word-break: break-word; }
+.smEmphasisValue { font-family: var(--fonte-numero); font-size: 1.375rem; font-weight: 500; font-variant-numeric: tabular-nums; margin: 4px 0 0; word-break: break-word; }
 .smEmphasisValuePrimary { font-size: 1.625rem; color: #ffecec; }
 /* valor nunca quebra no meio; no nível Grande, abaixo de 1280 px, os dois cards de destaque ficam um embaixo do outro */
 .smEmphasisValue { white-space: nowrap; word-break: normal; }
@@ -331,7 +331,7 @@
 /* ---------- PORTAL-NEXT-08.3 Change 5: Taxas Subsidiadas comparison
    card grid (Gates 16-22), replacing the vertically-stacked rows. ---------- */
 .smSubsidiadaGroups { display: flex; flex-direction: column; gap: var(--space-5); }
-.smSubsidiadaGroupHead { font-family: var(--font-mono); font-size: 0.6875rem; letter-spacing: .06em; text-transform: uppercase; color: var(--color-text-muted); margin: 0 0 var(--space-2); }
+.smSubsidiadaGroupHead { font-family: var(--fonte-rotulo); font-size: 0.6875rem; letter-spacing: .06em; text-transform: uppercase; color: var(--color-text-muted); margin: 0 0 var(--space-2); }
 .smSubsidiadaGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: var(--space-3); }
 .smSubsidiadaCard {
   display: flex; flex-direction: column; gap: 8px;
@@ -340,14 +340,14 @@
 }
 .smSubsidiadaCard.best { border-color: var(--color-accent-primary); background: rgba(238, 75, 87, .06); }
 .smSubsidiadaCardHead { display: flex; justify-content: space-between; align-items: baseline; }
-.smSubsidiadaCardPrazo { font-family: var(--font-mono); font-size: 1.25rem; font-weight: 500; font-variant-numeric: tabular-nums; }
-.smSubsidiadaCardTaxa { font-family: var(--font-mono); font-size: 0.7188rem; color: var(--color-text-muted); }
+.smSubsidiadaCardPrazo { font-family: var(--fonte-numero); font-size: 1.25rem; font-weight: 500; font-variant-numeric: tabular-nums; }
+.smSubsidiadaCardTaxa { font-family: var(--fonte-numero); font-variant-numeric: tabular-nums; font-size: 0.7188rem; color: var(--color-text-muted); }
 .smSubsidiadaCardPill { margin: -2px 0 2px; }
 .smSubsidiadaCardRow { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-2); font-size: 0.8125rem; padding-top: 4px; border-top: 1px solid var(--color-hairline); }
-.smSubsidiadaCardRow strong { font-family: var(--font-mono); font-variant-numeric: tabular-nums; text-align: right; }
+.smSubsidiadaCardRow strong { font-family: var(--fonte-numero); font-variant-numeric: tabular-nums; text-align: right; }
 .smSubsidiadaCardRow.smSubsidiadaCardRowEmphasis strong { font-size: 0.9062rem; color: var(--color-text-primary); }
 .smSubsidiadaCardValueStack { display: flex; flex-direction: column; align-items: flex-end; gap: 1px; }
-.smSubsidiadaCardRebatePct { font-family: var(--font-mono); font-size: 0.6562rem; font-weight: 400; color: var(--color-text-muted); font-variant-numeric: tabular-nums; }
+.smSubsidiadaCardRebatePct { font-family: var(--fonte-numero); font-size: 0.6562rem; font-weight: 400; color: var(--color-text-muted); font-variant-numeric: tabular-nums; }
 
 /* Wave 3E migrated Novos' result region to .modPanelResult and its
    form region to .modPanelForm + .smFormCard (kept alongside, not
@@ -375,7 +375,7 @@
 .field .hint.warn { color: var(--color-warning); }
 
 .input, .select {
-  font-family: var(--font-ui);
+  font-family: var(--fonte-texto);
   font-size: 0.8438rem;
   padding: 9px 11px;
   border-radius: var(--radius-sm);
@@ -384,14 +384,14 @@
   border: 1px solid var(--color-hairline-strong);
   color: var(--color-text-primary);
 }
-.input.mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.input.mono { font-family: var(--fonte-numero); font-variant-numeric: tabular-nums; }
 .input:focus-visible, .select:focus-visible { outline: 2px solid var(--color-accent-primary); outline-offset: 1px; }
 .input.invalid { border-color: var(--color-critical); }
 
 .inputAffix { position: relative; }
 .inputAffix .prefix {
   position: absolute; left: 11px; top: 50%; transform: translateY(-50%);
-  font-family: var(--font-mono); font-size: 0.7812rem; color: var(--color-text-muted);
+  font-family: var(--fonte-numero); font-variant-numeric: tabular-nums; font-size: 0.7812rem; color: var(--color-text-muted);
   pointer-events: none;
 }
 .inputAffix .input { padding-left: 30px; }
@@ -400,7 +400,7 @@
 .inputAffixSuffix .input { padding-left: 11px; padding-right: 26px; text-align: right; }
 .inputAffix .suffix {
   position: absolute; right: 11px; top: 50%; transform: translateY(-50%);
-  font-family: var(--font-mono); font-size: 0.7812rem; color: var(--color-text-muted);
+  font-family: var(--fonte-numero); font-variant-numeric: tabular-nums; font-size: 0.7812rem; color: var(--color-text-muted);
   pointer-events: none;
 }
 
@@ -408,14 +408,14 @@
 .segmented button {
   background: var(--color-surface-2); border: 0; border-right: 1px solid var(--color-hairline-strong);
   color: var(--color-text-secondary); font-size: 0.75rem; padding: 7px 13px; cursor: pointer;
-  font-family: var(--font-ui);
+  font-family: var(--fonte-texto);
 }
 .segmented button:last-child { border-right: 0; }
 .segmented button.active { background: rgba(238, 75, 87, .14); color: #ffecec; }
 .segmented button:focus-visible { outline: 2px solid var(--color-accent-primary); outline-offset: -2px; }
 
 .btn {
-  font-family: var(--font-ui); font-size: 0.8125rem; font-weight: 500; padding: 9px 16px;
+  font-family: var(--fonte-texto); font-size: 0.8125rem; font-weight: 500; padding: 9px 16px;
   border-radius: var(--radius-sm); cursor: pointer; display: inline-flex; align-items: center;
   gap: 8px; border: 1px solid transparent; line-height: 1.2;
 }
@@ -437,7 +437,7 @@
 .smBalloonRow .btn { white-space: nowrap; }
 
 .kpiLabel {
-  font-family: var(--font-mono); font-size: 0.625rem; letter-spacing: .08em; text-transform: uppercase;
+  font-family: var(--fonte-rotulo); font-size: 0.625rem; letter-spacing: .08em; text-transform: uppercase;
   color: var(--color-text-muted); margin: 0 0 6px;
 }
 .emptyState, .errorState {
@@ -454,14 +454,14 @@
 
 .resultHero .kpiLabel { margin-bottom: 8px; }
 .resultHero .resultValue {
-  font-size: clamp(1.875rem, calc(5vw * var(--fs-scale)), 2.75rem); font-weight: 300; letter-spacing: -.01em; font-family: var(--font-mono);
+  font-size: clamp(1.875rem, calc(5vw * var(--fs-scale)), 2.75rem); font-weight: 300; letter-spacing: -.01em; font-family: var(--fonte-numero);
   font-variant-numeric: tabular-nums; word-break: break-word;
 }
 .resultSecondaryGrid {
   display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 16px;
   padding: 16px 0; border-top: 1px solid var(--color-hairline); margin-top: 16px;
 }
-.resultSecondaryGrid .val { font-size: 1rem; font-family: var(--font-mono); font-variant-numeric: tabular-nums; word-break: break-word; }
+.resultSecondaryGrid .val { font-size: 1rem; font-family: var(--fonte-numero); font-variant-numeric: tabular-nums; word-break: break-word; }
 
 /* ---------- term grid (Linear/RATE_TABLE/Campanha: N terms at once) ---------- */
 /* V2_SIMULATOR_INSTALLMENT_GRID_VISUAL_FIX: auto-fill left incomplete
@@ -474,8 +474,8 @@
 .smTermGrid { display: grid; grid-template-columns: repeat(var(--term-grid-cols, 6), 1fr); gap: 1px; background: var(--color-hairline); border: 1px solid var(--color-hairline); border-radius: var(--radius-sm); overflow: hidden; margin-top: var(--space-4); }
 .smTermCard { background: var(--color-surface-2); padding: 12px 8px; text-align: center; }
 .smTermCard.best { background: rgba(238, 75, 87, .1); }
-.smTermCard .term { font-family: var(--font-mono); font-size: 0.6875rem; color: var(--color-text-muted); margin-bottom: 6px; }
-.smTermCard .payment { font-family: var(--font-mono); font-size: 0.9375rem; font-variant-numeric: tabular-nums; }
+.smTermCard .term { font-family: var(--fonte-numero); font-variant-numeric: tabular-nums; font-size: 0.6875rem; color: var(--color-text-muted); margin-bottom: 6px; }
+.smTermCard .payment { font-family: var(--fonte-numero); font-size: 0.9375rem; font-variant-numeric: tabular-nums; }
 .smTermCard .rate { font-size: 0.6562rem; color: var(--color-text-muted); margin-top: 4px; }
 .smTermCard .unavailable { color: var(--color-text-muted); font-size: 0.6875rem; }
 
@@ -486,8 +486,8 @@
 .smCompareRow { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)) auto; gap: var(--space-3); align-items: center; padding: 10px 14px; border-top: 1px solid var(--color-hairline); font-size: 0.7812rem; }
 .smCompareRow.best { background: var(--color-success-soft); }
 .smCompareRow .lbl { display: block; font-size: 0.625rem; color: var(--color-text-muted); text-transform: uppercase; letter-spacing: .05em; }
-.smCompareRow .v { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
-.smPill { font-size: 0.6562rem; padding: 3px 9px; border-radius: 999px; font-family: var(--font-mono); white-space: nowrap; }
+.smCompareRow .v { font-family: var(--fonte-numero); font-variant-numeric: tabular-nums; }
+.smPill { font-size: 0.6562rem; padding: 3px 9px; border-radius: 999px; font-family: var(--fonte-rotulo); white-space: nowrap; }
 .smPill.excellent { background: var(--color-success-soft); color: var(--color-success); }
 .smPill.good { background: var(--color-success-soft); color: var(--color-success); }
 .smPill.bad { background: var(--color-critical-soft); color: var(--color-critical); }
@@ -497,10 +497,10 @@
 .smTableWrap { overflow-x: auto; margin-top: var(--space-4); }
 .smTable { width: 100%; border-collapse: collapse; font-size: 0.7812rem; }
 .smTable th, .smTable td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--color-hairline); }
-.smTable th { font-family: var(--font-mono); font-size: 0.625rem; text-transform: uppercase; letter-spacing: .05em; color: var(--color-text-muted); font-weight: 500; }
-.smTable td.num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.smTable th { font-family: var(--fonte-rotulo); font-size: 0.625rem; text-transform: uppercase; letter-spacing: .05em; color: var(--color-text-muted); font-weight: 500; }
+.smTable td.num { font-family: var(--fonte-numero); font-variant-numeric: tabular-nums; }
 
-.smClassBadge { display: inline-block; padding: 4px 10px; border-radius: var(--radius-sm); font-size: 0.75rem; font-weight: 500; font-family: var(--font-mono); }
+.smClassBadge { display: inline-block; padding: 4px 10px; border-radius: var(--radius-sm); font-size: 0.75rem; font-weight: 500; font-family: var(--fonte-rotulo); }
 .smClassBadge.FINANCIAR { background: var(--color-success-soft); color: var(--color-success); }
 .smClassBadge.UTILIZAR { background: var(--color-warning-soft); color: var(--color-warning); }
 .smClassBadge.EQUIVALENTE { background: var(--color-surface-2); color: var(--color-text-secondary); }
@@ -524,7 +524,7 @@
 
 /* ---- Selo da taxa (Coparticipado, Linear Seminovos, Taxas Subsidiadas, Triton) ---- */
 .smRateBadge {
-  display: inline-block; font-family: var(--font-mono); font-size: 0.6875rem; font-weight: 600; white-space: nowrap;
+  display: inline-block; font-family: var(--fonte-rotulo); font-size: 0.6875rem; font-weight: 600; white-space: nowrap;
   color: var(--color-text-primary); background: var(--color-elevated-surface);
   border: 1px solid var(--color-hairline-strong); border-radius: var(--radius-sm); padding: 2px 6px; line-height: 1.35;
 }
@@ -552,7 +552,7 @@
 
 /* rótulos curtos em maiúsculas pequenas */
 .smPage .field label, .smPage .kpiLabel, .smPage .smScheduleLabel {
-  font-family: var(--font-ui); font-size: 0.6875rem; font-weight: 800; letter-spacing: .08em;
+  font-family: var(--fonte-texto); font-size: 0.6875rem; font-weight: 800; letter-spacing: .08em;
   text-transform: uppercase; color: var(--color-text-secondary);
 }
 .smPage .field { margin-bottom: 12px; }
@@ -560,8 +560,8 @@
 
 /* campos: número grande e firme */
 .smPage .input, .smPage .select { font-size: 0.9375rem; font-weight: 600; padding: 10px 12px; }
-.smPage .input.mono { font-family: var(--font-ui); font-weight: 700; }
-.smPage .inputAffix .prefix, .smPage .inputAffix .suffix { font-family: var(--font-ui); font-weight: 700; font-size: 0.8125rem; }
+.smPage .input.mono { font-family: var(--fonte-texto); font-weight: 700; }
+.smPage .inputAffix .prefix, .smPage .inputAffix .suffix { font-family: var(--fonte-texto); font-weight: 700; font-size: 0.8125rem; }
 .smPage .inputAffix .input { padding-left: 34px; }
 
 /* saldo financiado: só leitura -- fundo escuro, borda e número em vermelho */
@@ -584,13 +584,13 @@
   padding: 14px 8px 12px; min-width: 0;
 }
 .smPage .smTermCard .term {
-  font-family: var(--font-ui); font-size: clamp(1.625rem, calc(2.6vw * var(--fs-scale)), 2.25rem); font-weight: 900;
+  font-family: var(--fonte-texto); font-size: clamp(1.625rem, calc(2.6vw * var(--fs-scale)), 2.25rem); font-weight: 900;
   line-height: 1; color: var(--color-text-primary); letter-spacing: -.01em; margin: 0;
 }
 .smPage .smTermCard .term::after { content: ''; display: block; width: 34px; height: 3px; border-radius: 2px; background: var(--p-red-1, #ee4b57); margin: 8px auto 6px; }
 .smPage .smTermLbl { font-size: 0.625rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--color-text-muted); }
 .smPage .smTermCard .payment {
-  font-family: var(--font-ui); font-size: clamp(1.0625rem, calc(1.6vw * var(--fs-scale)), 1.375rem); font-weight: 900;
+  font-family: var(--fonte-texto); font-size: clamp(1.0625rem, calc(1.6vw * var(--fs-scale)), 1.375rem); font-weight: 900;
   font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--color-text-primary);
 }
 .smPage .smTermCard .rate { margin-top: 6px; }
@@ -606,24 +606,24 @@
 .smPage .smRebateTrio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 16px 0 10px; }
 .smPage .smRebateCard { background: var(--color-surface-2); border: 1px solid var(--color-hairline-strong); border-radius: var(--radius-md); padding: 12px 14px; min-width: 0; }
 .smPage .smRebateCard .kpiLabel { margin: 0 0 4px; }
-.smPage .smRebateValue { margin: 0; font-family: var(--font-ui); font-size: clamp(1rem, calc(1.5vw * var(--fs-scale)), 1.3125rem); font-weight: 900; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.smPage .smRebateValue { margin: 0; font-family: var(--fonte-texto); font-size: clamp(1rem, calc(1.5vw * var(--fs-scale)), 1.3125rem); font-weight: 900; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .smPage .smRebateNote { margin: 2px 0 0; font-size: 0.6875rem; color: var(--color-text-muted); }
 .smPage .smFinalSale { margin: 0; }
 @media (max-width: 560px) { .smPage .smRebateTrio { grid-template-columns: 1fr; } }
 @media (max-width: 1279px) { :root[data-fonte="grande"] .smPage .smRebateTrio { grid-template-columns: 1fr; } }
 
 /* valores principais: fonte pesada */
-.smPage .resultHero .resultValue { font-family: var(--font-ui); font-weight: 900; letter-spacing: -.015em; }
+.smPage .resultHero .resultValue { font-family: var(--fonte-texto); font-weight: 900; letter-spacing: -.015em; }
 .smPage .resultSecondaryGrid { gap: 12px 16px; padding: 14px 0 4px; margin-top: 14px; }
-.smPage .resultSecondaryGrid .val { font-family: var(--font-ui); font-size: 1.125rem; font-weight: 800; }
-.smPage .smEmphasisValue { font-family: var(--font-ui); font-weight: 900; }
-.smPage .smScheduleItem strong, .smPage .smPlanSpecialValue, .smPage .smSubsidiadaCardPrazo, .smPage .smSubsidiadaCardRow strong { font-family: var(--font-ui); font-weight: 800; }
+.smPage .resultSecondaryGrid .val { font-family: var(--fonte-texto); font-size: 1.125rem; font-weight: 800; }
+.smPage .smEmphasisValue { font-family: var(--fonte-texto); font-weight: 900; }
+.smPage .smScheduleItem strong, .smPage .smPlanSpecialValue, .smPage .smSubsidiadaCardPrazo, .smPage .smSubsidiadaCardRow strong { font-family: var(--fonte-texto); font-weight: 800; }
 .smPage .smSubsidiadaCardPrazo { font-size: 1.5rem; font-weight: 900; }
 
 /* Balão: "36x de R$ X + balão de R$ Y no mês 36" */
 .smPage .smPlanRegular { font-size: 1.0625rem; font-weight: 600; }
 .smPage .smPlanRegular .smPlanRegularValue { color: var(--color-text-primary); }
-.smPage .smPlanRegularCount { font-family: var(--font-ui); font-size: clamp(1.625rem, calc(3.4vw * var(--fs-scale)), 2.25rem); font-weight: 900; }
+.smPage .smPlanRegularCount { font-family: var(--fonte-texto); font-size: clamp(1.625rem, calc(3.4vw * var(--fs-scale)), 2.25rem); font-weight: 900; }
 .smPage .smPlanBalao { margin: 6px 0 0; font-size: 1.0625rem; font-weight: 600; color: var(--color-text-secondary); }
 .smPage .smPlanBalao strong { font-size: 1.375rem; font-weight: 900; color: var(--p-red-1, #ee4b57); white-space: nowrap; }
 .smPage .smPlanSpecials { margin-top: 12px; padding-top: 12px; }
@@ -645,7 +645,7 @@
 /* 18/11/2026: grade regular de 4 colunas (12 taxas = 4 × 3), todos do mesmo tamanho; selecionada preenchida em vermelho */
 .smPage .smTaxaChips { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
 .smPage .smTaxaChip {
-  min-width: 0; height: 40px; padding: 0 4px; cursor: pointer; font-family: var(--font-ui); font-size: 0.875rem; font-weight: 700;
+  min-width: 0; height: 40px; padding: 0 4px; cursor: pointer; font-family: var(--fonte-texto); font-size: 0.875rem; font-weight: 700;
   font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; text-align: center; white-space: nowrap; line-height: 1;
   color: var(--color-text-secondary); background: var(--color-surface-2);
   border: 1px solid var(--color-hairline-strong); border-radius: var(--radius-sm);
@@ -687,7 +687,7 @@
 .smToast {
   position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 12px); z-index: 1000; max-width: calc(100vw - 32px);
   padding: 10px 16px; border-radius: var(--radius-sm); background: var(--color-elevated-surface, #222); color: var(--color-text-primary);
-  border: 1px solid var(--color-accent-primary); font-family: var(--font-ui); font-size: 0.875rem; font-weight: 700;
+  border: 1px solid var(--color-accent-primary); font-family: var(--fonte-texto); font-size: 0.875rem; font-weight: 700;
   box-shadow: 0 6px 24px rgba(0,0,0,.45); opacity: 0; pointer-events: none; transition: opacity .18s ease, transform .18s ease;
 }
 .smToast.show { opacity: 1; transform: translate(-50%, 0); }
@@ -741,7 +741,7 @@
 .smPage .smPessoaSeg button {
   /* mesma caixa dos campos (.smPage .input: padding 10px 12px, fonte 0.9375rem, borda 1px) = mesma altura no computador e no celular */
   min-height: 0; padding: 10px 12px; border: 1px solid rgba(255, 255, 255, .42); border-radius: var(--radius-sm);
-  background: transparent; color: var(--color-text-primary); font-family: var(--font-ui); font-size: 0.9375rem; font-weight: 600;
+  background: transparent; color: var(--color-text-primary); font-family: var(--fonte-texto); font-size: 0.9375rem; font-weight: 600;
   line-height: normal; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 .smPage .smPessoaSeg button:last-child { border-right: 1px solid rgba(255, 255, 255, .42); }

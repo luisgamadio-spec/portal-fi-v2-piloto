@@ -12,7 +12,7 @@
 .maPage { display: flex; flex-direction: column; gap: var(--mod-space-control-gap); }
 
 .maSectionNav { display: flex; gap: var(--space-2); flex-wrap: wrap; padding-bottom: var(--mod-space-compact); border-bottom: 1px solid var(--mod-border); }
-.maSectionItem { font-family: var(--font-ui); font-size: 0.7812rem; font-weight: 500; padding: var(--space-1) var(--mod-space-compact); border-radius: var(--radius-sm); color: var(--color-text-secondary); }
+.maSectionItem { font-family: var(--fonte-texto); font-size: 0.7812rem; font-weight: 500; padding: var(--space-1) var(--mod-space-compact); border-radius: var(--radius-sm); color: var(--color-text-secondary); }
 .maSectionItemActive { color: var(--color-canvas); background: var(--color-text-primary); }
 .maSectionItemDisabled { opacity: .5; }
 .maSectionSoon { font-size: 0.6562rem; text-transform: uppercase; letter-spacing: .05em; }
@@ -876,7 +876,7 @@ col.absColStatus { width: 86px; }    /* badge content ~62px + cell padding, view
 .irvThread{display:flex;flex-direction:column;gap:12px;margin-top:12px}
 .irvPar{border:1px solid var(--mod-border);border-radius:var(--radius-md);padding:10px 12px;background:var(--mod-surface-panel-2)}
 .irvPar.irvDestaque{border-color:var(--mod-accent);box-shadow:inset 3px 0 0 var(--mod-accent)}
-.irvMeta{margin:0 0 6px;font-family:var(--font-mono);font-size:0.6875rem;color:var(--color-text-muted)}
+.irvMeta{margin:0 0 6px;font-family:var(--fonte-rotulo);font-size:0.6875rem;color:var(--color-text-muted)}
 .irvPergunta,.irvRespostaIA{font-size:0.8125rem;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;margin-bottom:6px}
 .irvAcoes{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
 .irvForm{margin-top:10px;border-top:1px dashed var(--mod-border-strong);padding-top:10px;display:flex;flex-direction:column;gap:8px}

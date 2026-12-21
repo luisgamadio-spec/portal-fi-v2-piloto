@@ -68,11 +68,11 @@
    ============================================================ */
 .modPageHeader{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--mod-space-control-gap);flex-wrap:wrap;margin-bottom:var(--mod-space-section-gap)}
 .modHeaderMain{min-width:0}
-.modEyebrow{display:inline-block;font-family:var(--font-mono);font-size:var(--mod-eyebrow-size);letter-spacing:.06em;text-transform:uppercase;color:var(--mod-accent);border:1px solid rgba(238,75,87,.35);border-radius:var(--radius-sm);padding:2px 7px;margin-bottom:var(--mod-space-compact)}
-.modTitle{font-family:var(--font-ui);font-weight:var(--mod-title-weight);font-size:var(--mod-title-size);letter-spacing:-.01em;margin:0}
+.modEyebrow{display:inline-block;font-family:var(--fonte-rotulo);font-size:var(--mod-eyebrow-size);letter-spacing:.06em;text-transform:uppercase;color:var(--mod-accent);border:1px solid rgba(238,75,87,.35);border-radius:var(--radius-sm);padding:2px 7px;margin-bottom:var(--mod-space-compact)}
+.modTitle{font-family:var(--fonte-titulo); font-stretch: var(--fonte-titulo-largura);font-weight:var(--mod-title-weight);font-size:var(--mod-title-size);letter-spacing:-.01em;margin:0}
 .modSubtitle{color:var(--color-text-secondary);margin:var(--mod-space-micro) 0 0;font-size:var(--mod-subtitle-size)}
 .modHeaderActions{display:flex;align-items:center;gap:var(--mod-space-compact);flex-shrink:0}
-.modSectionTitle{font-family:var(--font-ui);font-weight:400;font-size:var(--mod-section-title-size);margin:var(--mod-space-major-gap) 0 var(--mod-space-card-gap)}
+.modSectionTitle{font-family:var(--fonte-titulo); font-stretch: var(--fonte-titulo-largura);font-weight:400;font-size:var(--mod-section-title-size);margin:var(--mod-space-major-gap) 0 var(--mod-space-card-gap)}
 .modSectionTitle:first-child{margin-top:0}
 
 /* ============================================================
@@ -81,7 +81,7 @@
 .modFilters{display:flex;align-items:flex-end;gap:var(--mod-space-control-gap);flex-wrap:wrap;margin-bottom:var(--mod-space-control-gap);padding-bottom:var(--mod-space-control-gap);border-bottom:1px solid var(--mod-border)}
 .modField{display:flex;flex-direction:column;gap:var(--mod-space-micro);min-width:160px}
 .modField label{color:var(--mod-muted);font-size:var(--mod-field-label-size);font-weight:500;text-transform:uppercase;letter-spacing:.06em}
-.modField select,.modField input[type="date"],.modField input[type="text"],.modField input[type="number"]{background:var(--mod-surface-panel-2);border:1px solid var(--mod-border-strong);color:var(--color-text-primary);font-family:var(--font-ui);font-size:0.8125rem;padding:var(--mod-space-compact);border-radius:var(--radius-sm)}
+.modField select,.modField input[type="date"],.modField input[type="text"],.modField input[type="number"]{background:var(--mod-surface-panel-2);border:1px solid var(--mod-border-strong);color:var(--color-text-primary);font-family:var(--fonte-texto);font-size:0.8125rem;padding:var(--mod-space-compact);border-radius:var(--radius-sm)}
 .modField select:focus-visible,.modField input:focus-visible{outline:var(--focus-ring);outline-offset:2px}
 @media(max-width:768px){.modField{min-width:130px}}
 
@@ -93,7 +93,7 @@
    --color-accent-primary (functional red), never --color-brand-red
    (institutional-only per tokens.css's own comment).
    ============================================================ */
-.modBtn{font-family:var(--font-ui);font-size:0.8125rem;font-weight:500;padding:9px 16px;border-radius:var(--radius-sm);cursor:pointer;display:inline-flex;align-items:center;gap:8px;border:1px solid transparent;line-height:1.2}
+.modBtn{font-family:var(--fonte-texto);font-size:0.8125rem;font-weight:500;padding:9px 16px;border-radius:var(--radius-sm);cursor:pointer;display:inline-flex;align-items:center;gap:8px;border:1px solid transparent;line-height:1.2}
 .modBtnPrimary{background:var(--mod-accent);border-color:var(--mod-accent);color:#1a0506}
 .modBtnPrimary:hover:not(:disabled){background:#f16571}
 .modBtnSecondary{background:var(--mod-surface-panel-2);border-color:var(--mod-border-strong);color:var(--color-text-primary)}
@@ -113,13 +113,13 @@
    underlined active indicator, extracted from .dbModeBtn.
    ============================================================ */
 .modSegmentedGroup{display:flex;gap:var(--space-1);flex-wrap:wrap}
-.modSegItem{background:none;border:1px solid var(--mod-border-strong);color:var(--color-text-secondary);font-family:var(--font-ui);font-size:0.7812rem;font-weight:500;padding:var(--space-1) var(--mod-space-compact);border-radius:var(--radius-sm);cursor:pointer}
+.modSegItem{background:none;border:1px solid var(--mod-border-strong);color:var(--color-text-secondary);font-family:var(--fonte-texto);font-size:0.7812rem;font-weight:500;padding:var(--space-1) var(--mod-space-compact);border-radius:var(--radius-sm);cursor:pointer}
 .modSegItem:hover:not(.modSegItemActive){color:var(--color-text-primary)}
 .modSegItem:focus-visible{outline:var(--focus-ring);outline-offset:2px}
 .modSegItemActive{color:var(--color-canvas);background:var(--color-text-primary);border-color:var(--color-text-primary)}
 
 .modTabGroup{display:flex;gap:var(--space-1);flex-wrap:wrap;padding-top:var(--mod-space-compact);margin:var(--mod-space-compact) 0 var(--mod-space-control-gap);border-top:1px solid var(--mod-border)}
-.modTab{position:relative;background:none;border:1px solid var(--mod-border-strong);color:var(--color-text-secondary);font-family:var(--font-ui);font-size:0.7812rem;font-weight:500;padding:var(--space-1) var(--mod-space-compact);border-radius:var(--radius-sm);cursor:pointer}
+.modTab{position:relative;background:none;border:1px solid var(--mod-border-strong);color:var(--color-text-secondary);font-family:var(--fonte-texto);font-size:0.7812rem;font-weight:500;padding:var(--space-1) var(--mod-space-compact);border-radius:var(--radius-sm);cursor:pointer}
 .modTab:hover:not(.modTabActive){color:var(--color-text-primary)}
 .modTab:focus-visible{outline:var(--focus-ring);outline-offset:2px}
 .modTabActive{color:var(--color-canvas);background:var(--color-text-primary);border-color:var(--color-text-primary)}
@@ -133,14 +133,14 @@
 .modKpiGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:var(--mod-space-card-gap);margin-bottom:var(--mod-space-card-gap)}
 .modKpiCard{border:1px solid var(--mod-border);border-radius:var(--radius-md);padding:var(--mod-space-control-gap)}
 .modKpiCard .modKpiLabel{color:var(--mod-muted);font-size:var(--mod-kpi-label-size);font-weight:500;text-transform:uppercase;letter-spacing:.06em}
-.modKpiCard .modKpiValue{font-family:var(--font-mono);font-size:var(--mod-kpi-value-size);font-weight:500;margin-top:var(--mod-space-micro);font-variant-numeric:tabular-nums}
+.modKpiCard .modKpiValue{font-family:var(--fonte-numero);font-size:var(--mod-kpi-value-size);font-weight:500;margin-top:var(--mod-space-micro);font-variant-numeric:tabular-nums}
 .modKpiCard .modKpiHint{color:var(--mod-muted);font-size:var(--mod-metadata-size);margin-top:2px}
 
 /* tier 2 — secondary/executive KPI, smaller value */
 .modKpiCardExec .modKpiValue{font-size:1.25rem}
 /* tier 3 — quiet/support KPI, no border-radius emphasis, tightest */
 .modKpiCardSecondary{border-radius:var(--radius-sm);padding:var(--mod-space-card-gap)}
-.modKpiCardSecondary .modKpiValue{font-size:0.9375rem;font-family:var(--font-ui);font-weight:500;margin-top:3px}
+.modKpiCardSecondary .modKpiValue{font-size:0.9375rem;font-family:var(--fonte-texto);font-weight:500;margin-top:3px}
 .modKpiCardSecondary .modKpiLabel{font-size:0.625rem}
 
 /* semantic modifiers — position/weight distinguish them from each
@@ -165,13 +165,13 @@
    ============================================================ */
 .modTableWrap{overflow-x:auto;border:1px solid var(--mod-border);border-radius:var(--radius-md);margin-bottom:var(--mod-space-control-gap)}
 .modTable{width:100%;border-collapse:collapse;font-size:0.7812rem}
-.modTable thead th{text-align:left;font-family:var(--font-mono);font-size:var(--mod-table-label-size);text-transform:uppercase;letter-spacing:.05em;color:var(--mod-muted);font-weight:500;padding:var(--mod-space-compact) var(--mod-space-card-gap);border-bottom:1px solid var(--mod-border-strong);white-space:nowrap}
+.modTable thead th{text-align:left;font-family:var(--fonte-rotulo);font-size:var(--mod-table-label-size);text-transform:uppercase;letter-spacing:.05em;color:var(--mod-muted);font-weight:500;padding:var(--mod-space-compact) var(--mod-space-card-gap);border-bottom:1px solid var(--mod-border-strong);white-space:nowrap}
 .modTable td{padding:var(--mod-space-compact) var(--mod-space-card-gap);border-bottom:1px solid var(--mod-border);white-space:nowrap}
 .modTable tbody tr:last-child td{border-bottom:none}
 .modTable tbody tr:hover td{background:var(--mod-surface-hover)}
-.modNumCol{font-family:var(--font-mono);text-align:right;font-variant-numeric:tabular-nums}
-.modCurrencyCol{font-family:var(--font-mono);text-align:right;font-variant-numeric:tabular-nums}
-.modPercentCol{font-family:var(--font-mono);text-align:right;font-variant-numeric:tabular-nums}
+.modNumCol{font-family:var(--fonte-numero);text-align:right;font-variant-numeric:tabular-nums}
+.modCurrencyCol{font-family:var(--fonte-numero);text-align:right;font-variant-numeric:tabular-nums}
+.modPercentCol{font-family:var(--fonte-numero);text-align:right;font-variant-numeric:tabular-nums}
 .modActionCol{text-align:right;white-space:nowrap}
 .modStatusCell{display:inline-flex;align-items:center;gap:6px}
 .modTable thead th:first-child,.modTable td:first-child{position:sticky;left:0;background:var(--color-surface-1)}
@@ -208,16 +208,16 @@
    UI (dashed border, muted mono type — same visual family as the
    Shell's own .nxDevBadge, never the Shell's exact markup/JS).
    ============================================================ */
-.modFixtureBanner{display:flex;align-items:center;gap:var(--mod-space-compact);flex-wrap:wrap;padding:var(--mod-space-compact) var(--mod-space-card-gap);margin-bottom:var(--mod-space-control-gap);border:1px dashed var(--mod-border-strong);border-radius:var(--radius-sm);font-family:var(--font-mono);font-size:0.6562rem;color:var(--mod-muted)}
+.modFixtureBanner{display:flex;align-items:center;gap:var(--mod-space-compact);flex-wrap:wrap;padding:var(--mod-space-compact) var(--mod-space-card-gap);margin-bottom:var(--mod-space-control-gap);border:1px dashed var(--mod-border-strong);border-radius:var(--radius-sm);font-family:var(--fonte-rotulo);font-size:0.6562rem;color:var(--mod-muted)}
 .modFixtureBanner .modFixtureLabel{text-transform:uppercase;letter-spacing:.06em;color:var(--mod-warning)}
-.modFixtureBanner select{background:var(--mod-surface-panel-2);border:1px solid var(--mod-border-strong);color:var(--color-text-primary);font-family:var(--font-mono);font-size:0.6875rem;padding:3px var(--mod-space-compact);border-radius:var(--radius-sm)}
+.modFixtureBanner select{background:var(--mod-surface-panel-2);border:1px solid var(--mod-border-strong);color:var(--color-text-primary);font-family:var(--fonte-rotulo);font-size:0.6875rem;padding:3px var(--mod-space-compact);border-radius:var(--radius-sm)}
 .modFixtureBanner select:focus-visible{outline:var(--focus-ring);outline-offset:2px}
 
 /* ============================================================
    12. Utility text roles
    ============================================================ */
 .modMuted{color:var(--mod-muted);font-size:0.75rem;margin:0 0 var(--mod-space-card-gap)}
-.modBadge{display:inline-block;font-family:var(--font-mono);font-size:0.6562rem;text-transform:uppercase;letter-spacing:.05em;border-radius:var(--radius-sm);padding:2px 7px}
+.modBadge{display:inline-block;font-family:var(--fonte-rotulo);font-size:0.6562rem;text-transform:uppercase;letter-spacing:.05em;border-radius:var(--radius-sm);padding:2px 7px}
 .modBadgeSuccess{color:var(--mod-success);border:1px solid var(--mod-success)}
 .modBadgeWarning{color:var(--mod-warning);border:1px solid var(--mod-warning)}
 .modBadgeCritical{color:var(--mod-critical);border:1px solid var(--mod-critical)}

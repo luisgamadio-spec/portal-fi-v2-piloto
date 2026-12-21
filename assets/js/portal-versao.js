@@ -81,7 +81,7 @@
       faixa = document.createElement('div');
       faixa.className = 'nxVersaoFaixa'; faixa.setAttribute('role', 'status'); faixa.setAttribute('aria-live', 'polite');
       faixa.style.cssText = 'position:fixed;top:0;left:0;right:0;z-index:2147483000;padding:10px 16px;text-align:center;' +
-        'font:600 14px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;background:#ee4b57;color:#fff;box-shadow:0 2px 12px rgba(0,0,0,.35)';
+        'font:600 14px/1.35 var(--fonte-texto, system-ui, sans-serif);background:#ee4b57;color:#fff;box-shadow:0 2px 12px rgba(0,0,0,.35)';
       document.body.appendChild(faixa);
     }
     faixa.textContent = texto;

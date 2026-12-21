@@ -34,7 +34,7 @@ html, body {
   padding: 0;
   background: var(--color-canvas);
   color: var(--color-text-primary);
-  font-family: var(--font-ui);
+  font-family: var(--fonte-texto);
   -webkit-font-smoothing: antialiased;
   line-height: 1.5;
   height: 100%;
@@ -42,6 +42,11 @@ html, body {
 /* O <html> fica com a escala global (font-scale.css): 1rem = 16px × escala.
    O corpo de texto continua com 14px × escala, como antes. */
 body { font-size: 0.875rem; }
+/* Fontes (21/12/2026): todo título usa --fonte-titulo (zero de especificidade; regras de classe continuam valendo) */
+:where(h1, h2, h3, h4, h5, h6) { font-family: var(--fonte-titulo); font-stretch: var(--fonte-titulo-largura); }
+/* Botões e campos não herdam a fonte por padrão no navegador (o "Sair" e os botões claros saíam em Arial): herdam a do Portal.
+   Zero de especificidade: qualquer classe que defina a fonte continua valendo. */
+:where(button, input, select, textarea) { font-family: inherit; }
 
 #nxRoot { min-height: 100vh; }
 
@@ -55,7 +60,7 @@ body { font-size: 0.875rem; }
   border: 1px solid var(--color-hairline-strong);
   border-radius: var(--radius-sm);
   padding: var(--space-2) var(--space-3);
-  font-family: var(--font-ui);
+  font-family: var(--fonte-texto);
   font-size: 0.8125rem;
   z-index: 200;
   transition: top var(--duration-fast) var(--ease-precise);
@@ -77,7 +82,7 @@ body { font-size: 0.875rem; }
   max-width: 640px;
 }
 .nxPlaceholder h1 {
-  font-family: var(--font-ui);
+  font-family: var(--fonte-titulo); font-stretch: var(--fonte-titulo-largura);
   font-weight: 300;
   font-size: clamp(1.375rem, calc(2.6vw * var(--fs-scale)), 2rem);
   letter-spacing: -.01em;
@@ -91,7 +96,7 @@ body { font-size: 0.875rem; }
   margin-top: var(--space-5);
   border-top: 1px solid var(--color-hairline);
   padding-top: var(--space-4);
-  font-family: var(--font-mono);
+  font-family: var(--fonte-rotulo);
   font-size: 0.75rem;
   color: var(--color-text-muted);
   display: grid;
@@ -103,7 +108,7 @@ body { font-size: 0.875rem; }
 
 .nxStatusTag {
   display: inline-block;
-  font-family: var(--font-mono);
+  font-family: var(--fonte-rotulo);
   font-size: 0.625rem;
   letter-spacing: .05em;
   text-transform: uppercase;
@@ -126,7 +131,7 @@ body { font-size: 0.875rem; }
 }
 .nxDeferredState .nxMetaDetails summary {
   cursor: pointer;
-  font-family: var(--font-mono);
+  font-family: var(--fonte-rotulo);
   font-size: 0.6875rem;
   letter-spacing: .04em;
   color: var(--color-text-muted);
@@ -137,7 +142,7 @@ body { font-size: 0.875rem; }
 }
 .nxDeferredState .nxMeta {
   margin-top: var(--space-3);
-  font-family: var(--font-mono);
+  font-family: var(--fonte-rotulo);
   font-size: 0.75rem;
   color: var(--color-text-muted);
   display: grid;
@@ -203,7 +208,7 @@ body { font-size: 0.875rem; }
   align-items: center;
   gap: 6px;
   padding: 3px 5px;
-  font-family: var(--font-mono);
+  font-family: var(--fonte-rotulo);
   font-size: 0.5625rem;
   letter-spacing: .03em;
   color: var(--color-text-muted);
@@ -226,7 +231,7 @@ body { font-size: 0.875rem; }
   background: none;
   border: none;
   color: inherit;
-  font-family: var(--font-mono);
+  font-family: var(--fonte-rotulo);
   font-size: 0.5625rem;
   cursor: pointer;
   padding: 0;
@@ -251,7 +256,7 @@ body { font-size: 0.875rem; }
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-elevated);
   padding: var(--space-4);
-  font-family: var(--font-mono);
+  font-family: var(--fonte-rotulo);
   font-size: 0.6875rem;
   color: var(--color-text-secondary);
   pointer-events: auto;
@@ -259,7 +264,7 @@ body { font-size: 0.875rem; }
 .nxDesignTrace[hidden] { display: none; }
 .nxDevBadge[hidden] { display: none; } /* dev badge: localhost with ?debug=1 only (NX_DEV) */
 .nxDesignTrace h2 {
-  font-family: var(--font-mono);
+  font-family: var(--fonte-rotulo);
   font-size: 0.625rem;
   text-transform: uppercase;
   letter-spacing: .06em;

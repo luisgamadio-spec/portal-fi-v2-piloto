@@ -111,7 +111,7 @@
 }
 .salOpRow.salOpRowFinanced { border-left: 3px solid var(--mod-success); }
 .salOpRowPrimary { display: flex; align-items: center; gap: var(--space-2); flex-wrap: wrap; font-size: 0.8125rem; }
-.salOpDate, .salOpChassis { font-family: var(--font-mono); white-space: nowrap; color: var(--color-text-secondary); }
+.salOpDate, .salOpChassis { font-family: var(--fonte-numero); font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--color-text-secondary); }
 .salOpModel { font-weight: 600; flex: 1 1 auto; min-width: 0; overflow-wrap: break-word; }
 .salOpRowFinancial {
   display: flex;
@@ -349,7 +349,7 @@
 .salGroupHeaderRow th {
   background: var(--mod-surface-panel-2);
   color: var(--color-text-primary);
-  font-family: var(--font-mono);
+  font-family: var(--fonte-rotulo);
   font-size: 0.7812rem;
   font-weight: 700;
   text-transform: uppercase;
@@ -388,7 +388,7 @@
 .salManagerRow td:first-child, .salTeamTotalRow td:first-child { color: var(--color-text-primary); }
 .salGroupHeading {
   color: var(--color-text-primary);
-  font-family: var(--font-mono);
+  font-family: var(--fonte-rotulo);
   font-size: 0.7812rem;
   font-weight: 700;
   text-transform: uppercase;
@@ -408,7 +408,7 @@
 .salStoreGroup + .salStoreGroup { margin-top: var(--mod-space-section-gap); }
 .salOrphanStoreHeading {
   color: var(--color-text-primary);
-  font-family: var(--font-mono);
+  font-family: var(--fonte-rotulo);
   font-size: 0.7812rem;
   font-weight: 700;
   text-transform: uppercase;
@@ -525,7 +525,7 @@
 .salFaixaCompactCard { display: flex; flex-direction: column; justify-content: center; }
 .salFaixaCompactValue { display: flex; align-items: center; gap: var(--space-1); margin-top: var(--mod-space-micro); }
 .salFaixaTierBadge { font-size: 0.6875rem; padding: 3px 8px; }
-.salFaixaPct { font-family: var(--font-mono); font-size: 0.8125rem; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.salFaixaPct { font-family: var(--fonte-numero); font-size: 0.8125rem; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
 
 /* ---------- Team Faixas / team total caption (RH-5F.3A, GERENTE only).
    RH-5F.3B, Human UAT correction: the dedicated "Comissão Total da
@@ -534,7 +534,7 @@
    directly above the Equipe table it summarizes. A plain caption, not a
    KPI -- it's a tally + a reference figure, not a primary result. ---------- */
 .salTeamFaixasNote { margin: var(--mod-space-control-gap) 0 0; font-size: 0.7812rem; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1); }
-.salTeamTotalInline { font-family: var(--font-mono); font-variant-numeric: tabular-nums; color: var(--color-text-primary); }
+.salTeamTotalInline { font-family: var(--fonte-numero); font-variant-numeric: tabular-nums; color: var(--color-text-primary); }
 .salTeamFaixasNote .salFaixaTierBadge { font-size: 0.625rem; padding: 2px 6px; }
 
 /* ---------- viewMode toggle (Atual / Histórico) -- only ever 2 items,

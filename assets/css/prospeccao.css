@@ -6,7 +6,7 @@
 .pspPagina, .pspDetPainel, .pspBarraSel, .pspModal { --psp-txt: var(--color-text-primary, #f2f2f2); --psp-txt2: var(--color-text-secondary, #c9c9cf);
   --psp-borda: var(--mod-border, rgba(255,255,255,.08)); --psp-borda2: var(--mod-border-strong, rgba(255,255,255,.16));
   --psp-sup: var(--mod-surface-elevated, #17181c); --psp-red: var(--mod-accent, #ee4b57); --psp-atn: #f2c14e; --psp-ok: #6fd39a; }
-.pspPagina { font-family: var(--font-ui, inherit); font-size: 15px; color: var(--psp-txt); font-variant-numeric: tabular-nums;
+.pspPagina { font-family: var(--fonte-texto); font-size: 15px; color: var(--psp-txt); font-variant-numeric: tabular-nums;
   padding-bottom: 104px; max-width: 1280px; }
 .pspPagina button { font-family: inherit; }
 .pspPagina :focus-visible, .pspDetPainel :focus-visible, .pspBarraSel :focus-visible, .pspModal :focus-visible { outline: var(--focus-ring, 2px solid #ee4b57); outline-offset: 2px; }
@@ -172,7 +172,7 @@
 .pspFundoDet { display: none; }
 .pspDetPainel { position: fixed; top: 0; right: 0; bottom: 0; z-index: 70; width: min(560px, 46vw); box-sizing: border-box; display: flex; flex-direction: column;
   background: var(--mod-surface, #131418); border-left: 1px solid var(--psp-borda2); box-shadow: -18px 0 40px rgba(0,0,0,.45); color: var(--psp-txt);
-  font-family: var(--font-ui, inherit); font-size: 15px; font-variant-numeric: tabular-nums; }
+  font-family: var(--fonte-texto); font-size: 15px; font-variant-numeric: tabular-nums; }
 .pspDetTopo { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-bottom: 1px solid var(--psp-borda2); }
 .pspVoltar { display: none; }
 .pspDetTit { flex: 1 1 auto; min-width: 0; }
@@ -201,7 +201,7 @@
 .pspDetDados dt { color: var(--psp-txt2); } .pspDetDados dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
 .pspDetFim { display: flex; flex-direction: column; gap: 12px; padding-top: 16px; border-top: 1px solid var(--psp-borda2); }
 .pspDoc { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-.pspDocTxt { font-family: ui-monospace, Consolas, monospace; font-size: 15px; }
+.pspDocTxt { font-family: var(--fonte-numero); font-variant-numeric: tabular-nums; font-size: 15px; }
 .pspDetVend { display: flex; gap: 8px; flex-wrap: wrap; }
 .pspDetVend .pspBtn, .pspDoc .pspBtn { min-height: 44px; }
 
@@ -226,7 +226,7 @@ button.pspEqLinha:hover { background: var(--mod-surface-hover, rgba(255,255,255,
 /* ---- barra fixa da seleção */
 .pspBarraSel { position: fixed; left: 50%; transform: translateX(-50%); bottom: 16px; z-index: 40; width: min(880px, calc(100vw - 24px)); box-sizing: border-box;
   display: flex; align-items: center; gap: 10px 12px; flex-wrap: wrap; padding: 10px 14px; border-radius: var(--radius-md, 12px);
-  background: #19191d; border: 1px solid rgba(238,75,87,.5); box-shadow: 0 10px 30px rgba(0,0,0,.55); font-family: var(--font-ui, inherit); font-size: 15px; color: var(--color-text-primary, #f2f2f2); }
+  background: #19191d; border: 1px solid rgba(238,75,87,.5); box-shadow: 0 10px 30px rgba(0,0,0,.55); font-family: var(--fonte-texto); font-size: 15px; color: var(--color-text-primary, #f2f2f2); }
 .pspBarraN { font-weight: 600; }
 .pspBarraSel select { height: 44px; border-radius: var(--radius-sm, 8px); border: 1px solid var(--mod-border-strong, rgba(255,255,255,.16)); padding: 0 12px; font: inherit; font-size: 15px; min-width: 0; flex: 0 1 240px; }
 .pspBarraSel .pspBtn { min-height: 44px; }
@@ -239,7 +239,7 @@ button.pspEqLinha:hover { background: var(--mod-surface-hover, rgba(255,255,255,
 /* ---- modais (Dividir, Confirmar troca) */
 .pspModalFundo { position: fixed; inset: 0; background: rgba(0,0,0,.55); z-index: 80; }
 .pspModal { position: fixed; z-index: 81; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(520px, calc(100vw - 24px)); max-height: calc(100vh - 40px); overflow: auto; box-sizing: border-box;
-  background: #151518; border: 1px solid rgba(255,255,255,.14); border-radius: 16px; padding: 18px; font-family: var(--font-ui, inherit); font-size: 15px; color: var(--color-text-primary, #f2f2f2); }
+  background: #151518; border: 1px solid rgba(255,255,255,.14); border-radius: 16px; padding: 18px; font-family: var(--fonte-texto); font-size: 15px; color: var(--color-text-primary, #f2f2f2); }
 .pspModal h3 { margin: 0 0 8px; font-size: 18px; font-weight: 600; }
 .pspModal p { line-height: 1.45; }
 .pspDivLoja { border: 1px solid rgba(255,255,255,.10); border-radius: 10px; margin: 10px 0 0; padding: 8px 12px; display: flex; flex-direction: column; gap: 4px; }

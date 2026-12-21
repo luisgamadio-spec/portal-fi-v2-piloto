@@ -26,7 +26,7 @@
   margin-bottom: var(--space-5);
 }
 .cpHeader h1 {
-  font-family: var(--font-ui);
+  font-family: var(--fonte-titulo); font-stretch: var(--fonte-titulo-largura);
   font-weight: 300;
   font-size: clamp(1.375rem, calc(2.6vw * var(--fs-scale)), 1.875rem);
   letter-spacing: -.01em;
@@ -48,7 +48,7 @@
   margin-bottom: var(--space-4);
   border: 1px dashed var(--color-hairline-strong);
   border-radius: var(--radius-sm);
-  font-family: var(--font-mono);
+  font-family: var(--fonte-rotulo);
   font-size: 0.6562rem;
   color: var(--color-text-muted);
 }
@@ -61,7 +61,7 @@
   background: var(--color-surface-2);
   border: 1px solid var(--color-hairline-strong);
   color: var(--color-text-primary);
-  font-family: var(--font-mono);
+  font-family: var(--fonte-rotulo);
   font-size: 0.6875rem;
   padding: 3px var(--space-2);
   border-radius: var(--radius-sm);
@@ -91,7 +91,7 @@
   background: var(--color-surface-2);
   border: 1px solid var(--color-hairline-strong);
   color: var(--color-text-primary);
-  font-family: var(--font-ui);
+  font-family: var(--fonte-texto);
   font-size: 0.8125rem;
   padding: var(--space-2) var(--space-2);
   border-radius: var(--radius-sm);
@@ -114,7 +114,7 @@
   background: none;
   border: 1px solid var(--color-hairline-strong);
   color: var(--color-text-secondary);
-  font-family: var(--font-ui);
+  font-family: var(--fonte-texto);
   font-size: 0.8125rem;
   font-weight: 500;
   padding: var(--space-2) var(--space-3);
@@ -137,7 +137,7 @@
    see Gestão) would just be dead space. Classified MODULE-SPECIFIC
    COMPOSITION, left as-is. */
 .cpPanel h2 {
-  font-family: var(--font-ui);
+  font-family: var(--fonte-titulo); font-stretch: var(--fonte-titulo-largura);
   font-weight: 400;
   font-size: 1.125rem;
   margin: 0 0 var(--space-1);
@@ -179,7 +179,7 @@
   letter-spacing: .06em;
 }
 .cpV {
-  font-family: var(--font-mono);
+  font-family: var(--fonte-numero);
   font-size: 1.375rem;
   font-weight: 500;
   margin-top: var(--space-1);
@@ -215,7 +215,7 @@
 .cpTable { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: 0.7812rem; }
 .cpTable thead th {
   text-align: left;
-  font-family: var(--font-mono);
+  font-family: var(--fonte-rotulo);
   font-size: 0.6562rem;
   text-transform: uppercase;
   letter-spacing: .06em;
@@ -235,7 +235,7 @@
 }
 .cpTable tbody tr:last-child td { border-bottom: none; }
 .cpTable tbody tr:hover td { background: rgba(255,255,255,.028); }
-.cpTable .cpNumCol { font-family: var(--font-mono); text-align: right; font-variant-numeric: tabular-nums; }
+.cpTable .cpNumCol { font-family: var(--fonte-numero); text-align: right; font-variant-numeric: tabular-nums; }
 .cpTable .cpNumCol,
 .cpTable .cpAtomic { white-space: nowrap; }
 .cpTable thead th:first-child,
@@ -295,7 +295,7 @@
   }
   .modTable tbody tr:last-child { border-bottom: none; }
   .modTable td { display: block; padding: 0; border: none; position: static; background: none; flex: 1 1 45%; min-width: 130px; }
-  .modTable td[data-th]::before { content: attr(data-th); display: block; color: var(--color-text-muted); font-family: var(--font-mono); font-size: 0.5625rem; text-transform: uppercase; letter-spacing: .05em; margin-bottom: 2px; }
+  .modTable td[data-th]::before { content: attr(data-th); display: block; color: var(--color-text-muted); font-family: var(--fonte-rotulo); font-size: 0.5625rem; text-transform: uppercase; letter-spacing: .05em; margin-bottom: 2px; }
   .modTable .modNumCol { text-align: left; }
 
   /* Cliente — primary identity, full width, no redundant label */
@@ -308,7 +308,7 @@
 
   /* Data/Chassi — quiet reference footer */
   .modTable td[data-group="reference"] { color: var(--color-text-muted); }
-  .modTable td[data-group="reference"].cpAtomic { font-family: var(--font-mono); font-size: 0.7188rem; }
+  .modTable td[data-group="reference"].cpAtomic { font-family: var(--fonte-numero); font-variant-numeric: tabular-nums; font-size: 0.7188rem; }
 
   /* Coparticipação — the single financial figure this table exists to
      compute (Gate 17: "most decision-relevant... easier to scan"

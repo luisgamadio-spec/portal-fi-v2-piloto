@@ -4,25 +4,25 @@
 .baiPanelDrawer .biVazio{color:var(--color-text-secondary);font-size:var(--mod-body-size)}
 .baiPanelDrawer .biVazio p{margin:0}
 .baiPanelDrawer .biSugestoes{display:flex;flex-direction:column;gap:var(--space-2);margin-top:var(--space-3)}
-.baiPanelDrawer .biChip{text-align:left;background:var(--mod-surface-panel-2);border:1px solid var(--mod-border-strong);color:var(--color-text-primary);font-family:var(--font-ui);font-size:0.8125rem;line-height:1.4;padding:10px 12px;border-radius:var(--radius-sm);cursor:pointer}
+.baiPanelDrawer .biChip{text-align:left;background:var(--mod-surface-panel-2);border:1px solid var(--mod-border-strong);color:var(--color-text-primary);font-family:var(--fonte-texto);font-size:0.8125rem;line-height:1.4;padding:10px 12px;border-radius:var(--radius-sm);cursor:pointer}
 .baiPanelDrawer .biChip:hover{border-color:var(--mod-accent);background:var(--mod-surface-active)}
 .baiPanelDrawer .biChip:focus-visible{outline:var(--focus-ring);outline-offset:2px}
 .baiPanelDrawer .biMsg{box-sizing:border-box;min-width:0;overflow-wrap:anywhere;max-width:88%;padding:10px 14px;border-radius:var(--radius-md);font-size:0.875rem;line-height:1.5;color:var(--color-text-primary)}
 .baiPanelDrawer .biMsg p{margin:0 0 6px}
 .baiPanelDrawer .biMsg p:last-child{margin-bottom:0}
 .baiPanelDrawer .biMsg ul,.baiPanelDrawer .biMsg ol{margin:4px 0 8px;padding-left:20px}
-.baiPanelDrawer .biMsg code{font-family:var(--font-mono);font-size:0.7812rem}
+.baiPanelDrawer .biMsg code{font-family:var(--fonte-rotulo);font-size:0.7812rem}
 .baiPanelDrawer .biMsgUser{align-self:flex-end;background:var(--mod-surface-active);border:1px solid var(--mod-border-strong)}
 .baiPanelDrawer .biMsgBot{align-self:flex-start;max-width:100%;background:var(--mod-surface-panel-2);border:1px solid var(--mod-border)}
 .baiPanelDrawer .biMsgErro{border-color:var(--mod-critical)}
 .baiPanelDrawer .biH{font-weight:600;margin-top:6px}
-.baiPanelDrawer .biFonte{margin-top:8px!important;font-family:var(--font-mono);font-size:0.6562rem;color:var(--color-text-muted);text-transform:uppercase;letter-spacing:.04em}
+.baiPanelDrawer .biFonte{margin-top:8px!important;font-family:var(--fonte-rotulo);font-size:0.6562rem;color:var(--color-text-muted);text-transform:uppercase;letter-spacing:.04em}
 .baiPanelDrawer .biTableWrap{overflow-x:auto;margin:6px 0;max-width:100%}
 .baiPanelDrawer .biTable{border-collapse:collapse;font-size:0.8125rem;min-width:100%}
 .baiPanelDrawer .biTable th,.baiPanelDrawer .biTable td{border-bottom:1px solid var(--mod-border);padding:6px 10px;text-align:left;white-space:nowrap}
 .baiPanelDrawer .biTable th{font-size:var(--mod-table-label-size);text-transform:uppercase;letter-spacing:.06em;color:var(--color-text-muted);font-weight:500}
 .baiPanelDrawer .biForm{display:flex;gap:var(--space-2);align-items:flex-end;border-top:1px solid var(--mod-border)}
-.baiPanelDrawer .biInput{flex:1;min-width:0;resize:none;min-height:44px;max-height:160px;background:var(--mod-surface-panel-2);border:1px solid var(--mod-border-strong);color:var(--color-text-primary);font-family:var(--font-ui);font-size:0.875rem;padding:10px 12px;border-radius:var(--radius-sm)}
+.baiPanelDrawer .biInput{flex:1;min-width:0;resize:none;min-height:44px;max-height:160px;background:var(--mod-surface-panel-2);border:1px solid var(--mod-border-strong);color:var(--color-text-primary);font-family:var(--fonte-texto);font-size:0.875rem;padding:10px 12px;border-radius:var(--radius-sm)}
 .baiPanelDrawer .biInput:focus-visible{outline:var(--focus-ring);outline-offset:2px}
 .baiPanelDrawer .biAviso{position:relative;z-index:1;flex-shrink:0;font-size:var(--mod-metadata-size);color:var(--color-text-muted);margin:0;padding:0 var(--space-4) var(--space-3)}
 .baiPanelDrawer .biPensando{color:var(--color-text-secondary);display:flex;align-items:center;gap:4px}
@@ -41,10 +41,10 @@
 .baiPanelDrawer .biCardHead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-2);margin-bottom:var(--space-3)}
 .baiPanelDrawer .biCardTitle{margin:0!important;font-size:var(--mod-section-title-size);font-weight:600;color:var(--color-text-primary)}
 .baiPanelDrawer .biCardChips{display:flex;flex-wrap:wrap;gap:6px}
-.baiPanelDrawer .biChipTag{display:inline-flex;align-items:center;font-family:var(--font-mono);font-size:0.6562rem;letter-spacing:.04em;text-transform:uppercase;color:var(--color-text-secondary);background:var(--mod-surface-panel-2);border:1px solid var(--mod-border);border-radius:var(--radius-sm);padding:3px 8px;white-space:nowrap}
+.baiPanelDrawer .biChipTag{display:inline-flex;align-items:center;font-family:var(--fonte-rotulo);font-size:0.6562rem;letter-spacing:.04em;text-transform:uppercase;color:var(--color-text-secondary);background:var(--mod-surface-panel-2);border:1px solid var(--mod-border);border-radius:var(--radius-sm);padding:3px 8px;white-space:nowrap}
 .baiPanelDrawer .biChipAccent{color:var(--color-text-primary);border-color:var(--mod-accent)}
 .baiPanelDrawer .biCardNote{margin:var(--space-2) 0 0!important;font-size:var(--mod-metadata-size);color:var(--color-text-muted)}
-.baiPanelDrawer .biEyebrow,.baiPanelDrawer .biBlockLabel{font-family:var(--font-mono);font-size:var(--mod-eyebrow-size);letter-spacing:.06em;text-transform:uppercase;color:var(--color-text-muted)}
+.baiPanelDrawer .biEyebrow,.baiPanelDrawer .biBlockLabel{font-family:var(--fonte-rotulo);font-size:var(--mod-eyebrow-size);letter-spacing:.06em;text-transform:uppercase;color:var(--color-text-muted)}
 .baiPanelDrawer .biBlockLabel{margin:0 0 var(--space-2)!important}
 
 /* opcoes */
@@ -56,7 +56,7 @@
 .baiPanelDrawer .biFigures{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-3)}
 .baiPanelDrawer .biFig{display:flex;flex-direction:column;align-items:flex-end;text-align:right;gap:2px;min-width:0}
 .baiPanelDrawer .biFig+.biFig{border-left:1px solid var(--mod-border);padding-left:var(--space-3)}
-.baiPanelDrawer .biFigLabel{font-family:var(--font-mono);font-size:var(--mod-eyebrow-size);letter-spacing:.06em;text-transform:uppercase;color:var(--color-text-muted)}
+.baiPanelDrawer .biFigLabel{font-family:var(--fonte-rotulo);font-size:var(--mod-eyebrow-size);letter-spacing:.06em;text-transform:uppercase;color:var(--color-text-muted)}
 .baiPanelDrawer .biFigValue{font-size:clamp(0.875rem,calc(4.3cqi * var(--fs-scale)),1.375rem);font-weight:600;line-height:1.2;color:var(--color-text-primary);font-variant-numeric:tabular-nums;white-space:nowrap}
 .baiPanelDrawer .biFigSub{font-size:var(--mod-metadata-size);color:var(--color-text-secondary);font-variant-numeric:tabular-nums}
 .baiPanelDrawer .biFigKey .biFigLabel,.baiPanelDrawer .biFigKey .biFigValue{color:var(--mod-accent)}
@@ -132,7 +132,7 @@
 .baiPanelDrawer .biScoreMax{font-size:0.625rem;color:var(--color-text-muted);margin-top:2px;font-variant-numeric:tabular-nums}
 .baiPanelDrawer .biMiniKpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-2) var(--space-3)}
 .baiPanelDrawer .biMiniKpi{display:flex;flex-direction:column;align-items:flex-end;text-align:right;min-width:0}
-.baiPanelDrawer .biMiniLabel{font-family:var(--font-mono);font-size:var(--mod-eyebrow-size);letter-spacing:.06em;text-transform:uppercase;color:var(--color-text-muted)}
+.baiPanelDrawer .biMiniLabel{font-family:var(--fonte-rotulo);font-size:var(--mod-eyebrow-size);letter-spacing:.06em;text-transform:uppercase;color:var(--color-text-muted)}
 .baiPanelDrawer .biMiniValue{font-size:0.9375rem;font-weight:600;font-variant-numeric:tabular-nums}
 .baiPanelDrawer .biCompList{display:flex;flex-direction:column;gap:var(--space-2)}
 .baiPanelDrawer .biCompRow{display:grid;grid-template-columns:minmax(0,9fr) minmax(0,7fr) auto;gap:var(--space-2) var(--space-3);align-items:center;font-size:0.8125rem}
@@ -181,17 +181,17 @@
 .baiPanelDrawer .biSalComp{margin:0 0 var(--space-3)!important;font-size:var(--mod-metadata-size);color:var(--color-text-muted);font-variant-numeric:tabular-nums}
 .baiPanelDrawer .biSalMain{display:flex;flex-direction:column;gap:4px}
 .baiPanelDrawer .biSalTotalRow{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2) var(--space-3)}
-.baiPanelDrawer .biSalTotal{font-family:var(--font-mono);font-size:1.625rem;font-weight:600;line-height:1.15;font-variant-numeric:tabular-nums;color:var(--color-text-primary)}
-.baiPanelDrawer .biSalSteps dd{font-family:var(--font-mono);font-weight:500}
+.baiPanelDrawer .biSalTotal{font-family:var(--fonte-numero);font-size:1.625rem;font-weight:600;line-height:1.15;font-variant-numeric:tabular-nums;color:var(--color-text-primary)}
+.baiPanelDrawer .biSalSteps dd{font-family:var(--fonte-numero); font-variant-numeric: tabular-nums;font-weight:500}
 .baiPanelDrawer .biSalStepTotal{padding-top:6px;border-top:1px solid var(--mod-border)}
 .baiPanelDrawer .biSalStepTotal dt{color:var(--color-text-primary);font-weight:600}
 .baiPanelDrawer .biSalStepTotal dd{font-weight:600}
 .baiPanelDrawer .biSalKpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-2)}
 .baiPanelDrawer .biSalKpi{min-width:0;margin:0}
 .baiPanelDrawer .biSalKpi .modKpiLabel,.baiPanelDrawer .biSalKpi .modKpiValue{margin-bottom:0!important}
-.baiPanelDrawer .biSalKpi .modKpiValue{font-family:var(--font-mono);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
-.baiPanelDrawer .biSalTable td{font-family:var(--font-mono)}
-.baiPanelDrawer .biSalTable td:first-child,.baiPanelDrawer .biSalTable td:nth-child(2){font-family:var(--font-ui)}
+.baiPanelDrawer .biSalKpi .modKpiValue{font-family:var(--fonte-numero);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.baiPanelDrawer .biSalTable td{font-family:var(--fonte-numero); font-variant-numeric: tabular-nums}
+.baiPanelDrawer .biSalTable td:first-child,.baiPanelDrawer .biSalTable td:nth-child(2){font-family:var(--fonte-texto)}
 
 /* fandi — mesma linguagem da Análise F&I (modKpiCard, modBadge, mono) */
 .baiPanelDrawer .biToneWarn{--bi-tone:var(--mod-warning)}
@@ -202,43 +202,43 @@
 .baiPanelDrawer .biPlanCoparticipado{--bi-tone:var(--color-accent-primary)}
 .baiPanelDrawer .biFandiHero{display:flex;flex-direction:column;gap:6px;padding:var(--space-3);border:1px solid var(--mod-border);border-left:3px solid var(--bi-tone,var(--mod-warning));border-radius:var(--radius-md);background:var(--mod-surface-panel-2)}
 .baiPanelDrawer .biFandiHero .biRows{max-width:420px}
-.baiPanelDrawer .biFandiHero .biRows dd{font-family:var(--font-mono)}
+.baiPanelDrawer .biFandiHero .biRows dd{font-family:var(--fonte-numero); font-variant-numeric: tabular-nums}
 .baiPanelDrawer .biFandiKpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-2)}
 .baiPanelDrawer .biFandiKpi{min-width:0;margin:0}
 .baiPanelDrawer .biFandiKpi .modKpiLabel,.baiPanelDrawer .biFandiKpi .modKpiValue,.baiPanelDrawer .biFandiKpi .modKpiHint{margin-bottom:0!important}
 .baiPanelDrawer .biFandiKpi .modKpiValue{font-size:1.25rem;overflow-wrap:anywhere}
-.baiPanelDrawer .biFandiKpi .modKpiHint{font-family:var(--font-mono);font-variant-numeric:tabular-nums}
-.baiPanelDrawer .biFandiTable td.biNum{font-family:var(--font-mono)}
+.baiPanelDrawer .biFandiKpi .modKpiHint{font-family:var(--fonte-rotulo);font-variant-numeric:tabular-nums}
+.baiPanelDrawer .biFandiTable td.biNum{font-family:var(--fonte-numero); font-variant-numeric: tabular-nums}
 .baiPanelDrawer .biRateCell{display:inline-grid;grid-template-columns:56px auto;gap:6px;align-items:center;justify-items:end;min-width:96px}
 .baiPanelDrawer .biRateCell .biBar{width:56px}
-.baiPanelDrawer .biRateVal{font-family:var(--font-mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.baiPanelDrawer .biRateVal{font-family:var(--fonte-numero);font-variant-numeric:tabular-nums;white-space:nowrap}
 .baiPanelDrawer .biCardFandi .biSalName{white-space:nowrap}
 .baiPanelDrawer .biKpiExplain{margin:6px 0 0!important;font-size:0.75rem;line-height:1.4;color:var(--color-text-secondary);text-transform:none;letter-spacing:0}
 .baiPanelDrawer .biClientKpis .modKpiLabel{text-transform:none;letter-spacing:0;font-size:0.75rem;line-height:1.35}
 .baiPanelDrawer .biClientView{margin-top:var(--space-3)}
 .baiPanelDrawer .biClientView>summary{font-size:0.8125rem;color:var(--color-text-primary)}
 .baiPanelDrawer .biClientBody{margin-top:var(--space-2)}
-.baiPanelDrawer .biWarnStrip{display:block;margin:var(--space-2) 0!important;padding:8px 10px;font-family:var(--font-ui);font-size:0.7812rem;line-height:1.45;text-transform:none;letter-spacing:0;border-left-width:3px;background:var(--color-warning-soft)}
+.baiPanelDrawer .biWarnStrip{display:block;margin:var(--space-2) 0!important;padding:8px 10px;font-family:var(--fonte-texto);font-size:0.7812rem;line-height:1.45;text-transform:none;letter-spacing:0;border-left-width:3px;background:var(--color-warning-soft)}
 .baiPanelDrawer .biFunnelWrap{display:grid;grid-template-columns:1fr;gap:var(--space-3)}
 .baiPanelDrawer .biFunnel{display:flex;flex-direction:column;gap:var(--space-2)}
 .baiPanelDrawer .biFunnelStep{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"lab val" "bar pct";gap:4px var(--space-3);align-items:center;padding:var(--space-2) var(--space-3);border:1px solid var(--mod-border);border-radius:var(--radius-sm);background:var(--mod-surface-panel-2);min-width:0}
 .baiPanelDrawer .biFunnelStep .biFigLabel{grid-area:lab}
-.baiPanelDrawer .biFunnelValue{grid-area:val;font-family:var(--font-mono);font-size:1.25rem;font-weight:600;line-height:1.1;font-variant-numeric:tabular-nums;text-align:right}
+.baiPanelDrawer .biFunnelValue{grid-area:val;font-family:var(--fonte-numero);font-size:1.25rem;font-weight:600;line-height:1.1;font-variant-numeric:tabular-nums;text-align:right}
 .baiPanelDrawer .biFunnelStep .biBar{grid-area:bar}
-.baiPanelDrawer .biFunnelPct{grid-area:pct;font-family:var(--font-mono);font-size:0.75rem;color:var(--color-text-secondary);font-variant-numeric:tabular-nums;text-align:right;min-width:52px}
+.baiPanelDrawer .biFunnelPct{grid-area:pct;font-family:var(--fonte-numero);font-size:0.75rem;color:var(--color-text-secondary);font-variant-numeric:tabular-nums;text-align:right;min-width:52px}
 .baiPanelDrawer .biFunnelArrow{align-self:center;color:var(--color-text-muted);font-size:0.875rem;line-height:1;transform:rotate(90deg)}
 .baiPanelDrawer .biFunnelSide{display:flex;flex-direction:column;gap:2px;padding:var(--space-2) var(--space-3);border:1px solid var(--mod-border);border-radius:var(--radius-sm)}
 .baiPanelDrawer .biFunnelSideRow{display:grid;grid-template-columns:minmax(0,1fr) auto 52px;gap:var(--space-3);align-items:baseline;padding:4px 0;font-size:0.8125rem}
 .baiPanelDrawer .biFunnelSideRow+.biFunnelSideRow{border-top:1px solid var(--mod-border)}
 .baiPanelDrawer .biFunnelSideLabel{color:var(--color-text-secondary)}
-.baiPanelDrawer .biFunnelSideVal{font-family:var(--font-mono);font-size:1rem;font-weight:600;font-variant-numeric:tabular-nums;text-align:right}
-.baiPanelDrawer .biFunnelSidePct{font-family:var(--font-mono);font-size:0.75rem;color:var(--color-text-muted);font-variant-numeric:tabular-nums;text-align:right}
+.baiPanelDrawer .biFunnelSideVal{font-family:var(--fonte-numero);font-size:1rem;font-weight:600;font-variant-numeric:tabular-nums;text-align:right}
+.baiPanelDrawer .biFunnelSidePct{font-family:var(--fonte-numero);font-size:0.75rem;color:var(--color-text-muted);font-variant-numeric:tabular-nums;text-align:right}
 .baiPanelDrawer .biFunnelWarn .biFunnelSideLabel,.baiPanelDrawer .biFunnelWarn .biFunnelSideVal{color:var(--mod-warning)}
 .baiPanelDrawer .biThShort{display:none}
 .baiPanelDrawer .biPlanMix{display:flex;flex-direction:column;gap:var(--space-2)}
 .baiPanelDrawer .biPlanRow{display:grid;grid-template-columns:minmax(0,110px) minmax(0,1fr) auto;gap:var(--space-3);align-items:center;font-size:0.8125rem}
-.baiPanelDrawer .biPlanName{font-family:var(--font-mono);font-size:0.6875rem;letter-spacing:.04em;text-transform:uppercase;color:var(--color-text-secondary)}
-.baiPanelDrawer .biPlanVal{font-family:var(--font-mono);font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right;min-width:88px}
+.baiPanelDrawer .biPlanName{font-family:var(--fonte-rotulo);font-size:0.6875rem;letter-spacing:.04em;text-transform:uppercase;color:var(--color-text-secondary)}
+.baiPanelDrawer .biPlanVal{font-family:var(--fonte-numero);font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right;min-width:88px}
 
 /* largura da gaveta, não da janela (a .baiPanelBody é container) */
 @container (min-width:640px){
@@ -308,7 +308,7 @@
 .baiPanelDrawer .biCardPlano .resultSecondaryGrid{margin-top:var(--space-3);padding:var(--space-3) 0;gap:var(--space-3)}
 .baiPanelDrawer .biCardPlano .resultSecondaryGrid .val{margin:0;font-size:0.9375rem}
 .baiPanelDrawer .biCardPlano .kpiLabel{margin-bottom:4px}
-.baiPanelDrawer .biPlanoSub{margin:2px 0 0;font-family:var(--font-mono);font-size:0.6562rem;color:var(--color-text-muted);font-variant-numeric:tabular-nums}
+.baiPanelDrawer .biPlanoSub{margin:2px 0 0;font-family:var(--fonte-rotulo);font-size:0.6562rem;color:var(--color-text-muted);font-variant-numeric:tabular-nums}
 .baiPanelDrawer .biPlanoSecao{margin-top:var(--space-3)}
 .baiPanelDrawer .biPlanoPrazos{margin-top:var(--space-2)}
 .baiPanelDrawer .biPlanoRebate{margin-top:var(--space-3)}
@@ -371,7 +371,7 @@
 .baiPanelDrawer .biVoz[data-estado="pensando"] .biVozStatus{color:var(--mod-warning)}
 .baiPanelDrawer .biVozSeta{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;vertical-align:-5px;border-radius:50%;background:var(--color-accent-primary);color:#fff}
 .baiPanelDrawer .biVozSeta svg{width:13px;height:13px}
-.baiPanelDrawer .biVozTempo{font-family:var(--font-mono);font-size:0.6875rem;color:var(--color-text-muted)}
+.baiPanelDrawer .biVozTempo{font-family:var(--fonte-numero); font-variant-numeric: tabular-nums;font-size:0.6875rem;color:var(--color-text-muted)}
 .baiPanelDrawer .biVozAcao{width:36px;height:36px;flex-shrink:0;display:flex;align-items:center;justify-content:center;border-radius:50%;background:var(--mod-surface-panel-2);border:1px solid var(--mod-border-strong);color:var(--color-text-primary);cursor:pointer}
 .baiPanelDrawer .biVozAcao[hidden]{display:none}
 .baiPanelDrawer .biVozAcao:hover{border-color:var(--mod-accent)}
@@ -379,7 +379,7 @@
 .baiPanelDrawer .biVozParar{color:var(--color-accent-primary)}
 .baiPanelDrawer .biVozAviso{position:relative;z-index:1;flex-shrink:0;margin:0;padding:var(--space-2) var(--space-4) 0;font-size:var(--mod-metadata-size);color:var(--mod-warning)}
 .baiPanelDrawer .biVozAviso[hidden]{display:none}
-.baiPanelDrawer .biTempos{margin-top:6px!important;font-family:var(--font-mono);font-size:0.6562rem;color:var(--color-text-muted);overflow-wrap:anywhere}
+.baiPanelDrawer .biTempos{margin-top:6px!important;font-family:var(--fonte-rotulo);font-size:0.6562rem;color:var(--color-text-muted);overflow-wrap:anywhere}
 .baiPanelDrawer .biTemposBanco{text-decoration:underline dotted;cursor:help}
 .baiPanelDrawer .biAvisoVoz{margin-top:8px!important;font-size:var(--mod-metadata-size);color:var(--color-text-muted)}
 .baiPanelDrawer .biMsgVozPendente{opacity:.7;font-style:italic}
@@ -452,7 +452,7 @@
 .baiPanelDrawer .biHistItem{display:flex;gap:var(--space-3);align-items:center;justify-content:space-between;background:var(--mod-surface-panel-2);border:1px solid var(--mod-border);border-radius:var(--radius-md);padding:10px 12px}
 .baiPanelDrawer .biHistInfo{min-width:0;flex:1}
 .baiPanelDrawer .biHistPergunta{margin:0;font-size:0.8125rem;line-height:1.4;color:var(--color-text-primary);overflow-wrap:anywhere}
-.baiPanelDrawer .biHistMeta{margin:2px 0 0;font-family:var(--font-mono);font-size:0.6875rem;color:var(--color-text-muted)}
+.baiPanelDrawer .biHistMeta{margin:2px 0 0;font-family:var(--fonte-rotulo);font-size:0.6875rem;color:var(--color-text-muted)}
 .baiPanelDrawer .biHistAcoes{display:flex;gap:var(--space-2);flex-shrink:0}
 .baiPanelDrawer .biHistApagar{background:transparent;border:1px solid var(--mod-border-strong);color:var(--color-text-secondary)}
 .baiPanelDrawer .biHistApagar.biHistArmado{border-color:var(--mod-critical);color:var(--mod-critical)}

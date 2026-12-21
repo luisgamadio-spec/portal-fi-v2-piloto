@@ -26,7 +26,7 @@
 .baiMessageUser{align-items:flex-end}
 .baiMessageAssistant{align-items:flex-start}
 
-.baiRoleLabel{font-family:var(--font-mono);font-size:0.625rem;text-transform:uppercase;letter-spacing:.06em;color:var(--mod-muted)}
+.baiRoleLabel{font-family:var(--fonte-rotulo);font-size:0.625rem;text-transform:uppercase;letter-spacing:.06em;color:var(--mod-muted)}
 
 .baiBubble{border-radius:var(--radius-md);padding:10px 14px;font-size:var(--mod-body-size);line-height:1.5;max-width:640px;white-space:pre-wrap;overflow-wrap:break-word}
 .baiMessageUser .baiBubble{background:var(--mod-surface-active);border:1px solid rgba(238,75,87,.28)}
@@ -49,12 +49,12 @@
 .baiBubbleMd li{margin:0}
 .baiBubbleMd strong{font-weight:600}
 .baiBubbleMd em{font-style:italic}
-.baiBubbleMd code{font-family:var(--font-mono);background:var(--mod-surface-panel-2);border:1px solid var(--mod-border-strong);border-radius:var(--radius-sm);padding:0 4px;font-size:.92em}
+.baiBubbleMd code{font-family:var(--fonte-rotulo);background:var(--mod-surface-panel-2);border:1px solid var(--mod-border-strong);border-radius:var(--radius-sm);padding:0 4px;font-size:.92em}
 .baiBubbleMd .baiMdHeading{font-weight:600;font-size:var(--mod-body-size);margin:var(--mod-space-micro) 0 2px}
 
 /* ---------- Structured results ---------- */
 .baiStructuredRegion{display:flex;flex-direction:column;gap:var(--mod-space-card-gap);width:100%;max-width:640px}
-.baiBlockTitle{font-family:var(--font-ui);font-size:var(--mod-section-title-size);font-weight:400;margin:0 0 var(--mod-space-compact)}
+.baiBlockTitle{font-family:var(--fonte-titulo); font-stretch: var(--fonte-titulo-largura);font-size:var(--mod-section-title-size);font-weight:400;margin:0 0 var(--mod-space-compact)}
 .baiBlockPeriod{color:var(--mod-muted);font-size:var(--mod-metadata-size);margin:0 0 var(--mod-space-card-gap)}
 
 .baiMetricsGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:var(--mod-space-card-gap)}
@@ -70,7 +70,7 @@
    justify-items:start made no difference). Explicit margin:0 base,
    with only the top gap between label and value re-added on purpose. */
 .baiMetricItem .modKpiLabel{color:var(--mod-muted);font-size:var(--mod-kpi-label-size);font-weight:500;text-transform:uppercase;letter-spacing:.06em;margin:0}
-.baiMetricItem .modKpiValue{font-family:var(--font-mono);font-size:1.125rem;font-weight:500;margin:var(--mod-space-micro) 0 0;font-variant-numeric:tabular-nums}
+.baiMetricItem .modKpiValue{font-family:var(--fonte-numero);font-size:1.125rem;font-weight:500;margin:var(--mod-space-micro) 0 0;font-variant-numeric:tabular-nums}
 
 .baiComparisonGrid{display:grid;grid-template-columns:1fr 1fr;gap:var(--mod-space-card-gap)}
 @media(max-width:600px){.baiComparisonGrid{grid-template-columns:1fr}}
@@ -88,11 +88,11 @@
 .baiOperationCard:last-child{margin-bottom:0}
 .baiOperationCard .baiOperationRow:last-child{border-bottom:none}
 .baiOpCardHeader{display:flex;gap:var(--mod-space-compact);align-items:baseline;font-weight:500}
-.baiOpRef{font-family:var(--font-mono);font-size:0.7812rem}
+.baiOpRef{font-family:var(--fonte-numero); font-variant-numeric: tabular-nums;font-size:0.7812rem}
 
 /* ---------- Composer ---------- */
 .baiComposer{display:flex;gap:var(--mod-space-compact);align-items:flex-end;border-top:1px solid var(--mod-border);padding-top:var(--mod-space-control-gap)}
-.baiComposerInput{flex:1;resize:none;min-height:44px;max-height:160px;background:var(--mod-surface-panel-2);border:1px solid var(--mod-border-strong);color:var(--color-text-primary);font-family:var(--font-ui);font-size:0.8125rem;padding:10px 12px;border-radius:var(--radius-sm);line-height:1.4}
+.baiComposerInput{flex:1;resize:none;min-height:44px;max-height:160px;background:var(--mod-surface-panel-2);border:1px solid var(--mod-border-strong);color:var(--color-text-primary);font-family:var(--fonte-texto);font-size:0.8125rem;padding:10px 12px;border-radius:var(--radius-sm);line-height:1.4}
 .baiComposerInput:focus-visible{outline:var(--focus-ring);outline-offset:2px}
 .baiComposerActions{display:flex;gap:var(--mod-space-compact);flex-shrink:0}
 
@@ -239,7 +239,7 @@
   display:flex;align-items:center;justify-content:center;padding:0;
   background:var(--p-black-2);border:1px solid var(--color-hairline-strong);
   box-shadow:var(--shadow-elevated);cursor:pointer;
-  pointer-events:auto;font-family:var(--font-ui);
+  pointer-events:auto;font-family:var(--fonte-texto);
 }
 @media(prefers-reduced-motion:no-preference){
   .baiLauncherBtn{transition:width var(--duration-context) var(--ease-precise),
@@ -332,9 +332,9 @@
   display:flex;align-items:flex-start;justify-content:space-between;gap:var(--space-3);
   padding:var(--space-4);border-bottom:1px solid var(--mod-border);flex-shrink:0
 }
-.baiPanelTitle{font-family:var(--font-ui);font-weight:300;font-size:1.125rem;margin:2px 0 0}
+.baiPanelTitle{font-family:var(--fonte-titulo); font-stretch: var(--fonte-titulo-largura);font-weight:300;font-size:1.125rem;margin:2px 0 0}
 .baiPanelContextChip{
-  margin:var(--space-2) 0 0;font-family:var(--font-mono);font-size:0.6875rem;
+  margin:var(--space-2) 0 0;font-family:var(--fonte-rotulo);font-size:0.6875rem;
   color:var(--mod-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:260px
 }
 /* Reserved flex slot for a future Voice control (mic/connection state/
@@ -409,7 +409,7 @@
 .baiPanelTitle{font-size:1rem;font-weight:400;margin:0}
 .baiPanelContextChip{
   display:flex;align-items:center;gap:6px;margin:4px 0 0;
-  font-family:var(--font-ui);font-size:0.7188rem;color:var(--mod-muted);
+  font-family:var(--fonte-texto);font-size:0.7188rem;color:var(--mod-muted);
   max-width:260px;
 }
 .baiPanelContextDot{width:5px;height:5px;border-radius:50%;background:var(--color-accent-primary);flex-shrink:0}
@@ -474,7 +474,7 @@
    fixture/backend title text itself — out of scope here, carried as
    an open item (§36). */
 .baiPanelBody .baiAnswerMetrics .baiBlockTitle{
-  display:inline;margin:0;font-family:var(--font-ui);font-size:0.6562rem;
+  display:inline;margin:0;font-family:var(--fonte-titulo); font-stretch: var(--fonte-titulo-largura);font-size:0.6562rem;
   font-weight:500;text-transform:uppercase;letter-spacing:.04em;color:var(--mod-muted);
 }
 .baiPanelBody .baiAnswerMetrics .baiBlockPeriod{display:inline;margin:0;font-size:0.6562rem;color:var(--mod-muted)}
@@ -572,7 +572,7 @@
    whole chip onto one unbreakable line — short labels (the common
    case) are unaffected since they have no wrap opportunity anyway. */
 .baiMetricChip{display:inline-flex;align-items:baseline;gap:4px;max-width:100%;overflow-wrap:break-word}
-.baiMetricChip strong{font-family:var(--font-ui);font-weight:600;color:var(--color-text-primary);font-variant-numeric:tabular-nums;flex-shrink:0}
+.baiMetricChip strong{font-family:var(--fonte-texto);font-weight:600;color:var(--color-text-primary);font-variant-numeric:tabular-nums;flex-shrink:0}
 /* Decorative dot only, hidden from assistive tech (Section 19) -- the
    DOM order of the chips themselves already gives a screen reader an
    unambiguous, individually-readable "13 Vendas", "10 Financiamentos"
@@ -584,7 +584,7 @@
 .baiMetricFactLabel{margin:0;font-size:0.5938rem;text-transform:uppercase;letter-spacing:.04em;color:var(--mod-muted)}
 /* Normal UI typography, not --font-mono (Section 10) -- tabular-nums
    keeps digits aligned without a monospace/terminal aesthetic. */
-.baiMetricFactValue{margin:0;font-family:var(--font-ui);font-weight:500;font-size:0.875rem;font-variant-numeric:tabular-nums;color:var(--color-text-primary);overflow-wrap:break-word}
+.baiMetricFactValue{margin:0;font-family:var(--fonte-texto);font-weight:500;font-size:0.875rem;font-variant-numeric:tabular-nums;color:var(--color-text-primary);overflow-wrap:break-word}
 
 @media(max-width:380px){
   .baiMetricFacts{grid-template-columns:1fr}
@@ -619,12 +619,12 @@
   color:var(--color-brand-red)
 }
 .baiPlanCardKind{margin:0;font-size:0.7188rem;text-transform:uppercase;letter-spacing:.03em;color:var(--color-text-secondary)}
-.baiPlanCardHero{margin:0;font-family:var(--font-ui);font-weight:600;font-size:1.25rem;font-variant-numeric:tabular-nums;color:var(--color-text-primary);overflow-wrap:break-word}
+.baiPlanCardHero{margin:0;font-family:var(--fonte-titulo); font-stretch: var(--fonte-titulo-largura);font-weight:600;font-size:1.25rem;font-variant-numeric:tabular-nums;color:var(--color-text-primary);overflow-wrap:break-word}
 .baiPlanCardHeroUnit{font-size:0.75rem;font-weight:400;color:var(--color-text-secondary)}
 .baiPlanCardFacts{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;margin-top:8px}
 .baiPlanFact{display:flex;flex-direction:column;gap:2px;min-width:0}
 .baiPlanFactLabel{margin:0;font-size:0.5938rem;text-transform:uppercase;letter-spacing:.04em;color:var(--mod-muted)}
-.baiPlanFactValue{margin:0;font-family:var(--font-ui);font-weight:500;font-size:0.8125rem;font-variant-numeric:tabular-nums;color:var(--color-text-primary);overflow-wrap:break-word}
+.baiPlanFactValue{margin:0;font-family:var(--fonte-texto);font-weight:500;font-size:0.8125rem;font-variant-numeric:tabular-nums;color:var(--color-text-primary);overflow-wrap:break-word}
 .baiPlanCardBalloons{padding-top:8px;border-top:1px solid var(--mod-border)}
 .baiPlanCardTarget{margin:10px 0 0;padding-top:8px;border-top:1px solid var(--mod-border);font-size:0.7188rem;color:var(--color-text-secondary)}
 @media(max-width:380px){
@@ -687,7 +687,7 @@
    picks the rate, never the Intelligence. ---------- */
 .baiCommercialAltOption{padding-top:10px;margin-top:10px;border-top:1px dashed var(--mod-border)}
 .baiCommercialAltOption:first-child{padding-top:0;margin-top:0;border-top:none}
-.baiCommercialAltOptionLabel{margin:0 0 4px;font-family:var(--font-ui);font-weight:600;font-size:0.7812rem;color:var(--color-text-primary)}
+.baiCommercialAltOptionLabel{margin:0 0 4px;font-family:var(--fonte-texto);font-weight:600;font-size:0.7812rem;color:var(--color-text-primary)}
 
 /* ---------- Compact ranking cards (IA-3H.1C.3) — the `ranking` block
    type's OWN drawer presentation, built by intelligence-panel.js's
@@ -701,12 +701,12 @@
 .baiRankList{display:flex;flex-direction:column;gap:8px;min-width:0}
 .baiRankCard{border:1px solid var(--mod-border);border-radius:8px;padding:10px 12px;min-width:0}
 .baiRankCardHeader{display:flex;align-items:baseline;gap:8px;margin-bottom:8px;flex-wrap:wrap}
-.baiRankPos{font-family:var(--font-mono);font-size:0.6875rem;color:var(--mod-muted);flex-shrink:0}
+.baiRankPos{font-family:var(--fonte-numero); font-variant-numeric: tabular-nums;font-size:0.6875rem;color:var(--mod-muted);flex-shrink:0}
 .baiRankName{font-weight:500;font-size:0.8125rem;overflow-wrap:break-word;min-width:0}
 .baiRankMetrics{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;min-width:0}
 .baiRankMetric{display:flex;flex-direction:column;gap:2px;min-width:0}
 .baiRankMetricLabel{margin:0;font-size:0.5938rem;text-transform:uppercase;letter-spacing:.04em;color:var(--mod-muted)}
-.baiRankMetricValue{margin:0;font-family:var(--font-ui);font-weight:500;font-size:0.8125rem;font-variant-numeric:tabular-nums;color:var(--color-text-primary);overflow-wrap:break-word}
+.baiRankMetricValue{margin:0;font-family:var(--fonte-texto);font-weight:500;font-size:0.8125rem;font-variant-numeric:tabular-nums;color:var(--color-text-primary);overflow-wrap:break-word}
 /* The block's own declared primary metric (Section 13's "primary
    metric emphasized") -- larger, accent-colored, and always the first
    card in reading order (rankingItemKeys already sorts it first). */
@@ -838,11 +838,11 @@
    hidden attribute. */
 .baiPanelEmptyState[hidden]{display:none}
 .baiEmptyMark{color:var(--color-brand-red);opacity:.9;margin-bottom:var(--space-2)}
-.baiEmptyTitle{font-family:var(--font-ui);font-weight:300;font-size:1.375rem;margin:0;color:var(--color-text-primary)}
+.baiEmptyTitle{font-family:var(--fonte-titulo); font-stretch: var(--fonte-titulo-largura);font-weight:300;font-size:1.375rem;margin:0;color:var(--color-text-primary)}
 .baiEmptySubtitle{font-size:0.8125rem;color:var(--color-text-secondary);margin:0;max-width:420px}
 .baiSuggestions{display:flex;flex-wrap:wrap;gap:var(--space-2);justify-content:center;margin-top:var(--space-4);max-width:560px}
 .baiSuggestionChip{
-  font-family:var(--font-ui);font-size:0.7812rem;color:var(--color-text-secondary);
+  font-family:var(--fonte-texto);font-size:0.7812rem;color:var(--color-text-secondary);
   background:var(--color-surface-1);border:1px solid var(--color-hairline-strong);
   border-radius:999px;padding:7px 14px;cursor:pointer;
 }
@@ -980,7 +980,7 @@
 .baiVoiceDiagToggle{
   position:fixed;right:var(--space-2);top:var(--space-2);z-index:300;pointer-events:auto;
   background:none;border:none;color:var(--color-text-muted);
-  font-family:var(--font-mono);font-size:0.5625rem;letter-spacing:.03em;
+  font-family:var(--fonte-rotulo);font-size:0.5625rem;letter-spacing:.03em;
   text-decoration:underline;cursor:pointer;opacity:.5;padding:3px 5px;
 }
 .baiVoiceDiagToggle:hover,.baiVoiceDiagToggle:focus-visible{opacity:1;color:var(--color-accent-primary)}
@@ -991,12 +991,12 @@
   overflow:auto;background:var(--color-elevated-surface);
   border:1px solid var(--color-hairline-strong);border-radius:var(--radius-md);
   box-shadow:var(--shadow-elevated);padding:var(--space-4);
-  font-family:var(--font-mono);font-size:0.6562rem;color:var(--color-text-secondary);
+  font-family:var(--fonte-rotulo);font-size:0.6562rem;color:var(--color-text-secondary);
 }
 .baiVoiceDiagPanel[hidden]{display:none}
 .baiVoiceDiagHeader{display:flex;align-items:center;justify-content:space-between;gap:var(--space-2);margin-bottom:var(--space-2)}
-.baiVoiceDiagHeader h2{font-family:var(--font-mono);font-size:0.625rem;text-transform:uppercase;letter-spacing:.06em;color:var(--color-text-muted);margin:0}
-.baiVoiceDiagHeader button{background:none;border:1px solid var(--color-hairline-strong);border-radius:var(--radius-sm);color:var(--color-text-secondary);font-family:var(--font-mono);font-size:0.5625rem;cursor:pointer;padding:2px 6px}
+.baiVoiceDiagHeader h2{font-family:var(--fonte-rotulo);font-size:0.625rem;text-transform:uppercase;letter-spacing:.06em;color:var(--color-text-muted);margin:0}
+.baiVoiceDiagHeader button{background:none;border:1px solid var(--color-hairline-strong);border-radius:var(--radius-sm);color:var(--color-text-secondary);font-family:var(--fonte-rotulo);font-size:0.5625rem;cursor:pointer;padding:2px 6px}
 #baiVoiceDiagBody{white-space:pre-wrap;word-break:break-word;margin:0;max-width:100%}
 /* IA-3I: the old bottom-anchored 480px override (IA-3H.1A) is retired
    along with the bottom anchor itself above -- the top anchor already
@@ -1056,7 +1056,7 @@
 }
 
 .baiVoiceFocusHeader{display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
-.baiVoiceFocusTitle{font-family:var(--font-ui);font-weight:400;font-size:0.9375rem;color:var(--color-text-secondary)}
+.baiVoiceFocusTitle{font-family:var(--fonte-titulo); font-stretch: var(--fonte-titulo-largura);font-weight:400;font-size:0.9375rem;color:var(--color-text-secondary)}
 .baiVoiceFocusCloseBtn{
   background:none;border:none;color:var(--color-text-muted);font-size:1.375rem;line-height:1;
   cursor:pointer;padding:2px 6px;border-radius:var(--radius-sm)
@@ -1087,7 +1087,7 @@
 /* Status text is the state's PRIMARY, non-optional signal (Section 27
    -- comprehension must never depend on animation alone). */
 .baiVoiceFocusStatus{
-  margin:0;font-family:var(--font-ui);font-size:0.875rem;font-weight:500;
+  margin:0;font-family:var(--fonte-texto);font-size:0.875rem;font-weight:500;
   color:var(--color-text-secondary);text-align:center;
 }
 .baiVoiceFocusStateERROR ~ .baiVoiceFocusStatus,
@@ -1102,13 +1102,13 @@
   font-size:0.7812rem;line-height:1.5;color:var(--color-text-secondary);
 }
 .baiVoiceFocusTranscript:empty{border-top-color:transparent}
-.baiVoiceFocusTranscriptRole{display:block;font-family:var(--font-mono);font-size:0.5938rem;text-transform:uppercase;letter-spacing:.05em;color:var(--mod-muted);margin-bottom:2px}
+.baiVoiceFocusTranscriptRole{display:block;font-family:var(--fonte-rotulo);font-size:0.5938rem;text-transform:uppercase;letter-spacing:.05em;color:var(--mod-muted);margin-bottom:2px}
 .baiVoiceFocusTranscriptText{display:block;overflow-wrap:break-word;color:var(--color-text-primary)}
 
 /* ---------- Bottom controls ---------- */
 .baiVoiceFocusControls{display:flex;gap:var(--space-3);flex-shrink:0}
 .baiVoiceFocusTextBtn,.baiVoiceFocusEndBtn{
-  flex:1;min-height:44px;border-radius:var(--radius-md);font-family:var(--font-ui);font-size:0.8125rem;font-weight:500;
+  flex:1;min-height:44px;border-radius:var(--radius-md);font-family:var(--fonte-texto);font-size:0.8125rem;font-weight:500;
   cursor:pointer;border:1px solid var(--color-hairline-strong);
 }
 .baiVoiceFocusTextBtn{background:none;color:var(--color-text-secondary)}

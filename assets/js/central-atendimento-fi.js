@@ -466,7 +466,7 @@
       var meta = statusMeta(a.status);
       return '<tr>' +
         '<td>' + esc(a.nome) + '</td>' +
-        '<td class="modNumCol" style="text-align:left;font-family:var(--font-mono)">' + esc(a.cpf_normalizado || '—') + '</td>' +
+        '<td class="modNumCol" style="text-align:left;font-family:var(--fonte-numero);font-variant-numeric:tabular-nums">' + esc(a.cpf_normalizado || '—') + '</td>' +
         '<td>' + esc(a.whatsapp || '—') + '</td>' +
         '<td><span class="modStatusCell ' + statusClass(a.status) + '"><span aria-hidden="true">' + meta.icon + '</span> ' + esc(meta.label) + '</span></td>' +
         '<td>' + (a.ativo !== false ? '<span class="modBadge modBadgeSuccess">Ativo</span>' : '<span class="modBadge modBadgeNeutral">Inativo</span>') + '</td>' +
@@ -484,7 +484,7 @@
         (a.ativo !== false ? '<span class="modBadge modBadgeSuccess">Ativo</span>' : '<span class="modBadge modBadgeNeutral">Inativo</span>') + '</div>' +
         '<dl class="caCardFields">' +
         '<dt>Status</dt><dd class="modStatusCell ' + statusClass(a.status) + '"><span aria-hidden="true">' + meta.icon + '</span> ' + esc(meta.label) + '</dd>' +
-        '<dt>CPF</dt><dd style="font-family:var(--font-mono)">' + esc(a.cpf_normalizado || '—') + '</dd>' +
+        '<dt>CPF</dt><dd style="font-family:var(--fonte-numero);font-variant-numeric:tabular-nums">' + esc(a.cpf_normalizado || '—') + '</dd>' +
         '<dt>WhatsApp</dt><dd>' + esc(a.whatsapp || '—') + '</dd>' +
         '<dt>Ordem</dt><dd>' + esc(a.ordem_fila) + '</dd>' +
         '</dl>' +

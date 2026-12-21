@@ -123,7 +123,7 @@
 
     if (!result.allowed) {
       document.body.innerHTML =
-        '<pre style="padding:24px;font-family:monospace;white-space:pre-wrap">' +
+        '<pre style="padding:24px;font-family:var(--fonte-rotulo, monospace);white-space:pre-wrap">' +
         'ENVIRONMENT GUARD STOP\n\n' +
         'This is PORTAL-NEXT V2 and it is running on a hostname (' + result.hostname + ') ' +
         'that is not recognized as LOCAL_DEV and does not appear in this build\'s ' +

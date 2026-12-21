@@ -8,14 +8,14 @@
 .fatPage .fatURGENCIA { --fat-cor: var(--fat-urgencia); }
 .fatPage .fatGRAVE { --fat-cor: var(--fat-grave); }
 .fatPage > * { margin-top: 0; margin-bottom: 0; }
-.fatMono { font-family: var(--font-mono); letter-spacing: .02em; }
+.fatMono { font-family: var(--fonte-numero); font-variant-numeric: tabular-nums; letter-spacing: .02em; }
 .fatRotulo { margin: 0; font-size: var(--mod-kpi-label-size); text-transform: uppercase; letter-spacing: .09em; color: var(--mod-muted); font-weight: 600; }
 .fatLink { background: none; border: 0; padding: 0; font: inherit; color: var(--mod-accent); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .fatLink:focus-visible, .fatMais:focus-visible, .fatBarSeg:focus-visible, .fatLeg:focus-visible, .fatFechar:focus-visible { outline: var(--focus-ring); outline-offset: 2px; }
 .fatSr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .fatNum { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .fatCorta { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.fatBadge { display: inline-block; font-family: var(--font-mono); font-size: 0.6875rem; font-weight: 600; text-transform: uppercase; letter-spacing: .05em;
+.fatBadge { display: inline-block; font-family: var(--fonte-rotulo); font-size: 0.6875rem; font-weight: 600; text-transform: uppercase; letter-spacing: .05em;
   padding: 3px 8px; border-radius: var(--radius-sm); color: var(--fat-cor); border: 1px solid var(--fat-cor); background: color-mix(in srgb, var(--fat-cor) 12%, transparent); white-space: nowrap; }
 
 /* 1) topo */
@@ -24,7 +24,7 @@
 .fatTopoTexto .modSubtitle { margin: 0; }
 .fatTopoAcoes { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
 .fatSelo { font-size: 0.75rem; color: var(--color-text-secondary); border: 1px solid var(--mod-border-strong); border-radius: 999px; padding: 5px 12px; white-space: nowrap; }
-.fatSelo b { color: var(--color-text-primary); font-family: var(--font-mono); font-weight: 600; }
+.fatSelo b { color: var(--color-text-primary); font-family: var(--fonte-rotulo); font-weight: 600; }
 .fatSeloAviso { color: var(--fat-atencao); border-color: color-mix(in srgb, var(--fat-atencao) 55%, transparent); background: color-mix(in srgb, var(--fat-atencao) 8%, transparent); }
 .fatSeloAviso b { color: var(--fat-atencao); }
 .fatAvisoCarga { font-size: 0.75rem; color: var(--fat-atencao); margin-top: calc(var(--mod-space-section-gap) * -0.6) !important; }
@@ -63,7 +63,7 @@
 .fatBarSeg:hover { filter: brightness(1.12); }
 .fatBarSeg.apagada { opacity: .28; }
 .fatBarSeg.ativa { box-shadow: inset 0 0 0 2px #fff; }
-.fatSegNum { font-family: var(--font-mono); font-size: 0.8125rem; }
+.fatSegNum { font-family: var(--fonte-numero); font-variant-numeric: tabular-nums; font-size: 0.8125rem; }
 .fatBarraVazia { align-self: center; padding: 0 12px; font-size: 0.8125rem; color: var(--mod-muted); }
 .fatLegenda { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
 .fatLeg { text-align: left; background: transparent; border: 1px solid var(--mod-border); border-radius: var(--radius-sm); padding: 8px 10px; color: inherit; font: inherit; cursor: pointer;
@@ -223,7 +223,7 @@
 }
 
 /* ---- 10/11/2026: ligação do chassi (Documento/Nome/Manual), retorno urgente, vínculo manual e o aviso ao Analista ---- */
-.fatOrigem { display: inline-block; margin-top: 3px; font-family: var(--font-sans, inherit); font-size: 0.625rem; font-weight: 600; letter-spacing: .04em;
+.fatOrigem { display: inline-block; margin-top: 3px; font-family: var(--fonte-texto); font-size: 0.625rem; font-weight: 600; letter-spacing: .04em;
   text-transform: uppercase; padding: 1px 6px; border-radius: 999px; border: 1px solid var(--mod-border-strong); color: var(--color-text-secondary); white-space: nowrap; }
 .fatOrigemDOCUMENTO { color: var(--fat-normal); border-color: color-mix(in srgb, var(--fat-normal) 55%, transparent); }
 .fatOrigemMANUAL { color: #8fb4ff; border-color: color-mix(in srgb, #8fb4ff 55%, transparent); }
@@ -254,7 +254,7 @@
 .fatCand small { color: var(--color-text-secondary); }
 #fatVincChassi, #fatVincMotivo { width: 100%; box-sizing: border-box; background: var(--mod-surface-elevated); color: var(--color-text-primary);
   border: 1px solid var(--mod-border-strong); border-radius: var(--radius-sm); padding: 9px 12px; font: inherit; font-size: 0.875rem; }
-#fatVincChassi { font-family: var(--font-mono, ui-monospace, monospace); text-transform: uppercase; letter-spacing: .04em; }
+#fatVincChassi { font-family: var(--fonte-numero); font-variant-numeric: tabular-nums; text-transform: uppercase; letter-spacing: .04em; }
 #fatVincMotivo { resize: vertical; min-height: 72px; line-height: 1.45; }
 #fatVincChassi:focus-visible, #fatVincMotivo:focus-visible { outline: var(--focus-ring); outline-offset: 1px; }
 .fatTab col.cAcao { width: 268px; }
@@ -267,7 +267,7 @@
 .fatAvisoCaixa p { margin: 0; font-size: 0.875rem; line-height: 1.5; }
 .fatAvisoLista { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
 .fatAvisoLista li { border: 1px solid var(--mod-border-strong, #333); border-radius: 8px; padding: 10px 12px; display: flex; justify-content: space-between; gap: 10px; align-items: center; flex-wrap: wrap; }
-.fatAvisoLista b { font-family: var(--font-mono, ui-monospace, monospace); }
+.fatAvisoLista b { font-family: var(--fonte-numero); font-variant-numeric: tabular-nums; }
 .fatAvisoLista small { display: block; color: var(--color-text-secondary, #aaa); font-size: 0.75rem; }
 .fatAvisoAcoes { display: flex; justify-content: flex-end; gap: 10px; flex-wrap: wrap; }
 .fatAvisoAbrir { background: #ff8c1a; color: #1a0d00; border: 0; border-radius: 6px; padding: 8px 12px; font: inherit; font-size: 0.8125rem; font-weight: 600; cursor: pointer; }

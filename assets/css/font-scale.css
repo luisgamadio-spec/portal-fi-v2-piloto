@@ -17,7 +17,7 @@ html { font-size: calc(100% * var(--fs-scale)); }
 
 /* botão A+ (topo, ao lado do usuário) */
 .pFontToggle {
-  font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: .02em;
+  font-family: var(--fonte-rotulo); font-size: 0.75rem; letter-spacing: .02em;
   min-width: 34px; height: 28px; padding: 0 8px; border-radius: var(--radius-sm);
   border: 1px solid var(--color-hairline-strong); background: transparent; color: var(--color-text-secondary);
   cursor: pointer; flex-shrink: 0;

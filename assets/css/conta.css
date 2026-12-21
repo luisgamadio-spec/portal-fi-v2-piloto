@@ -4,7 +4,7 @@
 body{
   margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;
   background:var(--color-canvas);color:var(--color-text-primary);
-  font-family:var(--font-ui);padding:16px;
+  font-family:var(--fonte-texto);padding:16px;
 }
 .contaCard{
   width:100%;max-width:420px;
@@ -20,14 +20,14 @@ body{
 .contaCampo{display:flex;flex-direction:column;gap:6px;margin-top:var(--space-3)}
 .contaCampo label{font-size:0.7188rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--color-text-secondary)}
 .contaCampo input{
-  font-family:var(--font-ui);font-size:0.9062rem;color:var(--color-text-primary);
+  font-family:var(--fonte-texto);font-size:0.9062rem;color:var(--color-text-primary);
   background:var(--color-surface-2);border:1px solid var(--color-hairline-strong);
   border-radius:9px;padding:12px 14px;
 }
 .contaCampo input:focus-visible{outline:none;border-color:var(--color-accent-primary);box-shadow:0 0 0 3px rgba(238,75,87,.16)}
 .contaBotao{
   display:block;width:100%;margin-top:var(--space-5);
-  font-family:var(--font-ui);font-size:0.9062rem;font-weight:700;letter-spacing:.01em;text-align:center;text-decoration:none;
+  font-family:var(--fonte-texto);font-size:0.9062rem;font-weight:700;letter-spacing:.01em;text-align:center;text-decoration:none;
   color:#1a0506;background:var(--color-accent-primary);border:1px solid var(--color-accent-primary);
   border-radius:9px;padding:13px 16px;cursor:pointer;
 }

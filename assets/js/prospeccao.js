@@ -211,7 +211,7 @@
     var h = '<header class="pspTopo"><div class="pspTopoTxt"><h1 class="pspTitulo">Prospecção</h1>' +
       '<p class="pspSub">' + (vend ? 'Seus clientes com financiamento terminando' : 'Clientes com financiamento terminando') + '</p></div>';
     if (d.pode_exportar) {
-      h += '<div class="pspMenuWrap"><button type="button" class="pspIcone" data-acao="menu-topo" aria-haspopup="menu" aria-expanded="' + (S.menuTopo ? 'true' : 'false') + '" aria-label="Mais opções">⋯</button>' +
+      h += '<div class="pspMenuWrap"><button type="button" class="pspIcone" data-acao="menu-topo" aria-haspopup="menu" aria-expanded="' + (S.menuTopo ? 'true' : 'false') + '" aria-label="Mais opções">' + NX_ICONE('mais') + '</button>' +
         (S.menuTopo ? '<div class="pspMenu pspMenuTopo" role="menu"><button type="button" role="menuitem" data-acao="exportar"' + (S.exportando ? ' disabled' : '') + '>' +
           (S.exportando ? 'Exportando…' : 'Exportar a lista (Excel)') + '</button></div>' : '') + '</div>';
     }
@@ -263,7 +263,7 @@
   function filtrosPainelHtml() {
     var f = S.filtros, d = S.dados || {}, fl = d.filtros || {}, deps = d.departamentos || [];
     var h = '<div class="pspFundoFolha" data-acao="fechar-filtros"></div><section class="pspFiltrosPainel" role="dialog" aria-label="Filtros"><div class="pspFolhaTopo"><h2>Filtros</h2>' +
-      '<button type="button" class="pspIcone" data-acao="fechar-filtros" aria-label="Fechar">✕</button></div><div class="pspFiltrosCampos">';
+      '<button type="button" class="pspIcone" data-acao="fechar-filtros" aria-label="Fechar">' + NX_ICONE('fechar') + '</button></div><div class="pspFiltrosCampos">';
     if (deps.length > 1) {
       h += '<div class="pspCampo"><span>Departamento</span><div class="pspChave" role="group" aria-label="Departamento">' + DEPS.map(function (x) {
         var on = f.departamento === x.v; return '<button type="button" class="pspChaveOp' + (on ? ' isOn' : '') + '" data-acao="dep" data-v="' + x.v + '" aria-pressed="' + on + '">' + x.label + '</button>';
@@ -343,7 +343,7 @@
     } else {
       h += '<button type="button" class="pspBtn" data-acao="abrir" data-op="' + op + '">Ver detalhes</button>';
     }
-    h += '<div class="pspMenuWrap"><button type="button" class="pspBtn pspBtnMais" data-acao="menu" data-op="' + op + '" aria-haspopup="menu" aria-expanded="' + (S.menu === r.op_codigo) + '" aria-label="Mais ações">⋯</button>' +
+    h += '<div class="pspMenuWrap"><button type="button" class="pspBtn pspBtnMais" data-acao="menu" data-op="' + op + '" aria-haspopup="menu" aria-expanded="' + (S.menu === r.op_codigo) + '" aria-label="Mais ações">' + NX_ICONE('mais') + '</button>' +
       (S.menu === r.op_codigo ? menuHtml(r) : '') + '</div>';
     return h;
   }
@@ -462,7 +462,7 @@
     if (!hist.length) return '<p class="pspNota">Nenhum registro ainda.</p>';
     return '<ol class="pspLinhaTempo">' + hist.map(function (x) {
       var quem = x.origem === 'BASE' ? 'Base de vendas' : (x.origem === 'ROTINA' ? 'Rotina automática' : esc(nomeP(x.por) || '—'));
-      var mud = x.de && x.de !== x.para ? esc(SIT[x.de] || x.de) + ' → <b>' + esc(SIT[x.para] || x.para) + '</b>' : '<b>' + esc(SIT[x.para] || x.para) + '</b>';
+      var mud = x.de && x.de !== x.para ? esc(SIT[x.de] || x.de) + ' ' + NX_ICONE('seta-direita') + ' <b>' + esc(SIT[x.para] || x.para) + '</b>' : '<b>' + esc(SIT[x.para] || x.para) + '</b>';
       var extra = [];
       if (x.tentativa) extra.push('tentativa de contato');
       if (x.retornar_em) extra.push('retornar em ' + dt(x.retornar_em));
@@ -476,9 +476,9 @@
     var r = contrato(op); if (!r) return '';
     var d = S.det[op], g = gestor(), D = S.dados || {};
     var h = '<div class="pspFundoDet" data-acao="fechar-det"></div><aside class="pspDetPainel" role="dialog" aria-modal="false" aria-labelledby="pspDetTit">' +
-      '<header class="pspDetTopo"><button type="button" class="pspVoltar" data-acao="fechar-det" aria-label="Voltar para a lista">←<span> Voltar</span></button>' +
+      '<header class="pspDetTopo"><button type="button" class="pspVoltar" data-acao="fechar-det" aria-label="Voltar para a lista">' + NX_ICONE('seta-esquerda') + '<span> Voltar</span></button>' +
       '<div class="pspDetTit"><h2 id="pspDetTit">' + esc(nomeP(r.cliente) || 'Cliente') + '</h2><p>' + terminaTxt(r) + (g ? ' · ' + vendedorTxt(r) : '') + '</p></div>' +
-      '<button type="button" class="pspIcone pspFechar" data-acao="fechar-det" aria-label="Fechar">✕</button></header><div class="pspDetCorpo">';
+      '<button type="button" class="pspIcone pspFechar" data-acao="fechar-det" aria-label="Fechar">' + NX_ICONE('fechar') + '</button></header><div class="pspDetCorpo">';
     if (!d) return h + '<div class="modLoadingState">Carregando…</div></div></aside>';
     if (d.erro) return h + '<div class="modErrorState">' + esc(d.erro) + '</div></div></aside>';
     var dd = d.dados || {}, fin = dd.financiamento || {}, ve = dd.veiculo, v = dd.venda, a = dd.andamento || {}, hist = dd.historico || [];
@@ -560,7 +560,7 @@
     if (f.foco === 'HOJE') total = S.lista.length;
     if (!S.lista.length) {
       if (f.foco === 'HOJE') return estado('Nenhum retorno marcado para hoje.', 'Veja os outros clientes em "Para fazer".');
-      if (f.foco === 'NEGOCIACAO') return estado('Nenhum cliente em negociação.', 'Quando um cliente pedir proposta, use "Liguei" → "Em negociação".');
+      if (f.foco === 'NEGOCIACAO') return estado('Nenhum cliente em negociação.', 'Quando um cliente pedir proposta, use "Liguei" ' + NX_ICONE('seta-direita') + ' "Em negociação".');
       if (f.foco === 'PARADOS') return estado('Nenhum contrato parado.', 'Parado: 7 dias sem mudança (15 em negociação; 60 para venda sem confirmação da base).');
       if (f.foco === 'DISTRIBUIR') return estado('Nada a distribuir.', 'Todos os contratos têm vendedor ativo.');
       if (f.aba === 'AGENDADOS') return estado('Nenhum retorno agendado.', 'Ao marcar "Retornar em", o cliente sai de "Para fazer" e volta sozinho no dia.');
@@ -619,7 +619,7 @@
       col.map(function (c) { return '<span role="columnheader">' + c[1] + '</span>'; }).join('') + '</div>';
     h += lin.map(function (x) {
       return '<button type="button" class="pspEqLinha" role="row" data-acao="ver-vendedor" data-v="' + esc(x.vendedor_id) + '" title="Ver os clientes de ' + esc(nomeP(x.vendedor)) + '">' +
-        '<span class="pspEqNome" role="cell">' + esc(nomeP(x.vendedor)) + '<span class="pspEqVer">ver clientes →</span></span>' +
+        '<span class="pspEqNome" role="cell">' + esc(nomeP(x.vendedor)) + '<span class="pspEqVer">ver clientes ' + NX_ICONE('seta-direita') + '</span></span>' +
         col.map(function (c) { var n = Number(x[c[0]] || 0); return '<span role="cell" data-rot="' + c[1] + '" class="' + (n ? '' : 'isZero') + (c[0] === 'parados' && n ? ' is-atn' : '') + '">' + num(n) + '</span>'; }).join('') + '</button>';
     }).join('');
     h += '<div class="pspEqLinha pspEqTotal" role="row"><span class="pspEqNome" role="cell">Total</span>' + col.map(function (c) { return '<span role="cell" data-rot="' + c[1] + '">' + num(tot[c[0]]) + '</span>'; }).join('') + '</div></div>';
@@ -818,7 +818,7 @@
   function msgHtml() {
     if (!S.msg) return '';
     var m = typeof S.msg === 'string' ? { txt: S.msg, tom: '' } : S.msg;
-    return '<div class="pspMsg' + (m.tom ? ' is-' + m.tom : '') + '" role="status"><span>' + esc(m.txt) + '</span><button type="button" class="pspIcone" data-acao="fechar-msg" aria-label="Fechar aviso">✕</button></div>';
+    return '<div class="pspMsg' + (m.tom ? ' is-' + m.tom : '') + '" role="status"><span>' + esc(m.txt) + '</span><button type="button" class="pspIcone" data-acao="fechar-msg" aria-label="Fechar aviso">' + NX_ICONE('fechar') + '</button></div>';
   }
   function render() {
     if (!outletRef) return;

@@ -201,7 +201,7 @@
     return items.map(function (it) {
       return '<div class="mamConfirmItem ' + (it.granted ? 'mamConfirmGood' : 'mamConfirmBad') + '">' +
         '<b>' + escHtml(it.moduleLabel) + '</b> · ' + escHtml(it.columnLabel) +
-        '<br>' + escHtml(it.from) + ' → ' + escHtml(it.to) +
+        '<br>' + escHtml(it.from) + ' ' + NX_ICONE('seta-direita') + ' ' + escHtml(it.to) +
         '</div>';
     }).join('');
   }

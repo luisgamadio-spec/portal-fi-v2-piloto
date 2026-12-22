@@ -124,7 +124,7 @@
   function render(panel, ctx) {
     var html = '<h2>Referências de Mercado</h2><p class="note">Taxas usadas pela Brabus IA nos argumentos de Cash Conversion. Só o Master atualiza.' +
       'Passados 50 dias da vigência, a IA avisa que as taxas podem estar desatualizadas (o intervalo entre reuniões do Copom chega a 49 dias).</p>';
-    if (!ctx.producao) html += '<p class="note gbWarn gbHomologBanner">🧪 MODO HOMOLOGAÇÃO — a gravação é simulada; nada é alterado no banco.</p>';
+    if (!ctx.producao) html += '<p class="note gbWarn gbHomologBanner">' + NX_ICONE('frasco') + ' MODO HOMOLOGAÇÃO — a gravação é simulada; nada é alterado no banco.</p>';
     if (estado.mensagem) html += '<p class="note ' + (estado.mensagem.ok ? 'mcrOk' : 'gbWarn') + '">' + esc(estado.mensagem.texto) + '</p>';
     if (estado.carregando) {
       panel.innerHTML = html + '<div class="modLoadingState"><span class="modLoadingDot"></span>Carregando a referência vigente...</div>';

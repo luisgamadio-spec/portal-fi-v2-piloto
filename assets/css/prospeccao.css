@@ -1,5 +1,5 @@
 /* PORTAL-NEXT V2 — Prospecção. 10/12/2026 (Luis): tela refeita — "quem eu procuro hoje?".
-   Sobre module-system.css e os tokens do Portal (cores, IBM Plex Sans, superfícies e bordas), no padrão limpo dos Faturamentos:
+   Sobre module-system.css e os tokens do Portal (cores, fontes, superfícies e bordas), no padrão limpo dos Faturamentos:
    sem etiquetas grandes; texto de 14 px ou mais (13 px só para data e informação secundária); contraste com
    --color-text-secondary (nunca o cinza apagado em informação que a pessoa precisa ler); vermelho = ação principal e urgência.
    Celular primeiro: nada cortado em 360 px, sem rolagem lateral, toques de 44 px. */

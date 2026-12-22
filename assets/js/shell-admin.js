@@ -362,7 +362,7 @@
   function maAplicaAvisoHomolog() {
     var panel = document.getElementById('maPanel');
     if (!panel || maIsProductionEnvironment() || !MA_SECOES_TRAVADAS[currentSection] || panel.querySelector('.maHomologBanner')) return;
-    panel.insertAdjacentHTML('afterbegin', '<p class="note gbWarn gbHomologBanner maHomologBanner">🧪 MODO HOMOLOGAÇÃO — nenhuma alteração será gravada neste ambiente.</p>');
+    panel.insertAdjacentHTML('afterbegin', '<p class="note gbWarn gbHomologBanner maHomologBanner">' + NX_ICONE('frasco') + ' MODO HOMOLOGAÇÃO — nenhuma alteração será gravada neste ambiente.</p>');
   }
   function errorStateHtml(state, message) {
     // V2-SECURITY-02 (SEC-06): this is the single shared error-render
@@ -962,7 +962,7 @@
       var scopes = vm.COLUMNS.map(function (c) {
         var trav = vm.cellLocked && vm.cellLocked(m.id, c);
         return '<label class="mamMobileScopeRow' + (trav ? ' mamMobileLocked' : '') + '">' + acessosCheckbox(m.id, c) + '<span>' + esc(vm.columnLabel(c.perfil, c.departamento)) +
-          (trav ? ' <small>🔒 bloqueado</small>' : '') + '</span></label>';
+          (trav ? ' <small>' + NX_ICONE('cadeado') + ' bloqueado</small>' : '') + '</span></label>';
       }).join('');
       return '<div class="mamMobileCard"><div class="mamMobileCardHead"><span class="mamModuleLabel">' + esc(vm.moduleLabel(m.id)) + '</span>' +
         '</div>' + scopes + '</div>';
@@ -988,8 +988,8 @@
       acessosState.conflictMessage = null;
     }
     html += '<p class="modSubtitle">Defina quais módulos ficam disponíveis para cada perfil. Alterações de acesso não modificam o escopo de dados permitido dentro de cada módulo.</p>';
-    html += '<div class="mamMasterNotice">🔒 <b>MASTER</b> possui acesso permanente aos módulos configuráveis e não pode ser restringido por esta configuração.</div>';
-    html += '<div class="mamMasterNotice mamFinNotice">🔒 <b>FINANCEIRO</b>: só "Coparticipados / Subsidiados" (consulta e exportação) pode ser ligado ou desligado aqui; os demais módulos ficam bloqueados no servidor. ' +
+    html += '<div class="mamMasterNotice">' + NX_ICONE('cadeado') + ' <b>MASTER</b> possui acesso permanente aos módulos configuráveis e não pode ser restringido por esta configuração.</div>';
+    html += '<div class="mamMasterNotice mamFinNotice">' + NX_ICONE('cadeado') + ' <b>FINANCEIRO</b>: só "Coparticipados / Subsidiados" (consulta e exportação) pode ser ligado ou desligado aqui; os demais módulos ficam bloqueados no servidor. ' +
       'A Análise de Faturamentos e a Prospecção aparecem nas últimas linhas como regra fixa (não editáveis aqui): Faturamentos para Master, Analistas e Financeiro; Prospecção só para o Master por enquanto. A Brabus IA não é liberada para o Financeiro.</div>';
     if (acessosState.dirty) {
       html += '<div class="mamDirtyBanner">Alterações não salvas — o banco de dados continua com os valores originais.</div>';
@@ -1234,7 +1234,7 @@
     document.body.classList.remove('maudModalOpen');
   }
 
-  function renderNxModal(titleText, bodyHtml, onClose) {
+  function renderNxModal(titleText, bodyHtml, onClose, icone) {   // icone: nome em NX_ICONE (opcional)
     if (isStaleRoute()) return; // MASTERFIX1: navigated away, this module no longer owns the outlet
     var root = document.getElementById('nxModalRoot');
     if (!root) return;
@@ -1242,7 +1242,7 @@
     document.body.classList.add('maudModalOpen'); // background scroll lock (Gate 23)
     root.innerHTML = '<div class="maudModalBackdrop" id="maudModalBackdrop">' +
       '<div class="maudModalDialog" role="dialog" aria-modal="true" aria-labelledby="maudModalTitle" tabindex="-1" id="maudModalDialog">' +
-      '<div class="maDetailHead"><h2 id="maudModalTitle">' + esc(titleText) + '</h2>' +
+      '<div class="maDetailHead"><h2 id="maudModalTitle">' + (icone ? NX_ICONE(icone) + ' ' : '') + esc(titleText) + '</h2>' +
       '<button type="button" class="modBtnGhost" id="maudModalCloseBtn" aria-label="Fechar">×</button></div>' +
       '<div class="maudModalBody">' + bodyHtml + '</div>' +
       '</div></div>';
@@ -1452,7 +1452,7 @@
   }
 
   function pcSeverityBadgeHtml(info) {
-    return '<span class="maBadge ' + esc(info.cls) + '">' + esc(info.emoji + ' ' + info.label.toUpperCase()) + '</span>';
+    return '<span class="maBadge ' + esc(info.cls) + '">' + NX_ICONE(info.icone) + ' ' + esc(info.label.toUpperCase()) + '</span>';
   }
   function pcStatusBadgeHtml(r) {
     return '<span class="maBadge ' + esc(r.statusClasse) + '">' + esc(r.statusLabel) + '</span>';
@@ -1998,7 +1998,7 @@
     var label = GB_VM.SOURCE_LABELS[sourceType];
     var v = info && info.validated;
     var pendingBadge = (sourceType === 'FINANCE_CURRENT' && gbState.sessionFinanceBatch)
-      ? '<div class="gbPendingNote">⏳ A Base 02 desta sessão está em validação — confirme-a para torná-la oficial.</div>'
+      ? '<div class="gbPendingNote">' + NX_ICONE('ampulheta') + ' A Base 02 desta sessão está em validação — confirme-a para torná-la oficial.</div>'
       : '';
     var legadoNote = (sourceType === 'COLABORADORES')
       ? '<p class="note gbLegadoNote">Não é mais necessário para que vendedores novos sejam reconhecidos — o cadastro no Portal (com Login NBS) já é suficiente. Use somente para enriquecer/atualizar dados históricos legados.</p>'
@@ -2006,7 +2006,7 @@
     var body = v ? (
       '<div class="gbRow"><span>Arquivo</span><b>' + esc(v.original_filename || '-') + '</b></div>' +
       '<div class="gbRow"><span>Atualizado em</span><b>' + esc(GB_VM.gbFmtDateTime(v.completed_at)) + '</b></div>' +
-      '<div class="gbRow"><span>Período</span><b>' + esc(GB_VM.gbFmtDate(v.period_start)) + ' → ' + esc(GB_VM.gbFmtDate(v.period_end)) + '</b></div>' +
+      '<div class="gbRow"><span>Período</span><b>' + esc(GB_VM.gbFmtDate(v.period_start)) + ' ' + NX_ICONE('seta-direita') + ' ' + esc(GB_VM.gbFmtDate(v.period_end)) + '</b></div>' +
       '<div class="gbRow"><span>Linhas lidas</span><b>' + esc(GB_VM.gbFmtNum(v.rows_read)) + '</b></div>' +
       '<div class="gbRow"><span>Aceitas</span><b>' + esc(GB_VM.gbFmtNum(v.rows_accepted)) + '</b></div>' +
       '<div class="gbRow"><span>Rejeitadas</span><b>' + esc(GB_VM.gbFmtNum(v.rows_rejected)) + '</b></div>' +
@@ -2020,7 +2020,7 @@
 
   function renderGestaoBasesSection() {
     var homologBanner = (GB_PROVIDER.isHomologationMode())
-      ? '<p class="note gbWarn gbHomologBanner">🧪 MODO HOMOLOGAÇÃO — nenhuma alteração será gravada neste ambiente.</p>'
+      ? '<p class="note gbWarn gbHomologBanner">' + NX_ICONE('frasco') + ' MODO HOMOLOGAÇÃO — nenhuma alteração será gravada neste ambiente.</p>'
       : '';
     var html = '<h2>Gestão de Bases</h2>' +
       '<p class="note">Bases operacionais do portal: Vendas, Financiamentos e Complementar. A base atual permanece válida até você confirmar a atualização.</p>' +
@@ -2046,7 +2046,7 @@
     var m = gbState.modal;
     if (m.kind === 'diagnostic') renderNxModal(m.titulo + ' — VALIDAÇÃO', gbDiagnosticBodyHtml(m), gbCancelar);
     else if (m.kind === 'progress') renderNxModal(m.titulo, gbProgressBodyHtml(), function () {});
-    else if (m.kind === 'success') renderNxModal((gbHomolog() ? '🧪 ' : '✅ ') + m.titulo, gbSuccessBodyHtml(m), gbCloseModalAndRefresh);
+    else if (m.kind === 'success') renderNxModal(m.titulo, gbSuccessBodyHtml(m), gbCloseModalAndRefresh, gbHomolog() ? 'frasco' : 'check-circulo');
     else if (m.kind === 'error') renderNxModal('Erro', gbErrorBodyHtml(m), gbCloseModal);
     wireGbModalInteraction();
   }
@@ -2183,7 +2183,7 @@
   function gbDiagnosticBodyHtml(m) {
     var ok = m.okOverride !== undefined ? m.okOverride : (m.aceitas > 0 || m.linhasLidas === 0);
     var avisosHtml = (m.avisos && m.avisos.length)
-      ? '<div class="gbWarn">' + m.avisos.map(function (a) { return '<div>⚠️ ' + esc(a) + '</div>'; }).join('') + '</div>' : '';
+      ? '<div class="gbWarn">' + m.avisos.map(function (a) { return '<div>' + NX_ICONE('aviso') + ' ' + esc(a) + '</div>'; }).join('') + '</div>' : '';
     var listaHtml = (m.listaPendente && m.listaPendente.length)
       ? '<div class="gbMissingList">' + m.listaPendente.map(function (x) { return '<div>' + esc(x.nome) + ' <span class="gbMuted">(' + esc(x.nbs) + ')</span></div>'; }).join('') + '</div>' +
         '<button type="button" class="modBtnGhost gbFixColaboradoresBtn">ATUALIZAR COLABORADORES</button>'
@@ -2192,7 +2192,7 @@
       '<div class="gbRow"><span>Linhas lidas</span><b>' + esc(GB_VM.gbFmtNum(m.linhasLidas)) + '</b></div>' +
       '<div class="gbRow"><span>Aceitas</span><b>' + esc(GB_VM.gbFmtNum(m.aceitas)) + '</b></div>' +
       '<div class="gbRow"><span>Rejeitadas</span><b>' + esc(GB_VM.gbFmtNum(m.rejeitadas)) + '</b></div>' +
-      '<div class="gbRow"><span>Status</span><b class="' + (ok ? 'gbStatusOk' : 'gbStatusBad') + '">' + (ok ? '🟢 PRONTO PARA ATUALIZAÇÃO' : '🔴 ARQUIVO REJEITADO') + '</b></div>' +
+      '<div class="gbRow"><span>Status</span><b class="' + (ok ? 'gbStatusOk' : 'gbStatusBad') + '">' + NX_ICONE('ponto') + (ok ? ' PRONTO PARA ATUALIZAÇÃO' : ' ARQUIVO REJEITADO') + '</b></div>' +
       listaHtml + (m.extraHtml || '') + avisosHtml +
       '<p class="note">A base oficial atual continua sendo usada pelas análises até você confirmar.</p>' +
       '<p id="gbDiagMsg" class="maSubtle gbErrText" role="status"></p>' +
@@ -2206,13 +2206,14 @@
   }
   function gbSuccessBodyHtml(m) {
     var tituloLinha = gbHomolog()
-      ? '<p class="gbSimNote"><b>🧪 SIMULAÇÃO CONCLUÍDA — nenhuma alteração foi realizada no banco</b></p>'
+      ? '<p class="gbSimNote"><b>' + NX_ICONE('frasco') + ' SIMULAÇÃO CONCLUÍDA — nenhuma alteração foi realizada no banco</b></p>'
       : '<p><b>BASE ATUALIZADA COM SUCESSO</b></p>';
     return tituloLinha +
       '<div class="gbRow"><span>Arquivo</span><b>' + esc(m.arquivo) + '</b></div>' +
       '<div class="gbRow"><span>Registros</span><b>' + esc(GB_VM.gbFmtNum(m.registros)) + '</b></div>' +
       '<div class="gbRow"><span>Data/hora</span><b>' + esc(GB_VM.gbFmtDateTime(new Date().toISOString())) + '</b></div>' +
       (m.notaExtra ? '<p class="note">' + esc(m.notaExtra) + '</p>' : '') +
+      (m.aviso ? '<p class="note">' + NX_ICONE('aviso') + ' ' + esc(m.aviso) + '</p>' : '') +
       '<div class="adminModalActions"><button type="button" class="modBtn" id="gbSuccessCloseBtn">Fechar</button></div>';
   }
   function gbErrorBodyHtml(m) {
@@ -2266,7 +2267,7 @@
   function gbAvisoDuracao(med) {
     var maior = gbMaiorChamada(med);
     if (maior <= GB_LIMITE_AVISO_MS) return '';
-    return '⚠️ A importação deu certo, mas a chamada mais lenta levou ' + gbSegundos(maior) + ' (o banco corta em 8 s). O aviso foi registrado na Auditoria do Painel Master.';
+    return 'A importação deu certo, mas a chamada mais lenta levou ' + gbSegundos(maior) + ' (o banco corta em 8 s). O aviso foi registrado na Auditoria do Painel Master.';
   }
   // Mensagem de falha em português: o que aconteceu, em que parte, e que é seguro tentar de novo.
   function gbMensagemFalha(e, contexto) {
@@ -2297,8 +2298,8 @@
       '<th>Quando</th><th>Base</th><th>Resultado</th><th>Total</th><th>Chamada mais lenta</th></tr></thead><tbody>' +
       d.map(function (x) {
         return '<tr' + (x.alerta ? ' class="gbDurAlerta"' : '') + '><td>' + esc(GB_VM.gbFmtDateTime(x.criado_em)) + '</td><td>' + esc(rotulo[x.source_type] || x.source_type) + '</td>' +
-          '<td>' + esc(res[x.resultado] || x.resultado) + (x.alerta ? ' ⚠️' : '') + '</td><td>' + esc(gbSegundos(x.total_ms)) + '</td><td>' + esc(gbSegundos(x.maior_chamada_ms)) + '</td></tr>';
-      }).join('') + '</tbody></table></div><p class="note">⚠️ = alguma chamada passou de ' + gbSegundos(GB_LIMITE_AVISO_MS) + ' (o banco corta em 8 s) ou a importação falhou. O aviso também vai para a Auditoria.</p>';
+          '<td>' + esc(res[x.resultado] || x.resultado) + (x.alerta ? ' ' + NX_ICONE('aviso') : '') + '</td><td>' + esc(gbSegundos(x.total_ms)) + '</td><td>' + esc(gbSegundos(x.maior_chamada_ms)) + '</td></tr>';
+      }).join('') + '</tbody></table></div><p class="note">' + NX_ICONE('aviso') + ' = alguma chamada passou de ' + gbSegundos(GB_LIMITE_AVISO_MS) + ' (o banco corta em 8 s) ou a importação falhou. O aviso também vai para a Auditoria.</p>';
   }
   function gbShowProgress(titulo) {
     gbState.modal = { kind: 'progress', titulo: titulo };
@@ -2314,9 +2315,9 @@
     };
     renderGbModalRoot();
   }
-  function gbShowSuccess(titulo, arquivo, registros, notaExtra) {
+  function gbShowSuccess(titulo, arquivo, registros, notaExtra, aviso) {
     inFlight.gbImport = false;
-    gbState.modal = { kind: 'success', titulo: titulo, arquivo: arquivo, registros: registros, notaExtra: notaExtra };
+    gbState.modal = { kind: 'success', titulo: titulo, arquivo: arquivo, registros: registros, notaExtra: notaExtra, aviso: aviso };
     renderGbModalRoot();
   }
   function gbShowError(message) {
@@ -2441,7 +2442,7 @@
             aceitas: accepted, rejeitadas: rejected, avisos: avisos, listaPendente: missingList,
             onConfirmar: function () {
               return gbMedir(med, 'confirmar', function () { return GB_PROVIDER.finalizeImport(batchId, accepted, rejected, 'Gestão de Bases: ' + accepted + ' aceitas, ' + rejected + ' rejeitadas.'); })
-                .then(function () { gbRegistrarDuracao(med, 'SUCESSO'); gbShowSuccess('BASE 01 — VENDAS', file.name, accepted, gbAvisoDuracao(med)); });
+                .then(function () { gbRegistrarDuracao(med, 'SUCESSO'); gbShowSuccess('BASE 01 — VENDAS', file.name, accepted, '', gbAvisoDuracao(med)); });
             }
           });
         });
@@ -2484,7 +2485,7 @@
                 .then(function () {
                   gbState.sessionFinanceBatch = null;
                   gbRegistrarDuracao(med, 'SUCESSO');
-                  gbShowSuccess('BASE 02 — FINANCIAMENTOS', file.name, accepted, gbAvisoDuracao(med));
+                  gbShowSuccess('BASE 02 — FINANCIAMENTOS', file.name, accepted, '', gbAvisoDuracao(med));
                 });
             }
           });
@@ -2509,7 +2510,7 @@
       var guard = GB_VM.gbBase03EnrichmentGuard(financeRows.length, preview.finance_rows_matched,
         GB_VM.gbLastNormalEnrichment(gbState.allBatches));
       var guardHtml = guard.block
-        ? '<div class="gbWarn gbGuardBlock" role="alert"><div><b>🔴 IMPORTAÇÃO BLOQUEADA</b></div><div>' + esc(guard.motivo) + '</div></div>'
+        ? '<div class="gbWarn gbGuardBlock" role="alert"><div><b>' + NX_ICONE('ponto') + ' IMPORTAÇÃO BLOQUEADA</b></div><div>' + esc(guard.motivo) + '</div></div>'
         : '';
       var extraHtml = guardHtml +
         '<div class="gbRow"><span>Enriquecimento financeiro (clientes que serão atualizados na Base 02 oficial)</span><b>' + esc(GB_VM.gbFmtNum(preview.finance_rows_matched)) + '</b></div>' +
@@ -2518,7 +2519,7 @@
         '<div class="gbRow"><span>Linhas SPF Extra (complementares)</span><b>' + esc(GB_VM.gbFmtNum(cls.spfRows.length)) + '</b></div>' +
         (cls.discardedTotalRows ? '<div class="gbRow"><span>Linhas descartadas (subtotais/lixo de planilha)</span><b>' + esc(GB_VM.gbFmtNum(cls.discardedTotalRows)) + '</b></div>' : '') +
         '<p class="note">Ao confirmar, as propostas e os financiamentos são enviados em lotes pequenos e, no fim, uma troca rápida atualiza a base oficial de uma vez: ou entra tudo, ou nada é alterado. Se a conexão cair no meio, envie o mesmo arquivo de novo.</p>' +
-        (gbHomolog() ? '<p class="note gbWarn">🧪 MODO HOMOLOGAÇÃO: ao confirmar, nenhuma escrita real ocorrerá — os números acima já vêm de uma consulta real (p_dry_run=true), só a gravação final é simulada.</p>' : '');
+        (gbHomolog() ? '<p class="note gbWarn">' + NX_ICONE('frasco') + ' MODO HOMOLOGAÇÃO: ao confirmar, nenhuma escrita real ocorrerá — os números acima já vêm de uma consulta real (p_dry_run=true), só a gravação final é simulada.</p>' : '');
 
       gbShowDiagnostic({
         titulo: 'BASE 03 — COMPLEMENTAR / F&I', arquivo: file.name, linhasLidas: rawRows.length,
@@ -2551,8 +2552,7 @@
               : result;
             gbRegistrarDuracao(med, 'SUCESSO');
             gbShowSuccess('BASE 03 — COMPLEMENTAR / F&I', file.name, r.spf_accepted || 0,
-              GB_VM.gbFmtNum(r.finance_rows_matched) + ' financiamento(s) da Base 02 oficial completado(s) com parcelas, balão e plano.' +
-              (gbAvisoDuracao(med) ? ' ' + gbAvisoDuracao(med) : ''));
+              GB_VM.gbFmtNum(r.finance_rows_matched) + ' financiamento(s) da Base 02 oficial completado(s) com parcelas, balão e plano.', gbAvisoDuracao(med));
           }, function (e) {
             gbRegistrarDuracao(med, gbResultadoDaFalha(e), e && e.message);
             gbShowError(gbMensagemFalha(e, 'troca da base oficial'));
@@ -2798,7 +2798,7 @@
       '<button type="button" class="modBtn" id="gsSubsRemoverBtn"' + (m.salvando ? ' disabled' : '') + '>Remover</button></div>';
   }
   function gsSubsOkHtml(m) {
-    return (m.simulado ? '<p class="gbSimNote"><b>🧪 SIMULAÇÃO CONCLUÍDA — nenhuma alteração foi realizada no banco</b></p>' : '<p><b>Alteração salva.</b></p>') +
+    return (m.simulado ? '<p class="gbSimNote"><b>' + NX_ICONE('frasco') + ' SIMULAÇÃO CONCLUÍDA — nenhuma alteração foi realizada no banco</b></p>' : '<p><b>Alteração salva.</b></p>') +
       '<p>' + esc(m.texto) + '</p><div class="adminModalActions"><button type="button" class="modBtn" id="gsSuccessCloseBtn">Fechar</button></div>';
   }
 
@@ -2817,7 +2817,7 @@
       '<div class="gbRow"><span>Responsável</span><b>' + esc(info.responsavel || '-') + '</b></div>'
     ) : '<p class="note">Nenhuma base ACTIVE encontrada.</p>';
     var avisos = (info && Array.isArray(info.avisos) && info.avisos.length)
-      ? '<div class="gbWarn">' + info.avisos.map(function (a) { return '<div>⚠️ ' + esc(typeof a === 'string' ? a : JSON.stringify(a)) + '</div>'; }).join('') + '</div>' : '';
+      ? '<div class="gbWarn">' + info.avisos.map(function (a) { return '<div>' + NX_ICONE('aviso') + ' ' + esc(typeof a === 'string' ? a : JSON.stringify(a)) + '</div>'; }).join('') + '</div>' : '';
     // 11/11/2026: Linear PF | PJ — a parte de cima é a tabela PF (a de sempre); aqui embaixo, a situação da tabela PJ.
     if (def.pfpj) {
       var pj = gsState.statusByTipo[def.tipoBasePj];
@@ -2827,7 +2827,7 @@
           : 'ainda não cadastrada') + '</b></div>';
     }
     var notaExtra = def.nota ? '<p class="note gsNotaExtra">' + esc(def.nota) + '</p>' : '';
-    var parcialExtra = def.parcial ? '<p class="note gbWarn gsPartialNote">⚠️ ' + esc(def.parcial) + '</p>' : '';
+    var parcialExtra = def.parcial ? '<p class="note gbWarn gsPartialNote">' + NX_ICONE('aviso') + ' ' + esc(def.parcial) + '</p>' : '';
     return '<div class="gbCard">' +
       '<h3>' + esc(def.label) + ' ' + sharedBadge + ' ' + bootstrapBadge + ' ' + partialBadge + '</h3>' +
       body + avisos + notaExtra + parcialExtra +
@@ -2837,7 +2837,7 @@
 
   function renderGestaoSimuladoresSection() {
     var homologBanner = (GS_PROVIDER.isHomologationMode())
-      ? '<p class="note gbWarn gbHomologBanner">🧪 MODO HOMOLOGAÇÃO — nenhuma atualização de base será gravada neste ambiente.</p>'
+      ? '<p class="note gbWarn gbHomologBanner">' + NX_ICONE('frasco') + ' MODO HOMOLOGAÇÃO — nenhuma atualização de base será gravada neste ambiente.</p>'
       : '';
     var html = '<h2>Gestão dos Simuladores</h2>' +
       '<p class="note">Atualize as bases de taxas/coeficientes/rebates que alimentam o Simulador ZeroKM e o Simulador Seminovos. As fórmulas de cálculo não são alteradas aqui — apenas a fonte de dados. A base ACTIVE atual permanece em uso pelo simulador até você revisar a prévia (dry-run) e confirmar explicitamente.</p>' +
@@ -2864,11 +2864,11 @@
     var m = gsState.modal;
     if (m.kind === 'progress') renderNxModal(m.titulo, gsProgressBodyHtml(), function () {});
     else if (m.kind === 'diagnostic') renderNxModal(m.titulo + ' — PRÉVIA (DRY-RUN, nada foi gravado)', gsDiagnosticBodyHtml(m), gsCancelar);
-    else if (m.kind === 'success') renderNxModal((gsHomolog() ? '🧪 ' : '✅ ') + m.titulo, gsSuccessBodyHtml(m), gsCloseModalAndRefresh);
+    else if (m.kind === 'success') renderNxModal(m.titulo, gsSuccessBodyHtml(m), gsCloseModalAndRefresh, gsHomolog() ? 'frasco' : 'check-circulo');
     else if (m.kind === 'error') renderNxModal('Arquivo rejeitado', gsErrorBodyHtml(m), gsCloseModal);
     else if (m.kind === 'subsForm') renderNxModal(m.original ? 'Editar modelo — Taxa Subsidiada' : 'Incluir modelo — Taxa Subsidiada', gsSubsFormHtml(m), gsCancelar);
     else if (m.kind === 'subsRemover') renderNxModal('Remover modelo — Taxa Subsidiada', gsSubsRemoverHtml(m), gsCancelar);
-    else if (m.kind === 'subsOk') renderNxModal((gsHomolog() ? '🧪 ' : '✅ ') + 'Taxa Subsidiada — modelos', gsSubsOkHtml(m), gsCloseModalAndRefresh);
+    else if (m.kind === 'subsOk') renderNxModal('Taxa Subsidiada — modelos', gsSubsOkHtml(m), gsCloseModalAndRefresh, gsHomolog() ? 'frasco' : 'check-circulo');
     wireGsModalInteraction();
   }
   function gsHomolog() { return GS_PROVIDER.isHomologationMode(); }
@@ -2935,11 +2935,11 @@
         if (!grupos[k]) { grupos[k] = []; ordem.push(k); }
         grupos[k].push(f.prazo + 'x');
       });
-      faltHtml = '<div class="gbWarn gsPfPjFalta"><div>⚠️ Faltam ' + esc(GS_VM.gsFmtNum(falt.length)) + ' taxa(s) na PJ. Esses prazos <b>não aparecerão para PJ</b> (o simulador nunca usa a taxa PF para PJ):</div>' +
+      faltHtml = '<div class="gbWarn gsPfPjFalta"><div>' + NX_ICONE('aviso') + ' Faltam ' + esc(GS_VM.gsFmtNum(falt.length)) + ' taxa(s) na PJ. Esses prazos <b>não aparecerão para PJ</b> (o simulador nunca usa a taxa PF para PJ):</div>' +
         '<ul>' + ordem.map(function (k) { return '<li><b>' + esc(k) + ':</b> ' + esc(grupos[k].join(', ')) + '</li>'; }).join('') + '</ul></div>';
     }
     var avisos = (m.avisosArquivo || []).filter(function (a) { return a; });
-    var avisosHtml = avisos.length ? '<div class="gbWarn">' + avisos.map(function (a) { return '<div>⚠️ ' + esc(a) + '</div>'; }).join('') + '</div>' : '';
+    var avisosHtml = avisos.length ? '<div class="gbWarn">' + avisos.map(function (a) { return '<div>' + NX_ICONE('aviso') + ' ' + esc(a) + '</div>'; }).join('') + '</div>' : '';
     return '<div class="gbRow"><span>Arquivo</span><b>' + esc(m.arquivo) + '</b></div>' +
       '<div class="gbRow"><span>Segmento</span><b>' + (semi ? 'Seminovos' : 'Novos') + '</b></div>' +
       avisosHtml + lado('PF', dry.pf) + lado('PJ', dry.pj) +
@@ -2972,8 +2972,8 @@
     if (Array.isArray(m.argsBase.p_avisos)) m.argsBase.p_avisos.forEach(function (a) { avisosExtras.push(a); });
     if (comp.detalhe_novos && comp.detalhe_novos.length) avisosExtras.push('Serão incluídos (novos no arquivo): ' + comp.detalhe_novos.join(', '));
     if (comp.detalhe_removidos && comp.detalhe_removidos.length) avisosExtras.push('Serão removidos (não estão no arquivo): ' + comp.detalhe_removidos.join(', '));
-    if (dry.linhas_coeficiente) avisosExtras.push(dry.linhas_coeficiente + ' linha(s) para a tabela de coeficiente (prazo/taxa→coeficiente) também presentes — comparação separada, não exibida nesta prévia resumida.');
-    var avisosHtml = avisosExtras.length ? '<div class="gbWarn">' + avisosExtras.map(function (a) { return '<div>⚠️ ' + esc(a) + '</div>'; }).join('') + '</div>' : '';
+    if (dry.linhas_coeficiente) avisosExtras.push(dry.linhas_coeficiente + ' linha(s) para a tabela de coeficiente (prazo e taxa para coeficiente) também presentes — comparação separada, não exibida nesta prévia resumida.');
+    var avisosHtml = avisosExtras.length ? '<div class="gbWarn">' + avisosExtras.map(function (a) { return '<div>' + NX_ICONE('aviso') + ' ' + esc(a) + '</div>'; }).join('') + '</div>' : '';
 
     var linhasValidas = (dry.linhas_validas !== undefined && dry.linhas_validas !== null) ? dry.linhas_validas
       : (dry.linhas_modelo_validas !== undefined && dry.linhas_modelo_validas !== null) ? dry.linhas_modelo_validas : 0;
@@ -2995,7 +2995,7 @@
   }
   function gsSuccessBodyHtml(m) {
     var tituloLinha = gsHomolog()
-      ? '<p class="gbSimNote"><b>🧪 SIMULAÇÃO CONCLUÍDA — nenhuma alteração foi realizada no banco</b></p>'
+      ? '<p class="gbSimNote"><b>' + NX_ICONE('frasco') + ' SIMULAÇÃO CONCLUÍDA — nenhuma alteração foi realizada no banco</b></p>'
       : '<p><b>BASE ATUALIZADA COM SUCESSO</b></p>';
     return tituloLinha +
       '<div class="gbRow"><span>Arquivo</span><b>' + esc(m.arquivo) + '</b></div>' +
@@ -3131,7 +3131,7 @@
     // statement instead.
     var cfgHomolog = CFG_PROVIDER.isHomologationMode();
     var homologBanner = cfgHomolog
-      ? '<p class="note gbWarn gbHomologBanner">🧪 MODO DE HOMOLOGAÇÃO — alterações realizadas nesta tela são simuladas e não modificam os dados reais.</p>'
+      ? '<p class="note gbWarn gbHomologBanner">' + NX_ICONE('frasco') + ' MODO DE HOMOLOGAÇÃO — alterações realizadas nesta tela são simuladas e não modificam os dados reais.</p>'
       : '';
     var html = '<h2>Configurações</h2>' +
       '<p class="note">Parâmetros de comissão do portal. Ao salvar, o valor passa a valer imediatamente para todos os cálculos que o utilizam.</p>' +
@@ -3151,7 +3151,7 @@
     if (!cfgState.modal) { if (currentSection === 'configuracoes') clearNxModal(); return; }
     var m = cfgState.modal;
     if (m.kind === 'confirm') renderNxModal('Confirmar alteração', cfgConfirmBodyHtml(m), cfgCancelConfirm);
-    else if (m.kind === 'success') renderNxModal('✅ Configuração salva', cfgSuccessBodyHtml(m), cfgCloseModalAndRefresh);
+    else if (m.kind === 'success') renderNxModal('Configuração salva', cfgSuccessBodyHtml(m), cfgCloseModalAndRefresh, 'check-circulo');
     else if (m.kind === 'error') renderNxModal('Erro', cfgErrorBodyHtml(m), cfgCloseModal);
     wireCfgModalInteraction();
   }
@@ -3165,12 +3165,12 @@
     // the warning text below is environment-aware instead of leaving a
     // now-contradictory statement in place.
     var warnText = CFG_PROVIDER.isHomologationMode()
-      ? '⚠️ Este parâmetro influencia diretamente o cálculo de comissão em produção. Nesta tela, neste ambiente (homologação/local), a alteração será apenas simulada — nenhum dado real é gravado.'
-      : '⚠️ Este parâmetro influencia diretamente o cálculo de comissão. A alteração é gravada imediatamente e afeta todos os usuários.';
+      ? 'Este parâmetro influencia diretamente o cálculo de comissão em produção. Nesta tela, neste ambiente (homologação/local), a alteração será apenas simulada — nenhum dado real é gravado.'
+      : 'Este parâmetro influencia diretamente o cálculo de comissão. A alteração é gravada imediatamente e afeta todos os usuários.';
     return '<div class="gbRow"><span>Parâmetro</span><b>' + esc(m.setting.label) + '</b></div>' +
       '<div class="gbRow"><span>Valor atual</span><b>' + esc(CFG_VM.fmtNumber(m.setting.value)) + ' ' + esc(m.setting.unit) + '</b></div>' +
       '<div class="gbRow"><span>Novo valor</span><b class="gbStatusOk">' + esc(CFG_VM.fmtNumber(m.newValue)) + ' ' + esc(m.setting.unit) + '</b></div>' +
-      '<p class="note gbWarn">' + esc(warnText) + '</p>' +
+      '<p class="note gbWarn">' + NX_ICONE('aviso') + ' ' + esc(warnText) + '</p>' +
       '<p id="cfgConfirmMsg" class="maSubtle gbErrText" role="status"></p>' +
       '<div class="adminModalActions">' +
       '<button type="button" class="modBtnGhost" id="cfgConfirmCancelBtn">Cancelar</button>' +
@@ -3182,7 +3182,7 @@
     // same "SIMULAÇÃO CONCLUÍDA" semantic already used by Gestão dos
     // Simuladores/Bases' own success modals.
     var simNote = m.simulated
-      ? '<p class="gbSimNote"><b>🧪 SIMULAÇÃO CONCLUÍDA — nenhuma alteração real foi realizada.</b></p>'
+      ? '<p class="gbSimNote"><b>' + NX_ICONE('frasco') + ' SIMULAÇÃO CONCLUÍDA — nenhuma alteração real foi realizada.</b></p>'
       : '';
     return '<div class="gbRow"><span>Parâmetro</span><b>' + esc(m.setting.label) + '</b></div>' +
       '<div class="gbRow"><span>Novo valor</span><b>' + esc(CFG_VM.fmtNumber(m.newValue)) + ' ' + esc(m.setting.unit) + '</b></div>' +
@@ -3298,7 +3298,7 @@
     return '<div class="maMobileCard prMobileCard" data-id="' + esc(p.id) + '">' +
       '<div class="maMobileName">' + esc(p.nome_periodo || '-') + '</div>' +
       (currentBadge ? '<div>' + currentBadge + '</div>' : '') +
-      '<div class="maMobileMeta">' + esc(PR_VM.fmtDateBR(p.data_inicio)) + ' → ' + esc(PR_VM.fmtDateBR(p.data_fim)) + '</div>' +
+      '<div class="maMobileMeta">' + esc(PR_VM.fmtDateBR(p.data_inicio)) + ' ' + NX_ICONE('seta-direita') + ' ' + esc(PR_VM.fmtDateBR(p.data_fim)) + '</div>' +
       '<div class="maMobileMeta">' + esc(PR_VM.statusLabel(p.status)) + '</div>' +
       ativoBadge +
       '<div class="prActions">' +
@@ -3339,7 +3339,7 @@
     // claim is now only true in production; removed in favor of the
     // environment-aware banner below.
     var homologBanner = prHomolog()
-      ? '<p class="note gbWarn gbHomologBanner">🧪 MODO DE HOMOLOGAÇÃO — alterações realizadas nesta tela são simuladas e não modificam os dados reais.</p>'
+      ? '<p class="note gbWarn gbHomologBanner">' + NX_ICONE('frasco') + ' MODO DE HOMOLOGAÇÃO — alterações realizadas nesta tela são simuladas e não modificam os dados reais.</p>'
       : '';
     var html = '<h2>Períodos de Comissão</h2>' +
       '<p class="note">Cadastre os períodos oficiais. O período controla somente as datas inicial e final usadas como filtro — os cálculos continuam usando as mesmas funções já homologadas.</p>' +
@@ -3364,7 +3364,7 @@
     if (!prState.modal) { if (currentSection === 'periodosComissao') clearNxModal(); return; }
     var m = prState.modal;
     if (m.kind === 'confirm') renderNxModal('Confirmar arquivamento', prConfirmBodyHtml(m), prCancelConfirm);
-    else if (m.kind === 'success') renderNxModal((prHomolog() ? '🧪 ' : '✅ ') + 'Período atualizado', prSuccessBodyHtml(m), prCloseModalAndRefresh);
+    else if (m.kind === 'success') renderNxModal('Período atualizado', prSuccessBodyHtml(m), prCloseModalAndRefresh, prHomolog() ? 'frasco' : 'check-circulo');
     else if (m.kind === 'error') renderNxModal('Erro', prErrorBodyHtml(m), prCloseModal);
     wirePrModalInteraction();
   }
@@ -3374,8 +3374,8 @@
 
   function prConfirmBodyHtml(m) {
     return '<div class="gbRow"><span>Período</span><b>' + esc(m.period.nome_periodo || '-') + '</b></div>' +
-      '<div class="gbRow"><span>Intervalo</span><b>' + esc(PR_VM.fmtDateBR(m.period.data_inicio)) + ' → ' + esc(PR_VM.fmtDateBR(m.period.data_fim)) + '</b></div>' +
-      '<p class="note gbWarn">⚠️ Arquivar torna este período inativo. Ele deixa de aparecer como opção nas telas que dependem de um período ativo.</p>' +
+      '<div class="gbRow"><span>Intervalo</span><b>' + esc(PR_VM.fmtDateBR(m.period.data_inicio)) + ' ' + NX_ICONE('seta-direita') + ' ' + esc(PR_VM.fmtDateBR(m.period.data_fim)) + '</b></div>' +
+      '<p class="note gbWarn">' + NX_ICONE('aviso') + ' Arquivar torna este período inativo. Ele deixa de aparecer como opção nas telas que dependem de um período ativo.</p>' +
       '<p id="prConfirmMsg" class="maSubtle gbErrText" role="status"></p>' +
       '<div class="adminModalActions">' +
       '<button type="button" class="modBtnGhost" id="prConfirmCancelBtn">Cancelar</button>' +
@@ -3384,7 +3384,7 @@
   }
   function prSuccessBodyHtml(m) {
     var simNote = prHomolog()
-      ? '<p class="gbSimNote"><b>🧪 SIMULAÇÃO CONCLUÍDA — nenhuma alteração real foi realizada.</b></p>'
+      ? '<p class="gbSimNote"><b>' + NX_ICONE('frasco') + ' SIMULAÇÃO CONCLUÍDA — nenhuma alteração real foi realizada.</b></p>'
       : '';
     return simNote + '<p>' + esc(m.message || 'Ação concluída com sucesso.') + '</p>' +
       '<div class="adminModalActions"><button type="button" class="modBtn" id="prSuccessCloseBtn">Fechar</button></div>';
@@ -3521,7 +3521,7 @@
       '<td><b>' + esc(a.nome_analista_ausente || '-') + '</b>' + (a.loja_origem ? '<br><span class="maSubtle">' + esc(a.loja_origem) + '</span>' : '') + '</td>' +
       '<td>' + esc(a.nome_analista_substituto || '-') + '</td>' +
       '<td>' + esc(a.loja_coberta || '-') + '</td>' +
-      '<td class="absColDate">' + esc(ABS_VM.fmtDateBR(a.data_inicio)) + ' →<br>' + esc(ABS_VM.fmtDateBR(a.data_fim)) + '</td>' +
+      '<td class="absColDate">' + esc(ABS_VM.fmtDateBR(a.data_inicio)) + ' ' + NX_ICONE('seta-direita') + '<br>' + esc(ABS_VM.fmtDateBR(a.data_fim)) + '</td>' +
       '<td>' + esc(a.motivo || '-') + '</td>' +
       '<td class="absColBadge"><span class="absStateBadge absState' + esc(state) + '">' + esc(ABS_VM.temporalLabel(state)) + '</span></td>' +
       '<td class="absColBadge">' + ativoBadge + '</td>' +
@@ -3601,7 +3601,7 @@
       '<div class="maMobileName">' + esc(a.nome_analista_ausente || '-') + '</div>' +
       '<div class="maMobileMeta">Substituto: ' + esc(a.nome_analista_substituto || '-') + '</div>' +
       '<div class="maMobileMeta">Loja coberta: ' + esc(a.loja_coberta || '-') + '</div>' +
-      '<div class="maMobileMeta">' + esc(ABS_VM.fmtDateBR(a.data_inicio)) + ' → ' + esc(ABS_VM.fmtDateBR(a.data_fim)) + '</div>' +
+      '<div class="maMobileMeta">' + esc(ABS_VM.fmtDateBR(a.data_inicio)) + ' ' + NX_ICONE('seta-direita') + ' ' + esc(ABS_VM.fmtDateBR(a.data_fim)) + '</div>' +
       '<div class="maMobileMeta">' + esc(a.motivo || '-') + '</div>' +
       '<span class="absStateBadge absState' + esc(state) + '">' + esc(ABS_VM.temporalLabel(state)) + '</span> ' + ativoBadge +
       '<div class="absActions">' +
@@ -3714,7 +3714,7 @@
     }).join('');
     return '<div class="gbCard absCreateCard">' +
       '<h3>Nova ausência</h3>' +
-      '<p class="note absFinanceWarn">⚠️ Ao registrar uma ausência, a comissão do período correspondente é reatribuída do analista ausente para o substituto informado, para as datas indicadas.</p>' +
+      '<p class="note absFinanceWarn">' + NX_ICONE('aviso') + ' Ao registrar uma ausência, a comissão do período correspondente é reatribuída do analista ausente para o substituto informado, para as datas indicadas.</p>' +
       absPersonBlockHtml(f, 'aus') +
       absPersonBlockHtml(f, 'sub') +
       '<label for="absLojaCoberta">Loja coberta</label>' +
@@ -3725,7 +3725,7 @@
       '<input type="date" id="absFim" value="' + esc(f.dataFim) + '">' +
       '<label for="absMotivo">Motivo</label>' +
       '<select id="absMotivo"><option value="">Selecione</option>' + motivoOptions + '</select>' +
-      (f.overlapWarning ? '<p class="note gbWarn" role="alert">⚠️ ' + esc(f.overlapWarning) + '</p>' : '') +
+      (f.overlapWarning ? '<p class="note gbWarn" role="alert">' + NX_ICONE('aviso') + ' ' + esc(f.overlapWarning) + '</p>' : '') +
       (f.error ? '<p class="maSubtle gbErrText" role="alert">' + esc(f.error) + '</p>' : '') +
       '<div class="adminModalActions">' +
       '<button type="button" class="modBtnGhost" id="absCancelCreateBtn">Cancelar</button>' +
@@ -3742,7 +3742,7 @@
     // homologação para esta tela..." claim is now only true in
     // production; removed in favor of the environment-aware banner.
     var homologBanner = absHomolog()
-      ? '<p class="note gbWarn gbHomologBanner">🧪 MODO DE HOMOLOGAÇÃO — alterações realizadas nesta tela são simuladas e não modificam os dados reais.</p>'
+      ? '<p class="note gbWarn gbHomologBanner">' + NX_ICONE('frasco') + ' MODO DE HOMOLOGAÇÃO — alterações realizadas nesta tela são simuladas e não modificam os dados reais.</p>'
       : '';
     var html = '<h2>Férias/Ausências</h2>' +
       '<p class="note">Registre ausências de analistas e o substituto responsável pela cobertura.</p>' +
@@ -3767,7 +3767,7 @@
     if (!absState.modal) { if (currentSection === 'feriasAusencias') clearNxModal(); return; }
     var m = absState.modal;
     if (m.kind === 'confirm') renderNxModal('Confirmar arquivamento', absConfirmBodyHtml(m), absCancelConfirm);
-    else if (m.kind === 'success') renderNxModal((absHomolog() ? '🧪 ' : '✅ ') + 'Ausência atualizada', absSuccessBodyHtml(m), absCloseModalAndRefresh);
+    else if (m.kind === 'success') renderNxModal('Ausência atualizada', absSuccessBodyHtml(m), absCloseModalAndRefresh, absHomolog() ? 'frasco' : 'check-circulo');
     else if (m.kind === 'error') renderNxModal('Erro', absErrorBodyHtml(m), absCloseModal);
     wireAbsModalInteraction();
   }
@@ -3777,8 +3777,8 @@
 
   function absConfirmBodyHtml(m) {
     return '<div class="gbRow"><span>Analista</span><b>' + esc(m.absence.nome_analista_ausente || '-') + '</b></div>' +
-      '<div class="gbRow"><span>Período</span><b>' + esc(ABS_VM.fmtDateBR(m.absence.data_inicio)) + ' → ' + esc(ABS_VM.fmtDateBR(m.absence.data_fim)) + '</b></div>' +
-      '<p class="note gbWarn">⚠️ Arquivar torna este registro inativo. Ele deixa de ser considerado para reatribuição de comissão em novos cálculos.</p>' +
+      '<div class="gbRow"><span>Período</span><b>' + esc(ABS_VM.fmtDateBR(m.absence.data_inicio)) + ' ' + NX_ICONE('seta-direita') + ' ' + esc(ABS_VM.fmtDateBR(m.absence.data_fim)) + '</b></div>' +
+      '<p class="note gbWarn">' + NX_ICONE('aviso') + ' Arquivar torna este registro inativo. Ele deixa de ser considerado para reatribuição de comissão em novos cálculos.</p>' +
       '<p id="absConfirmMsg" class="maSubtle gbErrText" role="status"></p>' +
       '<div class="adminModalActions">' +
       '<button type="button" class="modBtnGhost" id="absConfirmCancelBtn">Cancelar</button>' +
@@ -3787,7 +3787,7 @@
   }
   function absSuccessBodyHtml(m) {
     var simNote = absHomolog()
-      ? '<p class="gbSimNote"><b>🧪 SIMULAÇÃO CONCLUÍDA — nenhuma alteração real foi realizada.</b></p>'
+      ? '<p class="gbSimNote"><b>' + NX_ICONE('frasco') + ' SIMULAÇÃO CONCLUÍDA — nenhuma alteração real foi realizada.</b></p>'
       : '';
     return simNote + '<p>' + esc(m.message || 'Ação concluída com sucesso.') + '</p>' +
       '<div class="adminModalActions"><button type="button" class="modBtn" id="absSuccessCloseBtn">Fechar</button></div>';
@@ -3922,7 +3922,7 @@
   function scDeptText(r) {
     var o = r.departamento_origem || '-';
     var d = r.departamento_destino || '-';
-    return o + ' → ' + d;
+    return esc(o) + ' ' + NX_ICONE('seta-direita') + ' ' + esc(d);   // HTML (já escapado)
   }
 
   function scRowHtml(r) {
@@ -3931,10 +3931,10 @@
       : '<span class="maBadge maBadgeInactive">INATIVO</span>';
     return '<tr class="scRow" data-id="' + esc(r.id) + '">' +
       '<td><b>' + esc(r.nome_vendedor || '-') + '</b>' + (r.cpf_vendedor ? '<br><span class="maSubtle">' + esc(r.cpf_vendedor) + '</span>' : '') + '</td>' +
-      '<td>' + esc(r.loja_origem || '-') + ' → ' + esc(r.loja_destino || '-') + '</td>' +
-      '<td><span class="scData">' + esc(SC_VM.fmtDateBR(r.data_inicio_origem)) + ' →</span> <span class="scData">' + esc(SC_VM.fmtDateBR(r.data_fim_origem)) + '</span></td>' +
+      '<td>' + esc(r.loja_origem || '-') + ' ' + NX_ICONE('seta-direita') + ' ' + esc(r.loja_destino || '-') + '</td>' +
+      '<td><span class="scData">' + esc(SC_VM.fmtDateBR(r.data_inicio_origem)) + ' ' + NX_ICONE('seta-direita') + '</span> <span class="scData">' + esc(SC_VM.fmtDateBR(r.data_fim_origem)) + '</span></td>' +
       '<td><span class="scData">' + esc(SC_VM.fmtDateBR(r.data_inicio_destino)) + '</span> <span class="scData maSubtle">(em aberto)</span></td>' +
-      '<td>' + esc(scDeptText(r)) + '</td>' +
+      '<td>' + scDeptText(r) + '</td>' +
       '<td>' + ativoBadge + '</td>' +
       '<td class="adminActions"><div class="scActions">' +
       '<button type="button" class="modBtnGhost scEditDatesBtn" data-id="' + esc(r.id) + '">Corrigir datas</button>' +
@@ -3977,7 +3977,7 @@
   function scDesktopTableHtml() {
     return '<div class="scStoreDesktopOnly"><div class="modTableWrap"><table class="modTable scStoreTable">' +
       scColgroupHtml() +
-      '<thead><tr><th scope="col">Vendedor</th><th scope="col">Lojas (origem → destino)</th><th scope="col">Período na origem</th><th scope="col">Início no destino</th><th scope="col">Departamentos</th><th scope="col">Status</th><th scope="col">Ações</th></tr></thead>' +
+      '<thead><tr><th scope="col">Vendedor</th><th scope="col">Lojas (origem ' + NX_ICONE('seta-direita') + ' destino)</th><th scope="col">Período na origem</th><th scope="col">Início no destino</th><th scope="col">Departamentos</th><th scope="col">Status</th><th scope="col">Ações</th></tr></thead>' +
       '<tbody>' + scState.storeChanges.map(scRowHtml).join('') + '</tbody></table></div></div>';
   }
   function scMobileCardHtml(r) {
@@ -3987,10 +3987,10 @@
     return '<div class="maMobileCard scMobileCard" data-id="' + esc(r.id) + '">' +
       '<div class="maMobileName">' + esc(r.nome_vendedor || '-') + '</div>' +
       '<div class="maMobileMeta">' + esc(r.cpf_vendedor || '-') + '</div>' +
-      '<div class="maMobileMeta">' + esc(r.loja_origem || '-') + ' → ' + esc(r.loja_destino || '-') + '</div>' +
-      '<div class="maMobileMeta">Origem: ' + esc(SC_VM.fmtDateBR(r.data_inicio_origem)) + ' → ' + esc(SC_VM.fmtDateBR(r.data_fim_origem)) + '</div>' +
+      '<div class="maMobileMeta">' + esc(r.loja_origem || '-') + ' ' + NX_ICONE('seta-direita') + ' ' + esc(r.loja_destino || '-') + '</div>' +
+      '<div class="maMobileMeta">Origem: ' + esc(SC_VM.fmtDateBR(r.data_inicio_origem)) + ' ' + NX_ICONE('seta-direita') + ' ' + esc(SC_VM.fmtDateBR(r.data_fim_origem)) + '</div>' +
       '<div class="maMobileMeta">Destino desde: ' + esc(SC_VM.fmtDateBR(r.data_inicio_destino)) + ' (em aberto)</div>' +
-      '<div class="maMobileMeta">Departamentos: ' + esc(scDeptText(r)) + '</div>' +
+      '<div class="maMobileMeta">Departamentos: ' + scDeptText(r) + '</div>' +
       ativoBadge +
       '<div class="scActions">' +
       '<button type="button" class="modBtnGhost scEditDatesBtn" data-id="' + esc(r.id) + '">Corrigir datas</button>' +
@@ -4135,11 +4135,11 @@
       : '';
     var guidance = SC_VM.checkChainGuidance(f, prior);
     var guidanceHtml = guidance.length
-      ? '<div class="note gbWarn" role="alert">' + guidance.map(function (g) { return '⚠️ ' + esc(g); }).join('<br>') + '</div>'
+      ? '<div class="note gbWarn" role="alert">' + guidance.map(function (g) { return NX_ICONE('aviso') + ' ' + esc(g); }).join('<br>') + '</div>'
       : '';
     return '<div class="gbCard scCreateCard">' +
       '<h3>Nova mudança de loja</h3>' +
-      '<p class="note scRetroWarn">⚠️ Esta transferência pode afetar retroativamente a atribuição de comissão/salário do vendedor para datas já registradas, quando um período de comissão que envolva essas datas for calculado.</p>' +
+      '<p class="note scRetroWarn">' + NX_ICONE('aviso') + ' Esta transferência pode afetar retroativamente a atribuição de comissão/salário do vendedor para datas já registradas, quando um período de comissão que envolva essas datas for calculado.</p>' +
       chainHint +
       scSellerBlockHtml(f) +
       '<label for="scLojaDestino">Loja de destino</label>' +
@@ -4178,7 +4178,7 @@
     // homologação para esta tela..." claim is now only true in
     // production; removed in favor of the environment-aware banner.
     var homologBanner = scHomolog()
-      ? '<p class="note gbWarn gbHomologBanner">🧪 MODO DE HOMOLOGAÇÃO — alterações realizadas nesta tela são simuladas e não modificam os dados reais.</p>'
+      ? '<p class="note gbWarn gbHomologBanner">' + NX_ICONE('frasco') + ' MODO DE HOMOLOGAÇÃO — alterações realizadas nesta tela são simuladas e não modificam os dados reais.</p>'
       : '';
     var html = '<h2>Mudança de Loja - Vendedores</h2>' +
       '<p class="note">Registre transferências de loja de vendedores. Vendedores e lojas vêm do cadastro de usuários ativos (a mesma lista do v1).</p>' +
@@ -4205,7 +4205,7 @@
     if (m.kind === 'confirm') renderNxModal('Confirmar arquivamento', scConfirmBodyHtml(m), scCancelConfirm);
     else if (m.kind === 'editDepartments') renderNxModal('Editar departamentos', scEditDeptBodyHtml(m), scCloseModal);
     else if (m.kind === 'editDates') renderNxModal('Corrigir datas da mudança de loja', scEditDatesBodyHtml(m), scCloseModal);
-    else if (m.kind === 'success') renderNxModal((scHomolog() ? '🧪 ' : '✅ ') + 'Mudança de loja atualizada', scSuccessBodyHtml(m), scCloseModalAndRefresh);
+    else if (m.kind === 'success') renderNxModal('Mudança de loja atualizada', scSuccessBodyHtml(m), scCloseModalAndRefresh, scHomolog() ? 'frasco' : 'check-circulo');
     else if (m.kind === 'error') renderNxModal('Erro', scErrorBodyHtml(m), scCloseModal);
     wireScModalInteraction();
   }
@@ -4216,7 +4216,7 @@
   function scConfirmBodyHtml(m) {
     return '<div class="gbRow"><span>Vendedor</span><b>' + esc(m.record.nome_vendedor || '-') + '</b></div>' +
       '<div class="gbRow"><span>Destino</span><b>' + esc(m.record.loja_destino || '-') + '</b></div>' +
-      '<p class="note gbWarn">⚠️ Arquivar torna este registro inativo. Isto NÃO desfaz o encadeamento -- registros mais recentes deste vendedor continuam valendo normalmente.</p>' +
+      '<p class="note gbWarn">' + NX_ICONE('aviso') + ' Arquivar torna este registro inativo. Isto NÃO desfaz o encadeamento -- registros mais recentes deste vendedor continuam valendo normalmente.</p>' +
       '<p id="scConfirmMsg" class="maSubtle gbErrText" role="status"></p>' +
       '<div class="adminModalActions">' +
       '<button type="button" class="modBtnGhost" id="scConfirmCancelBtn">Cancelar</button>' +
@@ -4230,7 +4230,7 @@
     var fim0 = String(r.data_fim_origem || '').slice(0, 10);
     return '<div class="scDatesForm">' +
       '<div class="gbRow"><span>Vendedor</span><b>' + esc(r.nome_vendedor || '-') + '</b></div>' +
-      '<div class="gbRow"><span>Lojas</span><b>' + esc(r.loja_origem || '-') + ' → ' + esc(r.loja_destino || '-') + '</b></div>' +
+      '<div class="gbRow"><span>Lojas</span><b>' + esc(r.loja_origem || '-') + ' ' + NX_ICONE('seta-direita') + ' ' + esc(r.loja_destino || '-') + '</b></div>' +
       '<label for="scEditIniOrigem">Início na origem</label><input type="date" id="scEditIniOrigem" value="' + esc(String(r.data_inicio_origem || '').slice(0, 10)) + '">' +
       '<label for="scEditFimOrigem">Último dia na origem</label><input type="date" id="scEditFimOrigem" value="' + esc(fim0) + '">' +
       '<p class="scDestinoInfo">Primeiro dia no destino: <b id="scEditDestinoTxt">' + esc(fim0 ? SC_VM.fmtDateBR(SC_VM.addOneDay(fim0)) : '—') + '</b>' +
@@ -4284,7 +4284,7 @@
   }
   function scSuccessBodyHtml(m) {
     var simNote = scHomolog()
-      ? '<p class="gbSimNote"><b>🧪 SIMULAÇÃO CONCLUÍDA — nenhuma alteração real foi realizada.</b></p>'
+      ? '<p class="gbSimNote"><b>' + NX_ICONE('frasco') + ' SIMULAÇÃO CONCLUÍDA — nenhuma alteração real foi realizada.</b></p>'
       : '';
     return simNote + '<p>' + esc(m.message || 'Ação concluída com sucesso.') + '</p>' +
       '<div class="adminModalActions"><button type="button" class="modBtn" id="scSuccessCloseBtn">Fechar</button></div>';
@@ -5301,7 +5301,7 @@
       ? esc(HC_VM.fmtMoney(obs.comissao_total)) + ' (resumo oficial)'
       : '<span class="maSubtle">Resumo indisponível</span>';
     return '<tr class="hcRow" data-id="' + esc(c.id) + '">' +
-      '<td><b>' + esc(c.nome_periodo || '-') + '</b><br><span class="maSubtle">' + esc(HC_VM.fmtDateBR(c.data_inicio)) + ' → ' + esc(HC_VM.fmtDateBR(c.data_fim)) + '</span></td>' +
+      '<td><b>' + esc(c.nome_periodo || '-') + '</b><br><span class="maSubtle">' + esc(HC_VM.fmtDateBR(c.data_inicio)) + ' ' + NX_ICONE('seta-direita') + ' ' + esc(HC_VM.fmtDateBR(c.data_fim)) + '</span></td>' +
       '<td>v' + esc(c.versao != null ? c.versao : '-') + '</td>' +
       '<td>' + hcStatusBadgeHtml(c.status) + '</td>' +
       '<td>' + esc(HC_VM.fmtDateTimeBR(c.fechado_em)) + '<br><span class="maSubtle">' + esc(c.fechado_por || '-') + '</span>' +
@@ -5336,7 +5336,7 @@
     var resumo = obs && typeof obs.comissao_total === 'number' ? HC_VM.fmtMoney(obs.comissao_total) + ' (resumo oficial)' : 'Resumo indisponível';
     return '<div class="maMobileCard hcMobileCard" data-id="' + esc(c.id) + '">' +
       '<div class="maMobileName">' + esc(c.nome_periodo || '-') + ' — v' + esc(c.versao != null ? c.versao : '-') + '</div>' +
-      '<div class="maMobileMeta">' + esc(HC_VM.fmtDateBR(c.data_inicio)) + ' → ' + esc(HC_VM.fmtDateBR(c.data_fim)) + '</div>' +
+      '<div class="maMobileMeta">' + esc(HC_VM.fmtDateBR(c.data_inicio)) + ' ' + NX_ICONE('seta-direita') + ' ' + esc(HC_VM.fmtDateBR(c.data_fim)) + '</div>' +
       hcStatusBadgeHtml(c.status) +
       '<div class="maMobileMeta">Fechado: ' + esc(HC_VM.fmtDateTimeBR(c.fechado_em)) + ' por ' + esc(c.fechado_por || '-') + '</div>' +
       (c.reaberto_em ? '<div class="maMobileMeta">Reaberto: ' + esc(HC_VM.fmtDateTimeBR(c.reaberto_em)) + ' por ' + esc(c.reaberto_por || '-') + '</div>' : '') +
@@ -5367,7 +5367,7 @@
     var detail = structural
       ? 'Todas as linhas deste snapshot estão sem valor de comissão (estrutura presente, dados financeiros ausentes).'
       : ('A soma das linhas (' + esc(HC_VM.fmtMoney(integrity.rowSumTotal)) + ') diverge do total oficial registrado no fechamento (' + esc(HC_VM.fmtMoney(integrity.officialTotal)) + ').');
-    return '<div class="note gbWarn hcIntegrityWarn" role="alert"><b>⚠ Snapshot histórico com inconsistência conhecida.</b>' +
+    return '<div class="note gbWarn hcIntegrityWarn" role="alert"><b>' + NX_ICONE('aviso') + ' Snapshot histórico com inconsistência conhecida.</b>' +
       '<p class="maSubtle">' + detail + ' Este registro histórico existe e é exibido exatamente como foi gravado — nenhum valor foi recalculado, estimado ou substituído por dado atual. A exportação oficial desta competência é bloqueada pelo servidor até que a inconsistência seja tratada pela Administração/RH F&I.</p></div>';
   }
 
@@ -5408,7 +5408,7 @@
   function hcDetailHtml() {
     var d = historyState.detail;
     var c = d.closing;
-    var html = '<div class="hcDetailHead"><button type="button" class="modBtnGhost" id="hcBackBtn">← Voltar ao histórico</button>' +
+    var html = '<div class="hcDetailHead"><button type="button" class="modBtnGhost" id="hcBackBtn"><span>' + NX_ICONE('seta-esquerda') + ' Voltar ao histórico</span></button>' +
       '<h3>' + esc(c.nome_periodo || '-') + ' — v' + esc(c.versao != null ? c.versao : '-') + ' ' + hcStatusBadgeHtml(c.status) + '</h3></div>' +
       '<p class="note">Snapshot histórico — valores registrados no momento deste fechamento (' + esc(HC_VM.fmtDateTimeBR(c.fechado_em)) + '). Estes números NÃO são recalculados e não refletem dados operacionais atuais.</p>';
     if (historyState.exportError && historyState.exportError.closingId === c.id) {
@@ -5693,7 +5693,7 @@
     var semId = p.linhas.filter(function (l) { return !l.usuario_id; }).length;
     var semIdHtml = semId ? '<p class="note gbWarn">' + semId + ' linha(s) sem identificação no cadastro — o CPF dessas pessoas ficará vazio no RH/DP.</p>' : '';
     return '<div class="gbRow"><span>Competência</span><b>' + esc(periodo.nome_periodo || '-') + '</b></div>' +
-      '<div class="gbRow"><span>Período</span><b>' + esc(CL_VM.fmtDateBR(periodo.data_inicio)) + ' → ' + esc(CL_VM.fmtDateBR(periodo.data_fim)) + '</b></div>' +
+      '<div class="gbRow"><span>Período</span><b>' + esc(CL_VM.fmtDateBR(periodo.data_inicio)) + ' ' + NX_ICONE('seta-direita') + ' ' + esc(CL_VM.fmtDateBR(periodo.data_fim)) + '</b></div>' +
       '<div class="gbRow"><span>Linhas do snapshot</span><b>' + p.linhas.length + '</b></div>' +
       '<div class="gbRow"><span>Comissão total prevista</span><b>' + esc(CL_VM.fmtMoney(p.comissaoPrevista)) + '</b></div>' +
       semIdHtml +

@@ -47,6 +47,8 @@ body { font-size: 0.875rem; }
 /* Botões e campos não herdam a fonte por padrão no navegador (o "Sair" e os botões claros saíam em Arial): herdam a do Portal.
    Zero de especificidade: qualquer classe que defina a fonte continua valendo. */
 :where(button, input, select, textarea) { font-family: inherit; }
+/* Ícones SVG do Portal (assets/js/icones.js): do tamanho do texto em volta (acompanham o A+), alinhados à linha, sem encolher em flex. */
+.nxIco { display: inline-block; width: 1em; height: 1em; vertical-align: -0.125em; flex: none; overflow: visible; }
 
 #nxRoot { min-height: 100vh; }
 

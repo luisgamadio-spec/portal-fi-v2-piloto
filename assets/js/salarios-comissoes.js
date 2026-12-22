@@ -1166,9 +1166,9 @@
     var c = commissionConfig;
     function sellerLines(limite) {
       return '<li>Retorno + SPF líquido abaixo de ' + moneyInt(limite) + ' e Share abaixo de ' + pct(c.share_minimo) + ': <b>' + pct(c.vendedor_faixa_baixo_share_baixo) + '</b></li>' +
-        '<li>Retorno + SPF líquido abaixo de ' + moneyInt(limite) + ' e Share ≥ ' + pct(c.share_minimo) + ': <b>' + pct(c.vendedor_faixa_baixo_share_alto) + '</b></li>' +
-        '<li>Retorno + SPF líquido ≥ ' + moneyInt(limite) + ' e Share abaixo de ' + pct(c.share_minimo) + ': <b>' + pct(c.vendedor_faixa_alto_share_baixo) + '</b></li>' +
-        '<li>Retorno + SPF líquido ≥ ' + moneyInt(limite) + ' e Share ≥ ' + pct(c.share_minimo) + ': <b>' + pct(c.vendedor_faixa_alto_share_alto) + '</b></li>';
+        '<li>Retorno + SPF líquido abaixo de ' + moneyInt(limite) + ' e Share ' + NX_ICONE('maior-igual') + ' ' + pct(c.share_minimo) + ': <b>' + pct(c.vendedor_faixa_baixo_share_alto) + '</b></li>' +
+        '<li>Retorno + SPF líquido ' + NX_ICONE('maior-igual') + ' ' + moneyInt(limite) + ' e Share abaixo de ' + pct(c.share_minimo) + ': <b>' + pct(c.vendedor_faixa_alto_share_baixo) + '</b></li>' +
+        '<li>Retorno + SPF líquido ' + NX_ICONE('maior-igual') + ' ' + moneyInt(limite) + ' e Share ' + NX_ICONE('maior-igual') + ' ' + pct(c.share_minimo) + ': <b>' + pct(c.vendedor_faixa_alto_share_alto) + '</b></li>';
     }
     return '<details class="salRangesDisclosure">' +
       '<summary>Faixas de comissão</summary>' +
@@ -1179,11 +1179,11 @@
       '<div><h3 class="modSectionTitle" style="margin-top:0;font-size:0.8125rem">Vendedor — Seminovos</h3><ul>' + sellerLines(c.limite_retorno_seminovos) + '</ul></div>' +
       '<div><h3 class="modSectionTitle" style="margin-top:0;font-size:0.8125rem">Gerente</h3><ul>' +
       '<li>Share abaixo de ' + pct(c.share_minimo) + ': <b>' + pct(c.gerente_faixa_share_baixo) + '</b></li>' +
-      '<li>Share ≥ ' + pct(c.share_minimo) + ': <b>' + pct(c.gerente_faixa_share_alto) + '</b></li>' +
+      '<li>Share ' + NX_ICONE('maior-igual') + ' ' + pct(c.share_minimo) + ': <b>' + pct(c.gerente_faixa_share_alto) + '</b></li>' +
       '</ul></div>' +
       '<div><h3 class="modSectionTitle" style="margin-top:0;font-size:0.8125rem">Analista</h3><ul>' +
       '<li>Share abaixo de ' + pct(c.share_minimo) + ': <b>' + pct(c.analista_faixa_share_baixo) + '</b></li>' +
-      '<li>Share ≥ ' + pct(c.share_minimo) + ': <b>' + pct(c.analista_faixa_share_alto) + '</b></li>' +
+      '<li>Share ' + NX_ICONE('maior-igual') + ' ' + pct(c.share_minimo) + ': <b>' + pct(c.analista_faixa_share_alto) + '</b></li>' +
       '<li>Bônus SPF: <b>' + moneyInt(c.bonus_spf_analista) + '</b> por unidade</li>' +
       '</ul></div>' +
       '</div>' +
@@ -1811,7 +1811,7 @@
       return '<option value="' + esc(c.id) + '"' + (c.id === selectedClosingId ? ' selected' : '') + '>' +
         esc(c.nome_periodo || '—') + ' — v' + (c.versao != null ? c.versao : '?') + ' — ' + esc(c.status || '—') + (c.ativo ? '' : ' (inativo)') + '</option>';
     }).join('');
-    return '<p class="modMuted">Visualização histórica somente leitura. Fechamento, reabertura de competência e a exportação oficial completa (RH/DP) ficam em Painel Master → Histórico de Competências.</p>' +
+    return '<p class="modMuted">Visualização histórica somente leitura. Fechamento, reabertura de competência e a exportação oficial completa (RH/DP) ficam em Painel Master ' + NX_ICONE('seta-direita') + ' Histórico de Competências.</p>' +
       '<div class="modFilters"><label class="modField">Fechamento<select id="salHistClosingSelect">' + options + '</select></label></div>' +
       historicoDetailHtml();
   }

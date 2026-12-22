@@ -437,9 +437,9 @@
     v = num(v);
     if (v == null) return null;
     var cls = v > 0 ? 'biDeltaUp' : v < 0 ? 'biDeltaDown' : 'biDeltaFlat';
-    var seta = v > 0 ? '▲' : v < 0 ? '▼' : '■';
+    var seta = v > 0 ? 'sobe' : v < 0 ? 'desce' : 'estavel';
     var d = el('span', 'biDelta ' + cls);
-    d.appendChild(el('span', 'biDeltaArrow', seta));
+    d.appendChild(el('span', 'biDeltaArrow')).appendChild(NX_ICONE_EL(seta));
     d.appendChild(document.createTextNode(' ' + (v > 0 ? '+' : '') + fmt(v, formato)));
     d.setAttribute('aria-label', (v > 0 ? 'alta de ' : v < 0 ? 'queda de ' : 'estável, ') + fmt(Math.abs(v), formato) + ' vs período anterior');
     return d;
@@ -540,9 +540,10 @@
     if (!bz || num(bz.para) == null) return null;
     var p = num(bz.para), f = formato === 'brl' ? 'brl0' : formato;
     var d = el('span', 'biDelta ' + (p > 0 ? 'biDeltaUp' : 'biDeltaDown'));
-    d.appendChild(el('span', 'biDeltaArrow', p > 0 ? '▲' : '▼'));
-    var txt = ' ' + fmt(0, f) + ' → ' + fmt(p, f) + (f === 'int' ? ' (' + (p > 0 ? '+' : '') + fmt(p, 'int') + ')' : '');
-    d.appendChild(document.createTextNode(txt));
+    d.appendChild(el('span', 'biDeltaArrow')).appendChild(NX_ICONE_EL(p > 0 ? 'sobe' : 'desce'));
+    d.appendChild(document.createTextNode(' ' + fmt(0, f) + ' '));
+    d.appendChild(NX_ICONE_EL('seta-direita'));
+    d.appendChild(document.createTextNode(' ' + fmt(p, f) + (f === 'int' ? ' (' + (p > 0 ? '+' : '') + fmt(p, 'int') + ')' : '')));
     d.setAttribute('aria-label', 'de ' + fmt(0, f) + ' para ' + fmt(p, f) + '; sem percentual porque a base é zero');
     return d;
   }
@@ -1298,9 +1299,9 @@
     };
     var trilha = el('div', 'biFunnel');
     trilha.appendChild(etapa('Propostas', 'propostas_no_periodo', 'biToneNeutral'));
-    trilha.appendChild(el('span', 'biFunnelArrow', '→'));
+    trilha.appendChild(el('span', 'biFunnelArrow')).appendChild(NX_ICONE_EL('seta-direita'));
     trilha.appendChild(etapa('Aprovadas', 'aprovadas_total', 'biPlanBalao'));
-    trilha.appendChild(el('span', 'biFunnelArrow', '→'));
+    trilha.appendChild(el('span', 'biFunnelArrow')).appendChild(NX_ICONE_EL('seta-direita'));
     trilha.appendChild(etapa('Faturadas/Pagas', 'faturadas_ou_pagas', 'biToneGood'));
     wrap.appendChild(trilha);
     var lado = el('div', 'biFunnelSide');
@@ -1821,12 +1822,13 @@
     if (!t || typeof t !== 'object' || num(t.total_ms) == null) return null;
     var passos = Array.isArray(t.passos) ? t.passos.filter(function (p) { return p && typeof p === 'object'; }) : [];
     var p = el('p', 'biTempos');
-    var partes = ['⏱ ' + seg(t.total_ms) + ' s'];
+    var partes = [seg(t.total_ms) + ' s'];
     if (num(t.contexto_ms) != null) partes.push('perfil ' + seg(t.contexto_ms));
-    if (num(t.transcricao_ms) != null) partes.push('voz→texto ' + seg(t.transcricao_ms));
+    if (num(t.transcricao_ms) != null) partes.push('voz para texto ' + seg(t.transcricao_ms));
     var modelo = passos.filter(function (x) { return num(x.modelo_ms) != null; }).map(function (x) { return seg(x.modelo_ms); });
     if (modelo.length) partes.push('modelo ' + modelo.join(' + '));
-    p.appendChild(document.createTextNode(partes.join(' · ')));
+    p.appendChild(NX_ICONE_EL('cronometro'));
+    p.appendChild(document.createTextNode(' ' + partes.join(' · ')));
     var comBanco = passos.filter(function (x) { return Array.isArray(x.ferramentas) && x.ferramentas.length && num(x.ferramentas_ms) != null; });
     if (comBanco.length) {
       p.appendChild(document.createTextNode(' · '));

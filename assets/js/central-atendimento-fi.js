@@ -49,11 +49,11 @@
   // 'FERIAS' as an input alias, but always stores/returns 'FÉRIAS' --
   // this UI only ever sends the accented canonical form.
   var STATUSES = [
-    { value: 'ONLINE', label: 'Online', icon: '🟢' },
-    { value: 'OCUPADO', label: 'Ocupado', icon: '🟡' },
-    { value: 'ALMOÇO', label: 'Almoço', icon: '🍽️' },
-    { value: 'FÉRIAS', label: 'Férias', icon: '🌴' },
-    { value: 'OFFLINE', label: 'Offline', icon: '⚫' }
+    { value: 'ONLINE', label: 'Online', icon: NX_ICONE('ponto', 'nxIcoOnline') },
+    { value: 'OCUPADO', label: 'Ocupado', icon: NX_ICONE('ponto', 'nxIcoOcupado') },
+    { value: 'ALMOÇO', label: 'Almoço', icon: NX_ICONE('talheres', 'nxIcoAlmoco') },
+    { value: 'FÉRIAS', label: 'Férias', icon: NX_ICONE('sol', 'nxIcoFerias') },
+    { value: 'OFFLINE', label: 'Offline', icon: NX_ICONE('ponto', 'nxIcoOffline') }
   ];
 
   var outletRef = null;
@@ -116,7 +116,7 @@
   }
   function statusMeta(status) {
     for (var i = 0; i < STATUSES.length; i++) { if (STATUSES[i].value === status) return STATUSES[i]; }
-    return { value: status, label: status || '—', icon: '⚫' };
+    return { value: status, label: status || '—', icon: NX_ICONE('ponto', 'nxIcoOffline') };
   }
 
   // ---------- data loading ----------
@@ -364,7 +364,7 @@
   // ---------- render: tab nav ----------
 
   function tabNavHtml() {
-    var tabs = [{ id: 'dashboard', label: '📊 Dashboard' }, { id: 'analistas', label: '👥 Gestão de Analistas' }, { id: 'historico', label: '📋 Histórico' }];
+    var tabs = [{ id: 'dashboard', label: '<span>' + NX_ICONE('grafico') + ' Dashboard</span>' }, { id: 'analistas', label: '<span>' + NX_ICONE('pessoas') + ' Gestão de Analistas</span>' }, { id: 'historico', label: '<span>' + NX_ICONE('prancheta') + ' Histórico</span>' }];
     return '<nav class="modTabGroup" aria-label="Áreas da Central de Atendimento">' + tabs.map(function (t) {
       return '<button type="button" class="modTab' + (t.id === activeTab ? ' modTabActive' : '') + '" data-tab="' + t.id + '" aria-current="' + (t.id === activeTab ? 'page' : 'false') + '">' + t.label + '</button>';
     }).join('') + '</nav>';
@@ -408,7 +408,7 @@
       (expedienteMsg ? '<div class="caInlineMsg ' + (expedienteMsg.err ? 'err' : 'ok') + '" role="status" aria-live="polite">' + esc(expedienteMsg.text) + '</div>' : '') +
       '<div class="modHeaderActions" style="margin:var(--mod-space-control-gap) 0">' +
       '<button type="button" class="modBtn modBtnSecondary" id="caDashRefresh">Atualizar</button>' +
-      '<button type="button" class="modBtn modBtnDanger" id="caDashEncerrar">🔴 Encerrar Expediente</button>' +
+      '<button type="button" class="modBtn modBtnDanger" id="caDashEncerrar"><span>' + NX_ICONE('ponto') + ' Encerrar Expediente</span></button>' +
       '<button type="button" class="modBtn modBtnGhost" data-tab="analistas">Gerenciar Analistas</button>' +
       '<button type="button" class="modBtn modBtnGhost" data-tab="historico">Ver Histórico</button>' +
       '</div>' +
@@ -449,8 +449,8 @@
       '<button type="button" class="modBtn modBtnSm modBtnGhost" data-action="edit" data-id="' + esc(a.id) + '"' + (busy ? ' disabled' : '') + '>Editar</button>' +
       '<button type="button" class="modBtn modBtnSm modBtnGhost" data-action="toggle" data-id="' + esc(a.id) + '"' + (busy ? ' disabled' : '') + '>' + (a.ativo !== false ? 'Inativar' : 'Ativar') + '</button>' +
       '<button type="button" class="modBtn modBtnSm modBtnGhost" data-action="status" data-id="' + esc(a.id) + '"' + (busy ? ' disabled' : '') + '>Status</button>' +
-      '<button type="button" class="modBtn modBtnSm modBtnGhost" data-action="up" data-id="' + esc(a.id) + '" aria-label="Mover para cima"' + (busy || idx === 0 ? ' disabled' : '') + '>⬆</button>' +
-      '<button type="button" class="modBtn modBtnSm modBtnGhost" data-action="down" data-id="' + esc(a.id) + '" aria-label="Mover para baixo"' + (busy || idx === total - 1 ? ' disabled' : '') + '>⬇</button>' +
+      '<button type="button" class="modBtn modBtnSm modBtnGhost" data-action="up" data-id="' + esc(a.id) + '" aria-label="Mover para cima"' + (busy || idx === 0 ? ' disabled' : '') + '>' + NX_ICONE('seta-cima') + '</button>' +
+      '<button type="button" class="modBtn modBtnSm modBtnGhost" data-action="down" data-id="' + esc(a.id) + '" aria-label="Mover para baixo"' + (busy || idx === total - 1 ? ' disabled' : '') + '>' + NX_ICONE('seta-baixo') + '</button>' +
       '</div>';
   }
 

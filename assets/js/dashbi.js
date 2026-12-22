@@ -338,7 +338,7 @@
   function comparisonDirection(currentValue, previousValue) {
     var c = Number(currentValue) || 0, p = Number(previousValue) || 0;
     var direction = c > p ? 'up' : (c < p ? 'down' : 'flat');
-    var arrow = c > p ? '▲' : (c < p ? '▼' : '→');
+    var arrow = NX_ICONE(c > p ? 'sobe' : (c < p ? 'desce' : 'seta-direita'));
     var changeWord = c > p ? 'aumentou' : (c < p ? 'diminuiu' : 'permaneceu igual');
     return { direction: direction, arrow: arrow, changeWord: changeWord };
   }
@@ -637,7 +637,7 @@
         return '<button type="button" class="dbVehicleCard' + (active ? ' dbVehicleCardActive' : '') +
           '" data-family="' + esc(f) + '" aria-pressed="' + (active ? 'true' : 'false') + '">' +
           '<span class="dbVehicleImgWrap"><img src="' + esc(VEHICLE_IMAGES[f]) + '" alt="" loading="lazy"></span>' +
-          '<span class="dbVehicleName">' + esc(f) + (active ? ' <span class="dbVehicleCheck" aria-hidden="true">&#10003;</span>' : '') + '</span>' +
+          '<span class="dbVehicleName">' + esc(f) + (active ? ' <span class="dbVehicleCheck" aria-hidden="true">' + NX_ICONE('check') + '</span>' : '') + '</span>' +
           '</button>';
       }).join('') +
       '</div>';

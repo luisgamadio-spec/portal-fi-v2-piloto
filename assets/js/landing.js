@@ -372,7 +372,7 @@
     // moved to CSS -- see .fModuleArrow -- so availability reads at
     // rest, not only on hover.
     return '<a class="fModuleBlock" href="#/' + m.id + '">' +
-      '<div class="fModuleTop"><h3 class="fModuleTitle">' + title + '</h3><span class="fModuleArrow" aria-hidden="true">→</span></div>' +
+      '<div class="fModuleTop"><h3 class="fModuleTitle">' + title + '</h3><span class="fModuleArrow" aria-hidden="true">' + NX_ICONE('seta-direita') + '</span></div>' +
       '<p class="fModuleDesc">' + esc(m.landingDesc || m.title) + '</p>' +
       '</a>';
   }

@@ -61,6 +61,12 @@
 .paStatusBtn:disabled { opacity: .55; cursor: default; }
 .paStatusBtn:focus-visible { outline: 2px solid var(--color-accent-primary); outline-offset: 2px; }
 .paStatusIcon { font-size: 1rem; }
+/* Cor dos ícones de status (assets/js/icones.js), nos tons de cada status (Painel do Analista e Central de Atendimento). */
+.nxIcoOnline { color: rgb(58, 201, 120); }
+.nxIcoOcupado { color: rgb(230, 180, 40); }
+.nxIcoAlmoco { color: rgb(238, 150, 75); }
+.nxIcoFerias { color: rgb(90, 170, 238); }
+.nxIcoOffline { color: var(--color-text-muted); }
 
 /* ---------- summary cards: stacks to 1 column on narrow viewports via
    the same auto-fit pattern, no fixed 3-up grid forcing overflow. ---------- */

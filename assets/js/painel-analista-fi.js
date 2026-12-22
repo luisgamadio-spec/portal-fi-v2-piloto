@@ -32,11 +32,11 @@
   // Exact V1 backend contract (portal-app.js:2012) -- 5 values, exact
   // accents/casing preserved, never invented/translated.
   var STATUSES = [
-    { value: 'ONLINE', label: 'Online', icon: '🟢' },
-    { value: 'OCUPADO', label: 'Ocupado', icon: '🟡' },
-    { value: 'ALMOÇO', label: 'Almoço', icon: '🍽️' },
-    { value: 'FÉRIAS', label: 'Férias', icon: '🌴' },
-    { value: 'OFFLINE', label: 'Offline', icon: '⚫' }
+    { value: 'ONLINE', label: 'Online', icon: NX_ICONE('ponto', 'nxIcoOnline') },
+    { value: 'OCUPADO', label: 'Ocupado', icon: NX_ICONE('ponto', 'nxIcoOcupado') },
+    { value: 'ALMOÇO', label: 'Almoço', icon: NX_ICONE('talheres', 'nxIcoAlmoco') },
+    { value: 'FÉRIAS', label: 'Férias', icon: NX_ICONE('sol', 'nxIcoFerias') },
+    { value: 'OFFLINE', label: 'Offline', icon: NX_ICONE('ponto', 'nxIcoOffline') }
   ];
   var FAIL_MSG = 'Não foi possível carregar seu status de atendimento. Tente novamente.';
 
@@ -62,7 +62,7 @@
   }
   function statusMeta(status) {
     for (var i = 0; i < STATUSES.length; i++) { if (STATUSES[i].value === status) return STATUSES[i]; }
-    return { value: status, label: status || '—', icon: '⚫' };
+    return { value: status, label: status || '—', icon: NX_ICONE('ponto', 'nxIcoOffline') };
   }
 
   function load() {

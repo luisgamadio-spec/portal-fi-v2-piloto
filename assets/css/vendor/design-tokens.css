@@ -89,11 +89,12 @@
        --fonte-rotulo  rótulos pequenos, eyebrows, selos, cabeçalhos de tabela, migalha
      Fonte do Portal desde 21/12/2026 (escolha do Luis no Laboratório de fontes da homologação, combinação B): Titillium Web
      (OFL, assets/css/vendor/fonts/, licença em fonts/LICENCAS). Os algarismos da Titillium já têm todos a mesma largura.
-     Para voltar à IBM Plex: 'IBM Plex Sans' em título/texto e 'IBM Plex Mono' em número/rótulo. */
-  --fonte-titulo: 'Titillium Web', 'IBM Plex Sans', "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
-  --fonte-texto: 'Titillium Web', 'IBM Plex Sans', "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
-  --fonte-numero: 'Titillium Web', 'IBM Plex Sans', "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
-  --fonte-rotulo: 'Titillium Web', 'IBM Plex Sans', "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+     Só a Titillium é baixada (a guarda confere): o que ela não tiver sai na fonte do sistema, sem baixar nada.
+     Os símbolos (setas, ✓, ⚠ ...) são ícones SVG em assets/js/icones.js, nunca caractere no texto. */
+  --fonte-titulo: 'Titillium Web', "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  --fonte-texto: 'Titillium Web', "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  --fonte-numero: 'Titillium Web', "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  --fonte-rotulo: 'Titillium Web', "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
   --fonte-titulo-largura: normal;   /* font-stretch dos títulos */
   /* --font-ui e --font-mono não existem mais (21/12/2026): use só as quatro variáveis acima. */
 

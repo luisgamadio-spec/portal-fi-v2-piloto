@@ -68,9 +68,9 @@
     FINANCE_HISTORY: 'Base 02 (Histórico)'
   };
   var PC_SEVERIDADES = {
-    URGENTE: { emoji: '🔴', label: 'Urgente', cls: 'pcSevUrgente' },
-    ATENCAO: { emoji: '🟡', label: 'Atenção', cls: 'pcSevAtencao' },
-    INFORMATIVO: { emoji: '⚪', label: 'Informativo', cls: 'pcSevInformativo' }
+    URGENTE: { icone: 'ponto', label: 'Urgente', cls: 'pcSevUrgente' },
+    ATENCAO: { icone: 'ponto', label: 'Atenção', cls: 'pcSevAtencao' },
+    INFORMATIVO: { icone: 'ponto-vazio', label: 'Informativo', cls: 'pcSevInformativo' }
   };
   var PC_STATUS_LABEL = { PENDENTE: 'Pendente', RESOLVIDO: 'Resolvido', IGNORADO: 'Ignorado', EXCLUIDO: 'Excluído' };
   var PC_STATUS_CLASSE = { PENDENTE: 'maBadgePending', RESOLVIDO: 'maBadgeActive', IGNORADO: 'maBadgeInvited', EXCLUIDO: 'maBadgeInactive' };
@@ -116,7 +116,7 @@
   // text, never a fabricated flat-overwrite mutation.
   function recomendacaoParaLinha(r) {
     var usuarioId = r.usuario_candidato_id || null;
-    var semCandidato = { kind: 'SEM_CANDIDATO', texto: 'Não há um cadastro candidato determinado para esta pendência. Revise manualmente em Painel Master → Usuários.' };
+    var semCandidato = { kind: 'SEM_CANDIDATO', texto: 'Não há um cadastro candidato determinado para esta pendência. Revise manualmente na aba Usuários do Painel Master.' };
     switch (r.tipo) {
       case 'NOVO_CADASTRO_NECESSARIO':
         return { kind: 'CADASTRAR_CONVIDAR', texto: 'Nenhum usuário ativo corresponde a este identificador. Cadastre ou convide o usuário em Usuários — confira nome, loja e Login NBS encontrados na base antes de enviar o convite.' };
